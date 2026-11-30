@@ -130,7 +130,6 @@ impl Compose {
         let to = widgets.to_row.text().trim().to_string();
         let cc = widgets.cc_row.text().trim().to_string();
         let bcc = widgets.bcc_row.text().trim().to_string();
-        let reply_to = widgets.reply_to_row.text().trim().to_string();
         let subject = widgets.subject_row.text().to_string();
         let idx = self.from_index;
         let from_account_id = self.accounts.get(idx).map(|a| a.id).unwrap_or(1);
@@ -141,7 +140,6 @@ impl Compose {
             to,
             cc,
             bcc,
-            reply_to,
             subject,
             from_account_id,
             from_alias,
@@ -158,7 +156,6 @@ impl Compose {
             to,
             cc,
             bcc,
-            reply_to,
             subject,
             from_account_id,
             from_alias,
@@ -170,7 +167,7 @@ impl Compose {
             to,
             cc,
             bcc,
-            reply_to,
+            reply_to: String::new(),
             subject,
             body: text,
             html,
@@ -286,7 +283,6 @@ impl Compose {
         }
         let cc = widgets.cc_row.text().trim().to_string();
         let bcc = widgets.bcc_row.text().trim().to_string();
-        let reply_to = widgets.reply_to_row.text().trim().to_string();
         let subject = widgets.subject_row.text().to_string();
         let idx = self.from_index;
         if self.pgp_check_pending(idx, [&to, &cc, &bcc], sender) {
@@ -309,7 +305,6 @@ impl Compose {
                     to: to.clone(),
                     cc: cc.clone(),
                     bcc: bcc.clone(),
-                    reply_to: reply_to.clone(),
                     subject: subject.clone(),
                     from_account_id,
                     from_alias: from_alias.clone(),
@@ -524,7 +519,6 @@ impl Compose {
             to,
             cc,
             bcc,
-            reply_to,
             subject,
             from_account_id,
             from_alias,
@@ -537,7 +531,6 @@ impl Compose {
             &to,
             &cc,
             &bcc,
-            &reply_to,
             &subject,
             from_account_id,
             &from_alias,
@@ -560,7 +553,6 @@ impl Compose {
             to,
             cc,
             bcc,
-            reply_to,
             subject,
             from_account_id,
             from_alias,
@@ -802,17 +794,10 @@ fn recipients_ok(widgets: &ComposeWidgets) -> bool {
             row.set_text(&clean);
         }
     }
-    if let Some(clean) = crate::worker::clean_recipient_field(&widgets.reply_to_row.text()) {
-        widgets.reply_to_row.set_text(&clean);
-    }
-    let rows: [(&gtk::Widget, String); 4] = [
+    let rows: [(&gtk::Widget, String); 3] = [
         (widgets.to_row.upcast_ref(), widgets.to_row.text()),
         (widgets.cc_row.upcast_ref(), widgets.cc_row.text()),
         (widgets.bcc_row.upcast_ref(), widgets.bcc_row.text()),
-        (
-            widgets.reply_to_row.upcast_ref(),
-            widgets.reply_to_row.text().to_string(),
-        ),
     ];
     if let Some((row, addr)) = rows
         .iter()

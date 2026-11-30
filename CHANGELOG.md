@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Composer:** no Reply-To row; the Cc / Bcc button adds Cc and Bcc. A
+  reply to a message that has a Reply-To still goes to that address.
+
 ## 0.1.3 — 2026-11-22
 
 - **Beta numbering:** Tegami Mail is in beta, and its versions say so: the

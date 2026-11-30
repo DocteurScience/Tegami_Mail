@@ -337,26 +337,23 @@ impl Compose {
         let bcc_shown = !prefill.bcc.trim().is_empty();
         widgets.cc_row.set_visible(cc_shown);
         widgets.bcc_row.set_visible(bcc_shown);
-        // Reply-To (#58) is rare enough to always start hidden behind "Cc / Bcc".
-        widgets.reply_to_row.set_visible(false);
         widgets.subject_row.set_visible(true);
         {
             // "Cc / Bcc", the design's name for it (docs/DESIGN.md,
             // "Replying and composing"): it says what it adds where "More"
-            // left it to guesswork. Reply-To comes with them.
+            // left it to guesswork. The composer has no Reply-To row: the
+            // design leaves it out, and the owner found it one field too
+            // many (2026-11-30).
             let more = gtk::Button::with_label(&i18n("Cc / Bcc"));
             more.add_css_class("flat");
             more.add_css_class("plain-label");
             more.set_valign(gtk::Align::Center);
-            more.set_tooltip_text(Some(i18n("Show Cc, Bcc and Reply-To").as_str()));
             let cc = widgets.cc_row.clone();
             let bcc = widgets.bcc_row.clone();
-            let reply_to = widgets.reply_to_row.clone();
             let btn = more.clone();
             more.connect_clicked(move |_| {
                 cc.set_visible(true);
                 bcc.set_visible(true);
-                reply_to.set_visible(true);
                 btn.set_visible(false);
             });
             widgets.to_row.add_suffix(&more);
@@ -391,11 +388,9 @@ pub(super) fn label_fields(widgets: &ComposeWidgets) {
     widgets
         .from_row
         .update_property(&[gtk::accessible::Property::Label(&from)]);
-    for (row, name) in [
-        (&widgets.reply_to_row, i18n("Reply-To")),
-        (&widgets.subject_row, i18n("Subject")),
-    ] {
-        let l = label(name);
+    {
+        let row = &widgets.subject_row;
+        let l = label(i18n("Subject"));
         row.set_title("");
         row.add_prefix(&l);
         // The empty floating title still keeps a line above the text,

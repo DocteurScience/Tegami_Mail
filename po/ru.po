@@ -3168,15 +3168,11 @@ msgstr "Переместить этот черновик в «Корзину»"
 
 #. "Cc / Bcc", the design's name for it (docs/DESIGN.md,
 #. "Replying and composing"): it says what it adds where "More"
-#. left it to guesswork. Reply-To comes with them.
+#. left it to guesswork. The composer has no Reply-To row: the
+#. design leaves it out, and the owner found it one field too
+#. many (2026-11-30).
 msgid "Cc / Bcc"
 msgstr "Копия / Скрытая"
-
-msgid "Show Cc, Bcc and Reply-To"
-msgstr "Показать «Копия», «Скрытая копия» и «Адрес для ответа»"
-
-msgid "Reply-To"
-msgstr "Адрес для ответа"
 
 msgid "Cc"
 msgstr "Копия"

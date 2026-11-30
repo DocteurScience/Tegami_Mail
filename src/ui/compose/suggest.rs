@@ -530,9 +530,6 @@ pub(super) fn wire_recipient_rows(widgets: &ComposeWidgets, sender: &ComponentSe
             });
         }
     }
-    widgets
-        .reply_to_row
-        .connect_changed(|row| row.remove_css_class("error"));
 }
 
 /// The recipient row a field names.

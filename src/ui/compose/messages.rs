@@ -216,7 +216,6 @@ pub(crate) struct OutgoingFields {
     pub(super) to: String,
     pub(super) cc: String,
     pub(super) bcc: String,
-    pub(super) reply_to: String,
     pub(super) subject: String,
     pub(super) from_account_id: u32,
     pub(super) from_alias: Option<String>,

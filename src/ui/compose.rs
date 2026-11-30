@@ -202,11 +202,6 @@ impl Component for Compose {
                                 set_title: &i18n("Bcc"),
                                 set_input_purpose: gtk::InputPurpose::Email,
                             },
-                            #[name = "reply_to_row"]
-                            adw::EntryRow {
-                                set_title: &i18n("Reply-To"),
-                                set_input_purpose: gtk::InputPurpose::Email,
-                            },
                             #[name = "subject_row"]
                             adw::EntryRow {
                                 set_title: &i18n("Subject"),
