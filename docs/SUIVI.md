@@ -175,6 +175,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `e3a8683` | Import d’étiquettes : la carte passe sur la zone défilante, coins de la liste d’une seule teinte (retour du propriétaire) |
 | `ef6bf83` | Numérotation bêta (propriétaire, 2026-11-22) : 0.x jusqu’à 1.0.0 stable ; 1.0.0, 1.0.1, 1.0.2 → 0.1.0, 0.1.1, 0.1.2 partout (Cargo, snap, AppStream en `type="development"`, CHANGELOG, RELEASE_NOTES, SUIVI) ; version 0.1.3 ; titre « (beta) » dans `release.yml` ; avertissement bêta dans le README |
 | `1c70947` | Composeur sans ligne « Répondre à » (propriétaire, 2026-11-30) : le bouton Cc / Cci n’ajoute que Cc et Cci ; une réponse suit toujours le Reply-To du message reçu |
+| `0f99d73` | Lecteur : l’en-tête est repeint en entier à chaque nouveau sujet (deux fonds à un millième d’écart), contre les restes de jambages de l’ancien titre vus chez le propriétaire (Wayland, NVIDIA) ; non reproductible sous X11, à vérifier sur sa machine |
 
 ## Décisions prises
 
