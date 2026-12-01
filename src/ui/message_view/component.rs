@@ -174,8 +174,10 @@ impl Component for MessageView {
                     },
                 },
 
+                #[name = "reader_header"]
                 gtk::Box {
                     add_css_class: "reader-header",
+                    add_css_class: "repaint-a",
                     // The header's top padding is cut to the 4px that puts the
                     // account chip level with the message list's first row.
                     // That only reads as alignment when the header is against
@@ -241,6 +243,7 @@ impl Component for MessageView {
 
                     },
 
+                    #[name = "subject_label"]
                     gtk::Label {
                         #[watch]
                         set_label: &model.current.as_ref().map(|m| model.shown_subject(m)).unwrap_or_default(),
@@ -359,6 +362,7 @@ impl Component for MessageView {
         model.loading_page = Some(widgets.loading_page.clone());
         model.cover = Some(widgets.body_stack.clone());
         model.apply_webview_bg(model.theme_dark());
+        repaint_header_on_new_subject(&widgets.subject_label, &widgets.reader_header);
         let body_overlay = gtk::Overlay::new();
         body_overlay.set_child(Some(&model.webview));
         body_overlay.add_overlay(&model.page_fade.cover);
@@ -596,4 +600,24 @@ impl Component for MessageView {
             }
         }
     }
+}
+
+/// A new subject repaints the whole header, not only where GTK thinks the
+/// text was. On the owner's machine (Ubuntu, Wayland, NVIDIA), the tails of
+/// the previous subject's descenders stayed under the new one, whatever the
+/// renderer, Cairo included: the region redrawn missed them. Each change
+/// swaps the header between two backgrounds that differ by less than one
+/// shade of grey, so the header's own node changes and its whole area is
+/// redrawn, with nothing to see.
+fn repaint_header_on_new_subject(subject: &gtk::Label, header: &gtk::Box) {
+    let header = header.clone();
+    subject.connect_label_notify(move |_| {
+        let (on, off) = if header.has_css_class("repaint-a") {
+            ("repaint-b", "repaint-a")
+        } else {
+            ("repaint-a", "repaint-b")
+        };
+        header.remove_css_class(off);
+        header.add_css_class(on);
+    });
 }

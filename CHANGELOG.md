@@ -4,6 +4,9 @@
 
 - **Composer:** no Reply-To row; the Cc / Bcc button adds Cc and Bcc. A
   reply to a message that has a Reply-To still goes to that address.
+- **Reading pane:** a new subject repaints the whole header, so no trace
+  of the previous subject's descenders stays under it (seen on Wayland
+  with an NVIDIA card).
 
 ## 0.1.3 — 2026-11-22
 

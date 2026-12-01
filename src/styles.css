@@ -1033,6 +1033,16 @@ headerbar box.list-tools.compact button {
   padding-top: 20px;
 }
 
+/* Two grounds the header swaps between on each new subject (see
+   repaint_header_on_new_subject): the window's own colour, and one that
+   differs from it by a thousandth, too little to show. */
+.reader-header.repaint-a {
+  background-color: @window_bg_color;
+}
+.reader-header.repaint-b {
+  background-color: mix(@window_bg_color, @window_fg_color, 0.001);
+}
+
 .reader-subject {
   font-size: 1.5em;
   font-weight: 800;
