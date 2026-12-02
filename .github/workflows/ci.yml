@@ -112,7 +112,11 @@ jobs:
           sudo snapcraft pack --use-lxd --verbosity=verbose 2>&1 | tee logs/snap.log
           rc="${PIPESTATUS[0]}"
           sudo sh -c 'cat /root/.local/state/snapcraft/log/*.log' > logs/snapcraft-full.log 2>/dev/null || true
-          exit "$rc"
+          [ "$rc" -eq 0 ] || exit "$rc"
+          # Named after the app and its version, Tegami-Mail-0.1.3.snap, not
+          # snapcraft's tegami-mail_0.1.3_amd64.snap.
+          version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          sudo mv tegami-mail_*.snap "Tegami-Mail-$version.snap"
         shell: bash
 
       - name: Publish the logs on the ci-logs-snap branch

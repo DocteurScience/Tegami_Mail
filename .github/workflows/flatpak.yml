@@ -3,8 +3,9 @@
 # rather than on every push: the GNOME runtime, the SDK and a release build
 # take a while, and a bundle is wanted for a release, not for each commit.
 #
-# The result is the artifact tegami-mail.flatpak, the bundle itself, installed with
-#   flatpak install --user tegami-mail.flatpak
+# The result is the artifact Tegami-Mail-<version>.flatpak, the bundle itself,
+# installed with
+#   flatpak install --user Tegami-Mail-<version>.flatpak
 # (the GNOME 50 runtime comes from Flathub, which `flatpak install` asks for).
 
 name: Flatpak
@@ -45,12 +46,14 @@ jobs:
             --force-clean --repo=repo build-dir io.github.DocteurScience.TegamiMail.yml \
             2>&1 | tee flatpak-build.log
           test "${PIPESTATUS[0]}" -eq 0
+          # Named after the app and its version, Tegami-Mail-0.1.3.flatpak.
+          version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
           flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
-            repo tegami-mail.flatpak io.github.DocteurScience.TegamiMail
+            repo "Tegami-Mail-$version.flatpak" io.github.DocteurScience.TegamiMail
 
       - uses: actions/upload-artifact@v7
         with:
-          path: tegami-mail.flatpak
+          path: Tegami-Mail-*.flatpak
           # Uploaded as the file itself, not zipped: the artifact is named
           # after it and downloads ready to install.
           archive: false

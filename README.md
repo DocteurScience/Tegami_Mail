@@ -41,16 +41,16 @@ See [docs/FEATURES.md](docs/FEATURES.md) for the full list and
 
 Download the latest release:
 
-- **[Flatpak](https://github.com/DocteurScience/Tegami_Mail/releases/latest/download/tegami-mail.flatpak)**,
-  then install it with
-  `flatpak install --user tegami-mail.flatpak` (the GNOME runtime comes
-  from Flathub, which `flatpak install` asks for).
+- **Flatpak:** the `Tegami-Mail-<version>.flatpak` file of the
+  [latest release](https://github.com/DocteurScience/Tegami_Mail/releases/latest),
+  installed with `flatpak install --user Tegami-Mail-*.flatpak` (the GNOME
+  runtime comes from Flathub, which `flatpak install` asks for).
 - **[AppImage](https://github.com/DocteurScience/Tegami_Mail/releases/latest/download/Tegami.Mail-x86_64.AppImage)**
   for x86_64: make it executable (`chmod +x Tegami.Mail-x86_64.AppImage`)
   and run it.
-- **Snap:** the `tegami-mail_<version>_amd64.snap` file of the
+- **Snap:** the `Tegami-Mail-<version>.snap` file of the
   [latest release](https://github.com/DocteurScience/Tegami_Mail/releases/latest),
-  installed with `sudo snap install --dangerous tegami-mail_*.snap`. A snap installed this
+  for x86_64, installed with `sudo snap install --dangerous Tegami-Mail-*.snap`. A snap installed this
   way, outside the Snap Store, gets only the permissions snapd grants
   everyone; connect the others it needs (the keyring, GNOME Online
   Accounts and GNOME Contacts, OpenPGP, USB drives):

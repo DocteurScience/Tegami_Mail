@@ -5,6 +5,7 @@
 #   sudo snap install snapcraft --classic
 #   snapcraft pack --use-lxd
 #   sudo snap install --dangerous ./tegami-mail_*.snap
+# (the CI renames the file Tegami-Mail-<version>.snap)
 name: tegami-mail
 title: Tegami Mail
 base: core26
