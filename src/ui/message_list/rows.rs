@@ -443,7 +443,7 @@ impl MessageList {
         // Newest First and the oldest for Oldest First, so a heading's rows
         // always run together.
         let by_date = matches!(sort, SortOrder::DateNewest | SortOrder::DateOldest);
-        let day_starts = by_date.then(|| crate::datefmt::day_starts(crate::datefmt::now()));
+        let day_starts = by_date.then(|| crate::datefmt::section_starts(crate::datefmt::now()));
 
         let (mut shown, mut rows) = self.flatten_groups(grouped, day_starts.as_ref());
 
@@ -475,7 +475,7 @@ impl MessageList {
     fn flatten_groups(
         &mut self,
         grouped: Vec<Group>,
-        day_starts: Option<&[i64; 4]>,
+        day_starts: Option<&crate::datefmt::SectionStarts>,
     ) -> (Vec<Rc<Message>>, Vec<Rc<RowData>>) {
         let mut shown: Vec<Rc<Message>> = Vec::with_capacity(grouped.len());
         let mut rows: Vec<Rc<RowData>> = Vec::with_capacity(grouped.len());

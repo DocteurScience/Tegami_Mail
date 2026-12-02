@@ -3751,11 +3751,11 @@ msgid_plural "{n} more tags: {names}"
 msgstr[0] "Un'altra etichetta: {names}"
 msgstr[1] "Altre {n} etichette: {names}"
 
-msgid "Last 14 days"
-msgstr "Ultimi 14 giorni"
+msgid "This week"
+msgstr "Questa settimana"
 
-msgid "Older"
-msgstr "Più vecchi"
+msgid "Earlier this month"
+msgstr "Prima in questo mese"
 
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"

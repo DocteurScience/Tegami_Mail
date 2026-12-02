@@ -468,24 +468,82 @@ fn a_hidden_reply_selects_its_conversation_row() {
     assert_eq!(row((1, 42)), None);
 }
 
-/// #435: each day falls under its heading, the boundaries at midnight,
-/// and mail dated ahead of the clock under Today.
+/// #435: mail falls under calendar headings, the boundaries at midnight:
+/// today, yesterday, this week, last week, earlier this month, then a
+/// heading per month, with its year only when it is not this one. Mail
+/// dated ahead of the clock goes under Today.
 #[test]
 fn mail_falls_under_its_days_heading() {
     let day = 86_400;
-    let today = 100 * day;
-    let starts = [today, today - day, today - 6 * day, today - 13 * day];
+    // Wednesday 2 December 2026 at noon, in whatever zone the tests run.
+    let now = gtk::glib::DateTime::from_local(2026, 12, 2, 12, 0, 0.0)
+        .unwrap()
+        .to_unix();
+    let today = now - 12 * 3600;
+    let starts = crate::datefmt::SectionStarts {
+        today,
+        yesterday: today - day,
+        // A week that starts on Monday 30 November.
+        this_week: today - 2 * day,
+        last_week: today - 9 * day,
+        month: (2026, 12),
+    };
     let of = |ts| DaySection::of(ts, &starts);
+    let at = |m: i32, d: i32| {
+        gtk::glib::DateTime::from_local(2026, m, d, 12, 0, 0.0)
+            .unwrap()
+            .to_unix()
+    };
     assert_eq!(of(today + 5 * day), DaySection::Today);
     assert_eq!(of(today), DaySection::Today);
     assert_eq!(of(today - 1), DaySection::Yesterday);
     assert_eq!(of(today - day), DaySection::Yesterday);
-    assert_eq!(of(today - day - 1), DaySection::LastWeek);
-    assert_eq!(of(today - 6 * day), DaySection::LastWeek);
-    assert_eq!(of(today - 6 * day - 1), DaySection::LastFortnight);
-    assert_eq!(of(today - 13 * day), DaySection::LastFortnight);
-    assert_eq!(of(today - 13 * day - 1), DaySection::Older);
-    assert_eq!(of(0), DaySection::Older);
+    assert_eq!(of(today - day - 1), DaySection::ThisWeek);
+    assert_eq!(of(today - 2 * day), DaySection::ThisWeek);
+    assert_eq!(of(today - 2 * day - 1), DaySection::LastWeek);
+    assert_eq!(of(today - 9 * day), DaySection::LastWeek);
+    // Sunday 22 November: before last week, in another month.
+    assert_eq!(of(at(11, 22)), DaySection::Month((2026, 11), true));
+    assert_eq!(of(at(1, 5)), DaySection::Month((2026, 1), true));
+    let old = gtk::glib::DateTime::from_local(2025, 12, 31, 12, 0, 0.0)
+        .unwrap()
+        .to_unix();
+    assert_eq!(of(old), DaySection::Month((2025, 12), false));
+    // Earlier this month: 1 December, against Wednesday 16 December, whose
+    // last week starts on Monday 7 December.
+    let at16 = |d: i32| {
+        gtk::glib::DateTime::from_local(2026, 12, d, 0, 0, 0.0)
+            .unwrap()
+            .to_unix()
+    };
+    let mid_month = crate::datefmt::SectionStarts {
+        today: at16(16),
+        yesterday: at16(15),
+        this_week: at16(14),
+        last_week: at16(7),
+        month: (2026, 12),
+    };
+    assert_eq!(
+        DaySection::of(at16(1) + 3600, &mid_month),
+        DaySection::EarlierThisMonth
+    );
+}
+
+/// The headings' starts run back from today's midnight: yesterday a day
+/// back, this week to the locale's first day, last week seven days before.
+#[test]
+fn this_week_starts_on_the_locales_first_day() {
+    let now = crate::datefmt::now();
+    let s = crate::datefmt::section_starts(now);
+    assert!(s.today <= now && s.yesterday < s.today);
+    assert!(s.this_week <= s.today && s.today - s.this_week < 7 * 86_400);
+    let week = s.this_week - s.last_week;
+    assert!((week - 7 * 86_400).abs() <= 3600, "a week is {week}s");
+    let first = gtk::glib::DateTime::from_unix_local(s.this_week)
+        .unwrap()
+        .day_of_week()
+        .rem_euclid(7) as u32;
+    assert_eq!(first, crate::datefmt::first_weekday());
 }
 
 /// The local midnights run back a day, a week and a fortnight, and the
@@ -532,9 +590,9 @@ fn sections_are_the_runs_of_one_heading() {
         DaySection::Today,
         DaySection::Today,
         DaySection::Yesterday,
-        DaySection::Older,
-        DaySection::Older,
-        DaySection::Older,
+        DaySection::EarlierThisMonth,
+        DaySection::EarlierThisMonth,
+        DaySection::EarlierThisMonth,
     ];
     let rows: Vec<_> = days
         .iter()

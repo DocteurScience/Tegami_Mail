@@ -3792,11 +3792,11 @@ msgstr[0] "Jeszcze {n} etykieta: {names}"
 msgstr[1] "Jeszcze {n} etykiety: {names}"
 msgstr[2] "Jeszcze {n} etykiet: {names}"
 
-msgid "Last 14 days"
-msgstr "Ostatnie 14 dni"
+msgid "This week"
+msgstr "W tym tygodniu"
 
-msgid "Older"
-msgstr "Starsze"
+msgid "Earlier this month"
+msgstr "Wcześniej w tym miesiącu"
 
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"

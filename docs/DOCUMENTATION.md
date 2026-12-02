@@ -1531,6 +1531,12 @@ whether it groups messages into conversations, shows the start of the text
 and shows the circles. A layout, columns, date headings or a tint chosen in
 an earlier version keep their stored values.
 
+Sorted by date, the list runs under calendar headings: **Today**,
+**Yesterday**, **This week**, **Last week**, **Earlier this month**, then
+one heading per month, with its year when it is not this one ("November",
+"December 2025"). The week starts on the day the system's region starts it
+on: Monday in France, Sunday in the United States.
+
 The search field opens at the top of the list, from the search button,
 <kbd>Ctrl+F</kbd> or <kbd>/</kbd>; <kbd>Esc</kbd> clears it and returns to
 the list. The bar for several selected messages opens at the top too.

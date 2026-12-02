@@ -3494,10 +3494,10 @@ msgid_plural "{n} more tags: {names}"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Last 14 days"
+msgid "This week"
 msgstr ""
 
-msgid "Older"
+msgid "Earlier this month"
 msgstr ""
 
 msgid "{n} conversation selected"

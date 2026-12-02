@@ -3791,11 +3791,11 @@ msgstr[0] "Ещё {n} тег: {names}"
 msgstr[1] "Ещё {n} тега: {names}"
 msgstr[2] "Ещё {n} тегов: {names}"
 
-msgid "Last 14 days"
-msgstr "Последние 14 дней"
+msgid "This week"
+msgstr "На этой неделе"
 
-msgid "Older"
-msgstr "Старше"
+msgid "Earlier this month"
+msgstr "Ранее в этом месяце"
 
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"

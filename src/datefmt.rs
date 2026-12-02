@@ -335,6 +335,109 @@ pub(crate) fn day_starts(now: i64) -> [i64; 4] {
     [midnight.to_unix(), back(1), back(6), back(13)]
 }
 
+/// Where the list's date headings start, counted back from now (#435):
+/// local midnights for today, yesterday, this week and last week, the
+/// week starting on the locale's first day, and the month now is in, as
+/// (year, month).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct SectionStarts {
+    pub(crate) today: i64,
+    pub(crate) yesterday: i64,
+    pub(crate) this_week: i64,
+    pub(crate) last_week: i64,
+    pub(crate) month: (i32, u32),
+}
+
+/// The headings' starts for `now` (see [`SectionStarts`]). Counted in
+/// calendar days, so a day an hour short or long for daylight saving still
+/// starts at midnight.
+pub(crate) fn section_starts(now: i64) -> SectionStarts {
+    let [today, yesterday, ..] = day_starts(now);
+    let weekday = local(now).map_or(1, |dt| dt.day_of_week().rem_euclid(7) as u32);
+    let into_week = (weekday + 7 - first_weekday()) % 7;
+    let back = |days: u32| {
+        local(today)
+            .and_then(|d| d.add_days(-(days as i32)).ok())
+            .map_or(today - i64::from(days) * 86_400, |d| d.to_unix())
+    };
+    SectionStarts {
+        today,
+        yesterday,
+        this_week: back(into_week),
+        last_week: back(into_week + 7),
+        month: month_key(now),
+    }
+}
+
+/// The local (year, month) a timestamp falls in, month 1 to 12.
+pub(crate) fn month_key(ts: i64) -> (i32, u32) {
+    local(ts).map_or((1970, 1), |dt| (dt.year(), dt.month() as u32))
+}
+
+/// A month's name as a heading: "November", or "November 2025" for a month
+/// of another year. The standalone form (`%OB`), which languages that
+/// decline month names use on their own, capitalised as a heading is.
+pub(crate) fn month_heading((year, month): (i32, u32), with_year: bool) -> String {
+    let Ok(dt) = glib::DateTime::from_local(year, month as i32, 1, 12, 0, 0.0) else {
+        return String::new();
+    };
+    let name = fmt(&dt, "%OB");
+    let mut chars = name.chars();
+    let name: String = match chars.next() {
+        Some(first) => first.to_uppercase().chain(chars).collect(),
+        None => return String::new(),
+    };
+    if with_year {
+        format!("{name} {year}")
+    } else {
+        name
+    }
+}
+
+/// The day weeks start on in the locale, 0 for Sunday to 6 for Saturday:
+/// Monday in France, Sunday in the United States. Read once.
+pub(crate) fn first_weekday() -> u32 {
+    static FIRST: OnceLock<u32> = OnceLock::new();
+    *FIRST.get_or_init(|| locale_first_weekday().unwrap_or(1))
+}
+
+/// glibc's answer, from `LC_TIME`: the first weekday counted from 1 on the
+/// day its week-1 date falls on (Sunday 30 November 1997 or Monday 1
+/// December 1997). The libc crate names neither item, so their numbers are
+/// glibc's: `_NL_TIME_WEEK_1STDAY` and `_NL_TIME_FIRST_WEEKDAY`.
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+fn locale_first_weekday() -> Option<u32> {
+    const WEEK_1STDAY: libc::nl_item = (libc::LC_TIME << 16) | 102;
+    const FIRST_WEEKDAY: libc::nl_item = (libc::LC_TIME << 16) | 104;
+    // SAFETY: called after i18n::init set the locale, on the main thread;
+    // the first item is a word stored in the pointer, the second a pointer
+    // to a byte, both owned by the C library.
+    let (week1, first) = unsafe {
+        let week1 = libc::nl_langinfo(WEEK_1STDAY) as usize as u32;
+        let first = libc::nl_langinfo(FIRST_WEEKDAY);
+        (week1, if first.is_null() { 0 } else { *first as u8 })
+    };
+    first_weekday_from(week1, first)
+}
+
+#[cfg(not(all(target_os = "linux", target_env = "gnu")))]
+fn locale_first_weekday() -> Option<u32> {
+    None
+}
+
+/// [`locale_first_weekday`] from glibc's two values, or `None` for values
+/// it does not use.
+fn first_weekday_from(week1: u32, first: u8) -> Option<u32> {
+    let base = match week1 {
+        19971130 => 0,
+        19971201 => 1,
+        _ => return None,
+    };
+    (1..=7)
+        .contains(&first)
+        .then(|| (base + u32::from(first) - 1) % 7)
+}
+
 /// Now, as a timestamp. The demo's mail is dated in October 2025; a
 /// showcase can set the clock it is read against with `TEGAMI_DEMO_NOW`
 /// (Unix seconds).
@@ -355,6 +458,32 @@ pub(crate) fn now() -> i64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// glibc's week-1 day and first weekday give the day weeks start on:
+    /// Monday for France (Sunday-based, second day), Sunday for the United
+    /// States, and nothing for values glibc does not use.
+    #[test]
+    fn first_weekday_follows_glibc() {
+        assert_eq!(first_weekday_from(19971130, 2), Some(1));
+        assert_eq!(first_weekday_from(19971130, 1), Some(0));
+        assert_eq!(first_weekday_from(19971201, 1), Some(1));
+        assert_eq!(first_weekday_from(19971130, 7), Some(6));
+        assert_eq!(first_weekday_from(19971130, 0), None);
+        assert_eq!(first_weekday_from(42, 2), None);
+    }
+
+    /// A month heading is the month's name, capitalised, with its year only
+    /// when asked.
+    #[test]
+    fn month_headings_name_the_month() {
+        let plain = month_heading((2026, 11), false);
+        let dated = month_heading((2025, 11), true);
+        assert!(
+            plain.chars().next().is_some_and(char::is_uppercase),
+            "{plain}"
+        );
+        assert_eq!(dated, format!("{plain} 2025"));
+    }
 
     /// An event's line says the weekday, and only shows a range when there
     /// is one to show. The wording is the locale's; the shape is not.

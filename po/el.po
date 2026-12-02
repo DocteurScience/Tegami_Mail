@@ -3825,11 +3825,11 @@ msgid_plural "{n} more tags: {names}"
 msgstr[0] "{n} ακόμη ετικέτα: {names}"
 msgstr[1] "{n} ακόμη ετικέτες: {names}"
 
-msgid "Last 14 days"
-msgstr "Τελευταίες 14 ημέρες"
+msgid "This week"
+msgstr "Αυτή την εβδομάδα"
 
-msgid "Older"
-msgstr "Παλαιότερα"
+msgid "Earlier this month"
+msgstr "Νωρίτερα αυτόν τον μήνα"
 
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"

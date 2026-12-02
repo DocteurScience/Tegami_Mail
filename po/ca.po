@@ -3762,11 +3762,11 @@ msgid_plural "{n} more tags: {names}"
 msgstr[0] "{n} etiqueta més: {names}"
 msgstr[1] "{n} etiquetes més: {names}"
 
-msgid "Last 14 days"
-msgstr "Últims 14 dies"
+msgid "This week"
+msgstr "Aquesta setmana"
 
-msgid "Older"
-msgstr "Més antics"
+msgid "Earlier this month"
+msgstr "Abans aquest mes"
 
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"

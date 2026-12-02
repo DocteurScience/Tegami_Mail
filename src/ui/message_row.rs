@@ -180,34 +180,46 @@ pub(crate) struct RowMeta {
 
 /// The date heading a row sits under while the list is grouped by date
 /// (#435). `None` everywhere when it is not: one section, and no heading.
+/// Calendar periods, not rolling ones (owner's decision, 2026-12-02): the
+/// week the locale counts, then one heading per month, so a message keeps
+/// its heading for as long as the period lasts.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(super) enum DaySection {
     #[default]
     None,
     Today,
     Yesterday,
+    ThisWeek,
     LastWeek,
-    LastFortnight,
-    Older,
+    EarlierThisMonth,
+    /// An earlier month, as (year, month), and whether its year is this
+    /// one, which then goes unsaid.
+    Month((i32, u32), bool),
 }
 
 impl DaySection {
-    /// The section `ts` falls in, given the local midnights that start
-    /// today, yesterday, the last 7 days and the last 14 days
-    /// (`crate::datefmt::day_starts`). Mail dated ahead of the clock counts
-    /// as today's.
-    pub(crate) fn of(ts: i64, starts: &[i64; 4]) -> Self {
-        let [today, yesterday, week, fortnight] = *starts;
-        if ts >= today {
-            DaySection::Today
-        } else if ts >= yesterday {
-            DaySection::Yesterday
-        } else if ts >= week {
-            DaySection::LastWeek
-        } else if ts >= fortnight {
-            DaySection::LastFortnight
+    /// The section `ts` falls in, given where the headings start
+    /// ([`crate::datefmt::section_starts`]). Mail dated ahead of the clock
+    /// counts as today's. Yesterday comes before this week, so on a Monday
+    /// it is yesterday, not last week.
+    pub(crate) fn of(ts: i64, starts: &crate::datefmt::SectionStarts) -> Self {
+        if ts >= starts.today {
+            return DaySection::Today;
+        }
+        if ts >= starts.yesterday {
+            return DaySection::Yesterday;
+        }
+        if ts >= starts.this_week {
+            return DaySection::ThisWeek;
+        }
+        if ts >= starts.last_week {
+            return DaySection::LastWeek;
+        }
+        let month = crate::datefmt::month_key(ts);
+        if month == starts.month {
+            DaySection::EarlierThisMonth
         } else {
-            DaySection::Older
+            DaySection::Month(month, month.0 == starts.month.0)
         }
     }
 
@@ -216,9 +228,10 @@ impl DaySection {
             DaySection::None => String::new(),
             DaySection::Today => i18n("Today"),
             DaySection::Yesterday => i18n("Yesterday"),
-            DaySection::LastWeek => i18n("Last 7 days"),
-            DaySection::LastFortnight => i18n("Last 14 days"),
-            DaySection::Older => i18n("Older"),
+            DaySection::ThisWeek => i18n("This week"),
+            DaySection::LastWeek => i18n("Last week"),
+            DaySection::EarlierThisMonth => i18n("Earlier this month"),
+            DaySection::Month(month, this_year) => crate::datefmt::month_heading(month, !this_year),
         }
     }
 }

@@ -3814,11 +3814,11 @@ msgid_plural "{n} more tags: {names}"
 msgstr[0] "{n} autre étiquette : {names}"
 msgstr[1] "{n} autres étiquettes : {names}"
 
-msgid "Last 14 days"
-msgstr "14 derniers jours"
+msgid "This week"
+msgstr "Cette semaine"
 
-msgid "Older"
-msgstr "Plus ancien"
+msgid "Earlier this month"
+msgstr "Plus tôt ce mois-ci"
 
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
