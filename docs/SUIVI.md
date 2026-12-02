@@ -176,6 +176,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `ef6bf83` | Numérotation bêta (propriétaire, 2026-11-22) : 0.x jusqu’à 1.0.0 stable ; 1.0.0, 1.0.1, 1.0.2 → 0.1.0, 0.1.1, 0.1.2 partout (Cargo, snap, AppStream en `type="development"`, CHANGELOG, RELEASE_NOTES, SUIVI) ; version 0.1.3 ; titre « (beta) » dans `release.yml` ; avertissement bêta dans le README |
 | `1c70947` | Composeur sans ligne « Répondre à » (propriétaire, 2026-11-30) : le bouton Cc / Cci n’ajoute que Cc et Cci ; une réponse suit toujours le Reply-To du message reçu |
 | `0f99d73` | Lecteur : l’en-tête est repeint en entier à chaque nouveau sujet (deux fonds à un millième d’écart), contre les restes de jambages de l’ancien titre vus chez le propriétaire (Wayland, NVIDIA) ; non reproductible sous X11, à vérifier sur sa machine |
+| `ab7d0cc` | Liste : titres de dates calendaires (propriétaire, 2026-12-02) : Aujourd’hui, Hier, Cette semaine, La semaine dernière, Plus tôt ce mois-ci, puis un titre par mois (année si autre année) ; semaine selon la région (glibc) ; traductions des 11 catalogues |
 
 ## Décisions prises
 
