@@ -178,6 +178,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `0f99d73` | Lecteur : l’en-tête est repeint en entier à chaque nouveau sujet (deux fonds à un millième d’écart), contre les restes de jambages de l’ancien titre vus chez le propriétaire (Wayland, NVIDIA) ; non reproductible sous X11, à vérifier sur sa machine |
 | `ab7d0cc` | Liste : titres de dates calendaires (propriétaire, 2026-12-02) : Aujourd’hui, Hier, Cette semaine, La semaine dernière, Plus tôt ce mois-ci, puis un titre par mois (année si autre année) ; semaine selon la région (glibc) ; traductions des 11 catalogues |
 | `44de69a` | Paquets en artefacts non zippés (`archive: false`, upload-artifact v7) : Flatpak, AppImage, snap (CI et version) ; `release.yml` les récupère avec download-artifact v8 par motif de fichier |
+| `0eb910b` | Flatpak et snap nommés `Tegami-Mail-<version>` (propriétaire, 2026-12-02) ; l’AppImage garde son nom (mises à jour zsync) ; README vers la dernière version |
 
 ## Décisions prises
 
