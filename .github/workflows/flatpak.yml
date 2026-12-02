@@ -3,7 +3,7 @@
 # rather than on every push: the GNOME runtime, the SDK and a release build
 # take a while, and a bundle is wanted for a release, not for each commit.
 #
-# The result is the `flatpak` artifact: tegami-mail.flatpak, installed with
+# The result is the artifact tegami-mail.flatpak, the bundle itself, installed with
 #   flatpak install --user tegami-mail.flatpak
 # (the GNOME 50 runtime comes from Flathub, which `flatpak install` asks for).
 
@@ -50,8 +50,10 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: flatpak
           path: tegami-mail.flatpak
+          # Uploaded as the file itself, not zipped: the artifact is named
+          # after it and downloads ready to install.
+          archive: false
           retention-days: 30
 
       - uses: actions/upload-artifact@v7

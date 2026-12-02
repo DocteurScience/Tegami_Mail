@@ -135,8 +135,10 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: steps.snap.outcome == 'success'
         with:
-          name: snap
           path: "*.snap"
+          # Uploaded as the file itself, not zipped: the artifact is named
+          # after it and downloads ready to install.
+          archive: false
 
       - name: Fail if the snap did not build
         if: steps.snap.outcome != 'success'

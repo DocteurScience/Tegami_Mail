@@ -50,8 +50,10 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: snap
           path: "*.snap"
+          # Uploaded as the file itself, not zipped: the artifact is named
+          # after it and downloads ready to install.
+          archive: false
           retention-days: 30
 
   publish:
@@ -62,9 +64,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/download-artifact@v4
+      # The packages, which are artifacts named after their files (uploaded
+      # with archive: false, which download-artifact reads from v8).
+      - uses: actions/download-artifact@v8
         with:
-          pattern: '{flatpak,appimage,snap}'
+          pattern: '{*.flatpak,*.AppImage,*.snap}'
           path: packages
           merge-multiple: true
 

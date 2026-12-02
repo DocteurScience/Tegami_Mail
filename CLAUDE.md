@@ -62,8 +62,8 @@ Le redesign suit [docs/DESIGN.md](docs/DESIGN.md) et
   Un échec du snap à l'étape `gnome/cleanup` a déjà été passager.
 - Flatpak : workflow `.github/workflows/flatpak.yml`, à la demande
   (`gh workflow run flatpak.yml --repo DocteurScience/Tegami_Mail`) ;
-  artefact `flatpak` (bundle `tegami-mail.flatpak`). AppImage : de même avec
-  `appimage.yml` (artefact `appimage`, script `tools/build-appimage.sh`). Les artefacts ne se
+  artefact `tegami-mail.flatpak`, le bundle lui-même, sans zip (`archive: false`). AppImage : de même avec
+  `appimage.yml` (artefact `Tegami.Mail-x86_64.AppImage`, script `tools/build-appimage.sh`). Les artefacts ne se
   téléchargent pas depuis la session cloud (stockage GitHub bloqué).
 - Versions : bêta numérotée 0.x jusqu’à la première version stable, 1.0.0
   (décision du propriétaire, 2026-11-22) ; le titre des versions GitHub 0.x
