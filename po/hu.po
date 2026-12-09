@@ -3759,9 +3759,6 @@ msgid_plural "{n} more tags: {names}"
 msgstr[0] "További {n} címke: {names}"
 msgstr[1] "További {n} címke: {names}"
 
-msgid "This week"
-msgstr "Ezen a héten"
-
 msgid "Earlier this month"
 msgstr "Korábban ebben a hónapban"
 

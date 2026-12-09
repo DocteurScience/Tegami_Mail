@@ -469,7 +469,7 @@ fn a_hidden_reply_selects_its_conversation_row() {
 }
 
 /// #435: mail falls under calendar headings, the boundaries at midnight:
-/// today, yesterday, this week, last week, earlier this month, then a
+/// today, yesterday, each earlier day of this week, last week, earlier this month, then a
 /// heading per month, with its year only when it is not this one. Mail
 /// dated ahead of the clock goes under Today.
 #[test]
@@ -498,8 +498,9 @@ fn mail_falls_under_its_days_heading() {
     assert_eq!(of(today), DaySection::Today);
     assert_eq!(of(today - 1), DaySection::Yesterday);
     assert_eq!(of(today - day), DaySection::Yesterday);
-    assert_eq!(of(today - day - 1), DaySection::ThisWeek);
-    assert_eq!(of(today - 2 * day), DaySection::ThisWeek);
+    // Monday 30 November, under its own day's heading.
+    assert_eq!(of(today - day - 1), DaySection::Weekday(1));
+    assert_eq!(of(today - 2 * day), DaySection::Weekday(1));
     assert_eq!(of(today - 2 * day - 1), DaySection::LastWeek);
     assert_eq!(of(today - 9 * day), DaySection::LastWeek);
     // Sunday 22 November: before last week, in another month.

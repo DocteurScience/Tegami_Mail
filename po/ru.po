@@ -3791,9 +3791,6 @@ msgstr[0] "Ещё {n} тег: {names}"
 msgstr[1] "Ещё {n} тега: {names}"
 msgstr[2] "Ещё {n} тегов: {names}"
 
-msgid "This week"
-msgstr "На этой неделе"
-
 msgid "Earlier this month"
 msgstr "Ранее в этом месяце"
 

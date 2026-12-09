@@ -3813,9 +3813,6 @@ msgid_plural "{n} more tags: {names}"
 msgstr[0] "{n} weiterer Tag: {names}"
 msgstr[1] "{n} weitere Tags: {names}"
 
-msgid "This week"
-msgstr "Diese Woche"
-
 msgid "Earlier this month"
 msgstr "Früher in diesem Monat"
 

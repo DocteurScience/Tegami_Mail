@@ -180,16 +180,18 @@ pub(crate) struct RowMeta {
 
 /// The date heading a row sits under while the list is grouped by date
 /// (#435). `None` everywhere when it is not: one section, and no heading.
-/// Calendar periods, not rolling ones (owner's decision, 2026-12-02): the
-/// week the locale counts, then one heading per month, so a message keeps
-/// its heading for as long as the period lasts.
+/// Calendar periods, not rolling ones (owner's decision, 2026-12-02): a
+/// heading per day of this week, where the exact day matters most, then
+/// last week and one heading per month, so the list stays short further
+/// back (owner's decision, 2026-12-09).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(super) enum DaySection {
     #[default]
     None,
     Today,
     Yesterday,
-    ThisWeek,
+    /// An earlier day of this week, by its weekday, 0 for Sunday.
+    Weekday(u32),
     LastWeek,
     EarlierThisMonth,
     /// An earlier month, as (year, month), and whether its year is this
@@ -210,7 +212,7 @@ impl DaySection {
             return DaySection::Yesterday;
         }
         if ts >= starts.this_week {
-            return DaySection::ThisWeek;
+            return DaySection::Weekday(crate::datefmt::weekday(ts));
         }
         if ts >= starts.last_week {
             return DaySection::LastWeek;
@@ -228,7 +230,7 @@ impl DaySection {
             DaySection::None => String::new(),
             DaySection::Today => i18n("Today"),
             DaySection::Yesterday => i18n("Yesterday"),
-            DaySection::ThisWeek => i18n("This week"),
+            DaySection::Weekday(day) => crate::datefmt::weekday_heading(day),
             DaySection::LastWeek => i18n("Last week"),
             DaySection::EarlierThisMonth => i18n("Earlier this month"),
             DaySection::Month(month, this_year) => crate::datefmt::month_heading(month, !this_year),

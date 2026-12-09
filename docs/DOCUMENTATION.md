@@ -1532,7 +1532,8 @@ and shows the circles. A layout, columns, date headings or a tint chosen in
 an earlier version keep their stored values.
 
 Sorted by date, the list runs under calendar headings: **Today**,
-**Yesterday**, **This week**, **Last week**, **Earlier this month**, then
+**Yesterday**, the name of each earlier day of this week (**Monday**…),
+**Last week**, **Earlier this month**, then
 one heading per month, with its year when it is not this one ("November",
 "December 2025"). The week starts on the day the system's region starts it
 on: Monday in France, Sunday in the United States.

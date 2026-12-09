@@ -394,6 +394,30 @@ pub(crate) fn month_heading((year, month): (i32, u32), with_year: bool) -> Strin
     }
 }
 
+/// The weekday a timestamp falls on, locally, 0 for Sunday to 6 for
+/// Saturday.
+pub(crate) fn weekday(ts: i64) -> u32 {
+    local(ts).map_or(0, |dt| dt.day_of_week().rem_euclid(7) as u32)
+}
+
+/// A weekday's full name as a heading, capitalised: "Wednesday",
+/// "Mercredi". `day` is 0 for Sunday to 6 for Saturday.
+pub(crate) fn weekday_heading(day: u32) -> String {
+    // Sunday 29 November 2026, then the days after it.
+    let Some(dt) = glib::DateTime::from_local(2026, 11, 29, 12, 0, 0.0)
+        .and_then(|sunday| sunday.add_days((day % 7) as i32))
+        .ok()
+    else {
+        return String::new();
+    };
+    let name = fmt(&dt, "%A");
+    let mut chars = name.chars();
+    match chars.next() {
+        Some(first) => first.to_uppercase().chain(chars).collect(),
+        None => String::new(),
+    }
+}
+
 /// The day weeks start on in the locale, 0 for Sunday to 6 for Saturday:
 /// Monday in France, Sunday in the United States. Read once.
 pub(crate) fn first_weekday() -> u32 {
@@ -470,6 +494,20 @@ mod tests {
         assert_eq!(first_weekday_from(19971130, 7), Some(6));
         assert_eq!(first_weekday_from(19971130, 0), None);
         assert_eq!(first_weekday_from(42, 2), None);
+    }
+
+    /// A weekday heading names the day, capitalised, and the seven differ.
+    #[test]
+    fn weekday_headings_name_the_day() {
+        let names: Vec<String> = (0..7).map(weekday_heading).collect();
+        for n in &names {
+            assert!(n.chars().next().is_some_and(char::is_uppercase), "{n}");
+        }
+        let unique: std::collections::HashSet<_> = names.iter().collect();
+        assert_eq!(unique.len(), 7);
+        // 30 November 2026 is a Monday.
+        let monday = glib::DateTime::from_local(2026, 11, 30, 12, 0, 0.0).unwrap();
+        assert_eq!(weekday(monday.to_unix()), 1);
     }
 
     /// A month heading is the month's name, capitalised, with its year only

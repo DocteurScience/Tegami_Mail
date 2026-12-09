@@ -3825,9 +3825,6 @@ msgid_plural "{n} more tags: {names}"
 msgstr[0] "{n} ακόμη ετικέτα: {names}"
 msgstr[1] "{n} ακόμη ετικέτες: {names}"
 
-msgid "This week"
-msgstr "Αυτή την εβδομάδα"
-
 msgid "Earlier this month"
 msgstr "Νωρίτερα αυτόν τον μήνα"
 

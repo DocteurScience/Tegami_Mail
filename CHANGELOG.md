@@ -5,8 +5,8 @@
 - **Composer:** no Reply-To row; the Cc / Bcc button adds Cc and Bcc. A
   reply to a message that has a Reply-To still goes to that address.
 - **Date headings:** the list groups mail by calendar periods, not rolling
-  ones: Today, Yesterday, This week, Last week, Earlier this month, then a
-  heading per month. The week starts on the region's first day.
+  ones: Today, Yesterday, a heading per earlier day of this week (Monday…),
+  Last week, Earlier this month, then a heading per month. The week starts on the region's first day.
 - **Reading pane:** a new subject repaints the whole header, so no trace
   of the previous subject's descenders stays under it (seen on Wayland
   with an NVIDIA card).

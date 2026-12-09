@@ -3494,9 +3494,6 @@ msgid_plural "{n} more tags: {names}"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "This week"
-msgstr ""
-
 msgid "Earlier this month"
 msgstr ""
 
