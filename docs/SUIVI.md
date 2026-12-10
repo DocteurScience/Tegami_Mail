@@ -182,6 +182,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `6805f65` | Titres de dates : un titre par jour pour la semaine en cours (nom du jour), puis La semaine dernière, Plus tôt ce mois-ci, un titre par mois (propriétaire, 2026-12-09) |
 | `aac2ab2` | Liste : sujet des messages lus en pleine couleur et taille, graisse 500 (retour du propriétaire, 2026-12-10) |
 | `c7bcbf3` | Liste : la ligne d’une conversation porte les étiquettes de tous ses messages du dossier, comme l’en-tête du lecteur (retour du propriétaire, 2026-12-10) |
+| `db29829` | Liste : l’ascenseur tenu immobile ne fait plus tressauter la liste ; pendant le glissement, la position suit le pointeur seul, pas l’estimation de hauteur de GtkListView (retour du propriétaire, 2026-12-10) |
 
 ## Décisions prises
 
