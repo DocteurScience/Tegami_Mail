@@ -472,3 +472,16 @@ fn thread_ids_skips_messages_with_no_headers() {
     // that would match every message with an empty message_id.
     assert!(thread_ids(&[msg(1, 1, 10)]).is_empty());
 }
+
+/// A conversation's row wears the tags of every message it holds: a tag
+/// put on a reply shows on it, as in the reader's header.
+#[test]
+fn a_rows_tags_come_from_the_whole_conversation() {
+    let first = std::rc::Rc::new(crate::models::test_util::msg(1, 1, 10));
+    let mut reply = crate::models::test_util::msg(1, 1, 11);
+    reply.keywords = vec!["Work".into()];
+    let thread = [first, std::rc::Rc::new(reply)];
+    let (keywords, labels) = crate::models::thread_tag_sets(thread.iter().map(|m| &**m));
+    assert_eq!(keywords, ["Work"]);
+    assert!(labels.is_empty());
+}

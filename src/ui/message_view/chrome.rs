@@ -121,25 +121,8 @@ impl MessageView {
     }
 }
 
-/// Every keyword and label a conversation's messages carry, each once, in
-/// the order they first appear: the conversation's tags, as the list's row
-/// for it shows them.
 pub(super) fn thread_tag_sets(thread: &[crate::models::Message]) -> (Vec<String>, Vec<String>) {
-    let mut keywords: Vec<String> = Vec::new();
-    let mut labels: Vec<String> = Vec::new();
-    for m in thread {
-        for k in &m.keywords {
-            if !keywords.iter().any(|x| x.eq_ignore_ascii_case(k)) {
-                keywords.push(k.clone());
-            }
-        }
-        for l in &m.labels {
-            if !labels.contains(l) {
-                labels.push(l.clone());
-            }
-        }
-    }
-    (keywords, labels)
+    crate::models::thread_tag_sets(thread)
 }
 
 #[cfg(test)]

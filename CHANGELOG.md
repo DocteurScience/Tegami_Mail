@@ -4,6 +4,8 @@
 
 - **Composer:** no Reply-To row; the Cc / Bcc button adds Cc and Bcc. A
   reply to a message that has a Reply-To still goes to that address.
+- **Message list:** a conversation's row shows the tags of all its
+  messages, so a tag put on a reply shows in the list as in the reader.
 - **Message list:** the subject of a read message is in full colour and
   size, a shade heavier than the text, so it stands apart from the preview.
 - **Date headings:** the list groups mail by calendar periods, not rolling

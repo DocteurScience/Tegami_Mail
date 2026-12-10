@@ -295,6 +295,7 @@ impl MessageList {
             starred: any_starred,
             answered,
             forwarded,
+            tags: (count > 1).then(|| crate::models::thread_tag_sets(msgs.iter().map(|m| &**m))),
             revealed: true,
             group: self.threading.then(|| key.clone()),
             ..Default::default()

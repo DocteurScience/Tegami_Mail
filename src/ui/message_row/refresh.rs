@@ -258,7 +258,7 @@ impl Row {
         });
         w.tags_box.set_visible(col(ListColumn::Tags));
         w.tags_col.set_visible(single && col(ListColumn::Tags));
-        self.render_tags(msg, shared, look);
+        self.render_tags(msg, meta.tags.as_ref(), shared, look);
         if !single {
             // The chips go on a line of their own under the preview
             // (docs/DESIGN.md, "Message list").
@@ -341,14 +341,23 @@ impl Row {
     /// Rebuild the row's chips when the keywords, the labels or the tags
     /// changed: one pill per tag the message carries (#71), then one per
     /// Gmail label no tag stands for (#374).
-    fn render_tags(&self, msg: &Message, shared: &RowShared, look: &RowLook) {
+    /// The row's chips: the conversation's tags on a head row, the
+    /// message's own otherwise.
+    fn render_tags(
+        &self,
+        msg: &Message,
+        thread: Option<&(Vec<String>, Vec<String>)>,
+        shared: &RowShared,
+        look: &RowLook,
+    ) {
+        let (keywords, labels) = thread.map_or((&msg.keywords, &msg.labels), |(k, l)| (k, l));
         let folder = look
             .folder_pills
             .get(&(msg.account_id, msg.folder_id))
             .cloned();
         let want = Some((
-            msg.keywords.clone(),
-            msg.labels.clone(),
+            keywords.clone(),
+            labels.clone(),
             look.tags_gen,
             folder.clone(),
         ));
@@ -373,7 +382,7 @@ impl Row {
             tags_box.append(&chip);
         }
         let tags = shared.tags.borrow();
-        let pills = msg.pills(&tags);
+        let pills = crate::models::pills(keywords, labels, &tags);
         let (shown, hidden) = split_chips(pills.len());
         for pill in &pills[..shown] {
             let chip = pill_chip(pill, 14);

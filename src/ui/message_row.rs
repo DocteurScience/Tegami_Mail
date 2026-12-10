@@ -164,6 +164,10 @@ pub(crate) struct RowMeta {
     /// row speaks for it, and the arrow says whether it has been answered.
     pub(super) answered: bool,
     pub(super) forwarded: bool,
+    /// The conversation's tags, as (keywords, labels), gathered from every
+    /// message of it this folder holds (heads only): a tag put on a reply
+    /// shows on the row, as it does in the reader's header.
+    pub(super) tags: Option<(Vec<String>, Vec<String>)>,
     /// The row's height is open. False only while a reply slides shut
     /// before it is taken out of the list.
     pub(super) revealed: bool,

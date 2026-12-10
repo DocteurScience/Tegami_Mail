@@ -213,11 +213,6 @@ impl Message {
         self.labels.retain(|l| !label_names_tag(l, tag));
     }
 
-    /// The pills the message wears in the list and the reader; see [`pills`].
-    pub(crate) fn pills<'a>(&self, tags: &'a [crate::config::Tag]) -> Vec<Pill<'a>> {
-        pills(&self.keywords, &self.labels, tags)
-    }
-
     /// Strip interior NUL bytes from every text field. GTK's C strings end at
     /// the first NUL and glib panics rather than truncate when handed one
     /// mid-string — a single message with a stray 0x00 in its envelope (they
@@ -270,6 +265,30 @@ impl Message {
 pub(crate) enum Pill<'a> {
     Tag(&'a crate::config::Tag),
     Label(String),
+}
+
+/// Every keyword and label a conversation's messages carry, each once, in
+/// the order they first appear: the conversation's tags, which the reader's
+/// header and the list's row for it both show. Keywords compare without
+/// case, as IMAP's do.
+pub(crate) fn thread_tag_sets<'a>(
+    thread: impl IntoIterator<Item = &'a Message>,
+) -> (Vec<String>, Vec<String>) {
+    let mut keywords: Vec<String> = Vec::new();
+    let mut labels: Vec<String> = Vec::new();
+    for m in thread {
+        for k in &m.keywords {
+            if !keywords.iter().any(|x| x.eq_ignore_ascii_case(k)) {
+                keywords.push(k.clone());
+            }
+        }
+        for l in &m.labels {
+            if !labels.contains(l) {
+                labels.push(l.clone());
+            }
+        }
+    }
+    (keywords, labels)
 }
 
 /// The tags a message carries, in the order Settings lists them, then the
