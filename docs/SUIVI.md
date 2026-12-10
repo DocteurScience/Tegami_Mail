@@ -181,6 +181,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `0eb910b` | Flatpak et snap nommés `Tegami-Mail-<version>` (propriétaire, 2026-12-02) ; l’AppImage garde son nom (mises à jour zsync) ; README vers la dernière version |
 | `6805f65` | Titres de dates : un titre par jour pour la semaine en cours (nom du jour), puis La semaine dernière, Plus tôt ce mois-ci, un titre par mois (propriétaire, 2026-12-09) |
 | `aac2ab2` | Liste : sujet des messages lus en pleine couleur et taille, graisse 500 (retour du propriétaire, 2026-12-10) |
+| `c7bcbf3` | Liste : la ligne d’une conversation porte les étiquettes de tous ses messages du dossier, comme l’en-tête du lecteur (retour du propriétaire, 2026-12-10) |
 
 ## Décisions prises
 
