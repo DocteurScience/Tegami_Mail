@@ -4,6 +4,8 @@
 
 - **Composer:** no Reply-To row; the Cc / Bcc button adds Cc and Bcc. A
   reply to a message that has a Reply-To still goes to that address.
+- **Message list:** the subject of a read message is in full colour and
+  size, a shade heavier than the text, so it stands apart from the preview.
 - **Date headings:** the list groups mail by calendar periods, not rolling
   ones: Today, Yesterday, a heading per earlier day of this week (Monday…),
   Last week, Earlier this month, then a heading per month. The week starts on the region's first day.

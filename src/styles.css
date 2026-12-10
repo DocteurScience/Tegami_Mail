@@ -897,9 +897,11 @@ flowbox.attach-flow > flowboxchild {
   font-weight: 800;
 }
 
+/* The subject is what a card is read for: full colour and size, a shade
+   heavier than body text, so it stands apart from the dimmed preview
+   below it even once read (owner's feedback, 2026-12-10). */
 .message-subject {
-  opacity: 0.85;
-  font-size: 0.95em;
+  font-weight: 500;
 }
 
 .message-subject.unread {
