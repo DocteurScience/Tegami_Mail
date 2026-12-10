@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Message list:** dragging the scrollbar thumb no longer makes the rows
+  jump back and forth while the thumb is held still.
 - **Composer:** no Reply-To row; the Cc / Bcc button adds Cc and Bcc. A
   reply to a message that has a Reply-To still goes to that address.
 - **Message list:** a conversation's row shows the tags of all its

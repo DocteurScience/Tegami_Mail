@@ -1,6 +1,7 @@
 //! The scrollbar's date: while the list's scrollbar is dragged, a label by
 //! its thumb names the month and year of the rows in the middle of the
 //! view, as Photos does, so a long folder can be browsed back by the year.
+//! It also steadies the thumb's drag: see [`Steady`].
 
 use super::types::MessageListInput;
 use super::MessageList;
@@ -41,6 +42,7 @@ pub(super) fn watch_scrollbar(
     });
     bar.add_controller(motion);
 
+    let range = bar.first_child().and_downcast::<gtk::Range>();
     let scrub = Rc::new(Scrub {
         scroller: scroller.clone(),
         overlay,
@@ -49,7 +51,12 @@ pub(super) fn watch_scrollbar(
         shared: shared.clone(),
         tick: RefCell::new(None),
         gen: Cell::new(0),
+        steady: RefCell::new(None),
     });
+    if let Some(range) = range {
+        let scrub = scrub.clone();
+        range.connect_change_value(move |_, scroll, value| scrub.change_value(scroll, value));
+    }
     // Watched, not handled: the bar drags as it always does.
     let events = gtk::EventControllerLegacy::new();
     events.set_propagation_phase(gtk::PropagationPhase::Capture);
@@ -80,11 +87,70 @@ struct Scrub {
     tick: RefCell<Option<gtk::TickCallbackId>>,
     /// Bumped by each press, so a fade from an earlier one leaves it be.
     gen: Cell<u64>,
+    /// The drag under way, from the press to the release.
+    steady: RefCell<Option<Steady>>,
+}
+
+/// The thumb's drag, held steady. The bar turns the pointer into a
+/// value against the list's height, but the list only estimates the
+/// height of the rows it has not laid out, from those on screen, and the
+/// date headings count only once shown. Each value the bar sets brings
+/// other rows on screen, so another height, so another value for the same
+/// pointer: the rows jumped back and forth while the thumb was held still.
+/// Here the value follows the pointer's place along the track alone,
+/// against the height the list had when the drag began, and a pointer
+/// that has not moved leaves the rows where they are.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(super) struct Steady {
+    /// Where along the track the pointer was, from 0 to 1.
+    at: f64,
+    /// The list's height when the drag began.
+    upper: f64,
+    /// The rows in the list then: rows added since mean another height.
+    rows: usize,
+}
+
+/// How far, along the track, the pointer has to go to move the rows: well
+/// under a pixel of a track, so that only a still pointer is left out.
+const STILL: f64 = 1e-4;
+
+impl Steady {
+    /// The value for the bar's `value`, worked out against `upper`, or
+    /// `None` to leave the rows be. The ends are the list's real ends.
+    pub(super) fn value(
+        held: &mut Option<Steady>,
+        value: f64,
+        (lower, upper, page): (f64, f64, f64),
+        rows: usize,
+    ) -> Option<f64> {
+        let span = upper - lower - page;
+        if span <= 0.0 {
+            return None;
+        }
+        let at = ((value - lower) / span).clamp(0.0, 1.0);
+        let start = Steady { at, upper, rows };
+        let steady = match held {
+            Some(s) if s.rows == rows => s,
+            _ => {
+                *held = Some(start);
+                return Some(lower + at * span);
+            }
+        };
+        if (at - steady.at).abs() < STILL {
+            return None;
+        }
+        steady.at = at;
+        if at >= 1.0 {
+            return Some(upper - page);
+        }
+        Some((lower + at * (steady.upper - lower - page)).min(upper - page))
+    }
 }
 
 impl Scrub {
     fn start(self: &Rc<Self>) {
         self.gen.set(self.gen.get() + 1);
+        self.steady.replace(None);
         if self.tick.borrow().is_some() {
             return;
         }
@@ -100,6 +166,7 @@ impl Scrub {
     }
 
     fn stop(self: &Rc<Self>) {
+        self.steady.replace(None);
         if let Some(id) = self.tick.take() {
             id.remove();
         }
@@ -112,6 +179,21 @@ impl Scrub {
                 }
             }
         });
+    }
+
+    /// A drag of the thumb sets the value [`Steady`] works out; the bar's
+    /// other moves, a page at a time or by the keys, go as they do.
+    fn change_value(&self, scroll: gtk::ScrollType, value: f64) -> glib::Propagation {
+        if scroll != gtk::ScrollType::Jump || self.tick.borrow().is_none() {
+            return glib::Propagation::Proceed;
+        }
+        let adj = self.scroller.vadjustment();
+        let bounds = (adj.lower(), adj.upper(), adj.page_size());
+        let rows = self.shared.model.len();
+        if let Some(v) = Steady::value(&mut self.steady.borrow_mut(), value, bounds, rows) {
+            adj.set_value(v);
+        }
+        glib::Propagation::Stop
     }
 
     /// Name the month the middle of the view is in, beside the thumb. A
@@ -176,5 +258,38 @@ impl Scrub {
         if self.label.margin_top() != top {
             self.label.set_margin_top(top);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Steady;
+
+    #[test]
+    fn a_still_thumb_keeps_the_rows_where_they_are() {
+        let mut held = None;
+        // The drag begins halfway down a list 10 000 high, 1 000 on screen.
+        let v = Steady::value(&mut held, 4500.0, (0.0, 10_000.0, 1000.0), 300);
+        assert_eq!(v, Some(4500.0));
+        // The list now thinks itself taller: the bar asks for another value
+        // for a pointer that stayed put. The rows stay.
+        let v = Steady::value(&mut held, 4600.0, (0.0, 10_200.0, 1000.0), 300);
+        assert_eq!(v, None);
+        // The pointer moves on: the value follows it against the height
+        // the drag began with, not the estimate of the moment.
+        let v = Steady::value(&mut held, 5520.0, (0.0, 10_200.0, 1000.0), 300);
+        assert_eq!(v, Some(5400.0));
+        // The end of the track is the end of the list.
+        let v = Steady::value(&mut held, 9200.0, (0.0, 10_200.0, 1000.0), 300);
+        assert_eq!(v, Some(9200.0));
+    }
+
+    #[test]
+    fn rows_added_under_the_drag_start_it_afresh() {
+        let mut held = None;
+        Steady::value(&mut held, 4500.0, (0.0, 10_000.0, 1000.0), 300);
+        let v = Steady::value(&mut held, 30_000.0, (0.0, 61_000.0, 1000.0), 3000);
+        assert_eq!(v, Some(30_000.0));
+        assert_eq!(held.map(|s| s.upper), Some(61_000.0));
     }
 }
