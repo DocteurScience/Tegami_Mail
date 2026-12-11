@@ -217,48 +217,72 @@ impl Scrub {
         self.label.add_css_class("shown");
     }
 
-    /// The date of the row across the middle of the view.
+    /// The date of the row across the middle of the view: the row drawn
+    /// there, as the view picks it, and its place in the list, rather than
+    /// the rows' own idea of where they are, which an earlier binding can
+    /// leave behind and which named a month a year off. A date heading
+    /// across the middle gives way to the row just below it.
     fn middle_date(&self) -> Option<i64> {
         let view = self.scroller.child()?;
-        let middle = view.height() as f32 / 2.0;
-        self.shared.bound_rows().into_iter().find_map(|row| {
-            let widget = row.widget()?;
-            let top = widget.compute_point(&view, &gtk::graphene::Point::new(0.0, 0.0))?;
-            let inside = top.y() <= middle && middle < top.y() + widget.height() as f32;
-            let data = row.data()?;
-            inside.then(|| {
-                data.meta
-                    .latest_at
-                    .as_ref()
-                    .map_or(data.msg.timestamp, |l| l.0)
+        let x = f64::from(view.width()) / 2.0;
+        let middle = f64::from(view.height()) / 2.0;
+        let rows = self.shared.bound_rows();
+        let flags = gtk::PickFlags::INSENSITIVE | gtk::PickFlags::NON_TARGETABLE;
+        [middle, middle + 32.0, middle - 32.0]
+            .into_iter()
+            .find_map(|y| {
+                let hit = view.pick(x, y, flags)?;
+                let row = rows.iter().find(|row| {
+                    row.widget().is_some_and(|w| {
+                        hit == w || hit.is_ancestor(&w) || w.parent() == Some(hit.clone())
+                    })
+                })?;
+                let data = self.shared.model.row(row.position()?)?;
+                Some(
+                    data.meta
+                        .latest_at
+                        .as_ref()
+                        .map_or(data.msg.timestamp, |l| l.0),
+                )
             })
-        })
     }
 
-    /// Level with the middle of the thumb, worked out as the bar draws it,
-    /// kept inside the view.
+    /// Level with the middle of the thumb as the bar draws it, kept inside
+    /// the view. Worked out from the list's height, it moved with each new
+    /// estimate of that height while the thumb stood still, and fell short
+    /// of the thumb.
     fn place(&self) {
-        let adj = self.scroller.vadjustment();
-        let track = self.bar.height() as f64;
-        let (value, page, upper) = (adj.value(), adj.page_size(), adj.upper());
-        if track <= 0.0 || upper <= page {
-            return;
-        }
-        let thumb = (page / upper * track).clamp(40.0_f64.min(track), track);
-        let middle = value / (upper - page) * (track - thumb) + thumb / 2.0;
-        let Some(at) = self.bar.compute_point(
-            &self.overlay,
-            &gtk::graphene::Point::new(0.0, middle as f32),
-        ) else {
+        let Some(bounds) = slider(&self.bar).and_then(|s| s.compute_bounds(&self.overlay)) else {
             return;
         };
-        let height = self.label.measure(gtk::Orientation::Vertical, -1).1;
+        let at = bounds.y() + bounds.height() / 2.0;
+        // A measure counts the margins, the one that places the label
+        // included: left in, the label's place hung on its last place.
+        let height = self.label.measure(gtk::Orientation::Vertical, -1).1
+            - self.label.margin_top()
+            - self.label.margin_bottom();
         let room = self.overlay.height() - height - 6;
-        let top = (at.y() as i32 - height / 2).clamp(6, room.max(6));
+        let top = (at.round() as i32 - height / 2).clamp(6, room.max(6));
         if self.label.margin_top() != top {
             self.label.set_margin_top(top);
         }
     }
+}
+
+/// The bar's thumb, which GTK names "slider" in its CSS.
+fn slider(bar: &gtk::Widget) -> Option<gtk::Widget> {
+    let mut todo = vec![bar.clone()];
+    while let Some(w) = todo.pop() {
+        if w.css_name() == "slider" {
+            return Some(w);
+        }
+        let mut child = w.first_child();
+        while let Some(c) = child {
+            child = c.next_sibling();
+            todo.push(c);
+        }
+    }
+    None
 }
 
 #[cfg(test)]
