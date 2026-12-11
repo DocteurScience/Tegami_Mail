@@ -16,6 +16,7 @@ mod encoding;
 mod i18n;
 mod mail;
 mod models;
+mod open_timing;
 mod ram_cache;
 mod rng;
 mod services;

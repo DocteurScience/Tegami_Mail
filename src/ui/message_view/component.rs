@@ -395,16 +395,22 @@ impl Component for MessageView {
                 folder_labels,
                 instant,
                 sent,
-            } => self.on_show(
-                thread,
-                allow_remote,
-                account_name,
-                loading,
-                primary,
-                folder_labels,
-                instant,
-                sent,
-            ),
+            } => {
+                crate::open_timing::step(format_args!(
+                    "reader shows {} message(s), loading={loading}",
+                    thread.len()
+                ));
+                self.on_show(
+                    thread,
+                    allow_remote,
+                    account_name,
+                    loading,
+                    primary,
+                    folder_labels,
+                    instant,
+                    sent,
+                )
+            }
             MessageViewInput::LoadRemoteOnce => self.on_load_remote_once(&sender),
             MessageViewInput::AllowSenderAlways => self.on_allow_sender_always(&sender),
             MessageViewInput::Print => self.on_print(),

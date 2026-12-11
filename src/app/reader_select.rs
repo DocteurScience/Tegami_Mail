@@ -413,6 +413,7 @@ impl AppModel {
         solo: bool,
         sender: ComponentSender<Self>,
     ) {
+        crate::open_timing::start(m.id);
         if !self.reader_shown() {
             self.select_without_reader(m, thread, &sender);
             return;

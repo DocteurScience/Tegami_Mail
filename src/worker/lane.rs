@@ -214,6 +214,7 @@ pub(super) fn serve_cached_body(
     if body == "(empty message)" {
         return false;
     }
+    tracing::info!(target: "tegami::timing", "cache: body of uid {uid} in {path} served");
     emit(WorkerEvent::Body {
         message_id,
         path: path.to_string(),

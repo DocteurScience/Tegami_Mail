@@ -25,11 +25,17 @@ fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
         WorkerEvent::Related {
             message_id,
             messages,
-        } => AppMsg::Related {
-            account_id,
-            message_id,
-            messages,
-        },
+        } => {
+            crate::open_timing::step(format_args!(
+                "conversation lookup answered ({} messages)",
+                messages.len()
+            ));
+            AppMsg::Related {
+                account_id,
+                message_id,
+                messages,
+            }
+        }
         WorkerEvent::ThreadSummaries { summaries } => AppMsg::ThreadSummaries {
             account_id,
             summaries,
@@ -191,6 +197,10 @@ fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
             path,
             body,
         } => {
+            crate::open_timing::step(format_args!(
+                "body of {message_id} in ({} bytes)",
+                body.len()
+            ));
             let body = crate::desktop::legacy::current_markup(body);
             AppMsg::Body {
                 account_id,

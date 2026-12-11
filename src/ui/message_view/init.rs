@@ -128,6 +128,7 @@ impl MessageView {
         let page_fade = self.page_fade.clone();
         self.webview.connect_load_changed(move |view, event| {
             if event == webkit6::LoadEvent::Finished {
+                crate::open_timing::step(format_args!("page loaded"));
                 page_fade.release(view);
                 let s = ready_sender.clone();
                 gtk::glib::timeout_add_local_once(

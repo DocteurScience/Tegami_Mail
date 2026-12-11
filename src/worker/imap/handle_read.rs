@@ -208,8 +208,15 @@ impl<E: Emit> ImapWorker<E> {
         let cache = &self.cache;
         let session = &mut self.session;
         let emit = &self.emit;
+        let started = std::time::Instant::now();
         match load_body_retry(session, account, &path, uid).await {
             Ok(rendered) => {
+                tracing::info!(
+                    target: "tegami::timing",
+                    "imap: body of uid {uid} in {path} fetched in {} ms ({} bytes shown)",
+                    started.elapsed().as_millis(),
+                    rendered.0.len()
+                );
                 deliver_body(
                     cache.as_ref(),
                     account_id,
