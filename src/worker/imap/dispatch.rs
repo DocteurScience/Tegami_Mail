@@ -35,6 +35,10 @@ impl<E: Emit> ImapWorker<E> {
         let Some(pending_bodies) = self.serve_from_cache(&req) else {
             return;
         };
+        // What the worker spends a while on holds whatever is opened next
+        // behind it: the log names it, and how long it took.
+        let started = std::time::Instant::now();
+        let what = request_head(&req);
         let Some(req) = self.ensure_session(req).await else {
             return;
         };
@@ -52,6 +56,10 @@ impl<E: Emit> ImapWorker<E> {
         }
 
         let after = self.dispatch(req, background, pending_bodies).await;
+        let ms = started.elapsed().as_millis();
+        if ms >= 300 {
+            tracing::info!(target: "tegami::timing", "imap: {what} took {ms} ms");
+        }
         if after == After::Skip {
             return;
         }
@@ -416,5 +424,48 @@ impl<E: Emit> ImapWorker<E> {
             }
             MailRequest::Reconnect | MailRequest::Settle { .. } => unreachable!("handled above"),
         }
+    }
+}
+
+/// The start of a request's debug form, its name and first fields, for the
+/// log: short, and without formatting a message's whole source.
+pub(in crate::worker) fn request_head(req: &MailRequest) -> String {
+    use std::fmt::Write;
+    struct Head(String);
+    impl Write for Head {
+        fn write_str(&mut self, s: &str) -> std::fmt::Result {
+            let room = 60usize.saturating_sub(self.0.len());
+            let cut = s.char_indices().nth(room).map_or(s.len(), |(i, _)| i);
+            self.0.push_str(&s[..cut]);
+            if cut < s.len() {
+                Err(std::fmt::Error)
+            } else {
+                Ok(())
+            }
+        }
+    }
+    let mut head = Head(String::new());
+    let _ = write!(head, "{req:?}");
+    head.0
+}
+
+#[cfg(test)]
+mod request_head_tests {
+    use super::*;
+
+    #[test]
+    fn a_request_is_named_in_a_few_words() {
+        let head = request_head(&MailRequest::LoadBody {
+            message_id: 7,
+            path: "INBOX".into(),
+            uid: 42,
+        });
+        assert!(head.starts_with("LoadBody"), "{head}");
+        let ids = (0..10_000).map(|i| format!("<{i}@example.org>")).collect();
+        let head = request_head(&MailRequest::LoadRelated { message_id: 1, ids });
+        assert!(
+            head.starts_with("LoadRelated") && head.chars().count() <= 60,
+            "{head}"
+        );
     }
 }

@@ -36,6 +36,20 @@ impl<E: Emit> ImapWorker<E> {
     /// download (#536), the IDLE resync, IDLE
     /// itself, and otherwise a plain wait for the next request.
     pub(super) async fn idle(&mut self) -> Idle {
+        let started = std::time::Instant::now();
+        let (what, next) = self.idle_step().await;
+        // A step that holds the worker holds a message being opened
+        // behind it: the log says which, and for how long.
+        let ms = started.elapsed().as_millis();
+        if ms >= 300 && !what.is_empty() {
+            tracing::info!(target: "tegami::timing", "imap: background {what} took {ms} ms");
+        }
+        next
+    }
+
+    /// One rung of [`Self::idle`], named for the log; waiting for the
+    /// user, in IDLE or not, has no name.
+    async fn idle_step(&mut self) -> (&'static str, Idle) {
         // Offline, the queues keep for when the network is back; on
         // a metered connection the work done ahead of the user waits
         // for an unmetered one (#442).
@@ -45,11 +59,11 @@ impl<E: Emit> ImapWorker<E> {
             // A search the user is waiting on (#509), before anything done
             // ahead of them.
             match self.session {
-                Some(_) => self.search_one_folder().await,
-                None => self.connect_or_wait().await,
+                Some(_) => ("text search", self.search_one_folder().await),
+                None => ("connect", self.connect_or_wait().await),
             }
         } else if !self.body_prefetch.is_empty() && ahead {
-            self.prefetch_one_body().await
+            ("body prefetch", self.prefetch_one_body().await)
         } else if let (true, true, Some(session)) =
             (self.folder_refresh_due, net, self.session.as_mut())
         {
@@ -62,9 +76,9 @@ impl<E: Emit> ImapWorker<E> {
                 &self.emit,
             )
             .await;
-            Idle::Again
+            ("folder names", Idle::Again)
         } else if self.sweep_due && self.session.is_some() && net {
-            self.sweep_unread().await
+            ("unread sweep", self.sweep_unread().await)
         } else if !self.prefetch.is_empty() && ahead {
             run_one_prefetch(
                 &mut self.prefetch,
@@ -76,7 +90,7 @@ impl<E: Emit> ImapWorker<E> {
             )
             .await;
             self.pending_resync = true;
-            Idle::Again
+            ("attachment prefetch", Idle::Again)
         } else if !self.refs_repair.is_empty()
             && self.session.is_some()
             && self.backfill.is_empty()
@@ -92,7 +106,7 @@ impl<E: Emit> ImapWorker<E> {
                 &self.emit,
             )
             .await;
-            Idle::Again
+            ("references repair", Idle::Again)
         } else if !self.label_fill.is_empty()
             && self.session.is_some()
             && self.backfill.is_empty()
@@ -106,27 +120,27 @@ impl<E: Emit> ImapWorker<E> {
                 &self.emit,
             )
             .await;
-            Idle::Again
+            ("label fill", Idle::Again)
         } else if !self.backfill.is_empty() && ahead {
             // Index the rest of the mailbox in the background. Connect first
             // for cached-folder accounts (which connect lazily); if still
             // offline, wait for a request instead of spinning.
             if self.session.is_none() {
-                self.connect_or_wait().await
+                ("connect", self.connect_or_wait().await)
             } else {
-                self.index_one_chunk().await
+                ("index", self.index_one_chunk().await)
             }
         } else if ahead && self.offline.due(&self.account) {
             // The account's offline period (#536), once the index is in.
             if self.session.is_none() {
-                self.connect_or_wait().await
+                ("connect", self.connect_or_wait().await)
             } else {
-                self.keep_offline_batch().await
+                ("offline download", self.keep_offline_batch().await)
             }
         } else if self.push_enabled && self.session.is_some() && self.idle_folder.is_some() && net {
-            self.idle_on_folder().await
+            ("", self.idle_on_folder().await)
         } else {
-            self.wait_for_request().await
+            ("", self.wait_for_request().await)
         }
     }
 

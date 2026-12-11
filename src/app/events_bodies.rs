@@ -285,6 +285,10 @@ impl AppModel {
         body: String,
         sender: ComponentSender<Self>,
     ) {
+        crate::open_timing::step(format_args!(
+            "body of {message_id} in ({} bytes)",
+            body.len()
+        ));
         // Interior NULs abort glib string conversion (labels and the
         // WebView document alike); decoded mail bodies can carry them.
         let body = if body.contains('\0') {

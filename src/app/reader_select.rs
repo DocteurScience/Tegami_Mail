@@ -90,6 +90,10 @@ impl AppModel {
                 message_id,
                 messages,
             } => {
+                crate::open_timing::step(format_args!(
+                    "conversation lookup answered ({} messages)",
+                    messages.len()
+                ));
                 if self
                     .current
                     .as_ref()

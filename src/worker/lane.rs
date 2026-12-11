@@ -48,7 +48,15 @@ pub(super) fn cache_lane(
             }
             continue;
         };
+        // The lane answers one request at a time: a slow answer holds the
+        // next message being opened behind it, so the log names it.
+        let started = std::time::Instant::now();
+        let what = super::imap::request_head(&req);
         let forward = answer_from_cache(c, account_id, protocol, req, summaries.as_ref(), &emit);
+        let ms = started.elapsed().as_millis();
+        if ms >= 100 {
+            tracing::info!(target: "tegami::timing", "cache: {what} took {ms} ms");
+        }
         if let Some(req) = forward {
             if tx.send(req).is_err() {
                 break;

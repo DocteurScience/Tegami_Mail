@@ -26,6 +26,7 @@ pub(super) mod backfill;
 mod bodies;
 pub(super) mod connect;
 mod dispatch;
+pub(in crate::worker) use dispatch::request_head;
 pub(super) mod fetch_mode;
 mod flag_sync;
 mod folders;
