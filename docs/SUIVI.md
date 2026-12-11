@@ -11,7 +11,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 
 - Base : import de Hylki 1.46.0, renommé Tegami Mail (commits du
   2026-10-31 et du 2026-11-01 jusqu'à `fd0ccce`).
-- Version : 0.1.3, bêta (numérotation 0.x jusqu'à la première version
+- Version : 0.1.4 (pas encore publiée), bêta (numérotation 0.x jusqu'à la première version
   stable, 1.0.0 ; décision du propriétaire, 2026-11-22). Les versions
   publiées en 1.0.0, 1.0.1 et 1.0.2 sont devenues 0.1.0, 0.1.1 et 0.1.2
   dans les documents ; leurs versions GitHub ont été supprimées par le

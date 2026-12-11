@@ -2,6 +2,22 @@
 
 Tegami Mail is an email client for GNOME, written in Rust with GTK 4 and libadwaita. It is a redesign of Hylki 1.46: the same engine, with a calmer, simpler interface. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 0.1.4
+
+Calendar date headings and a steadier list.
+
+### Changed:
+
+- The list groups mail by calendar periods: Today, Yesterday, a heading for each earlier day of this week, Last week, Earlier this month, then a heading per month. The week starts on your region's first day
+- A conversation's row shows the tags of all its messages, as the reader does
+- The subjects of read messages stand out more from their previews
+- The composer has no Reply-To field; a reply to a message with a Reply-To still goes to that address
+
+### Fixed:
+
+- The list no longer jumps back and forth while the scrollbar is held still, and the month shown beside it stays level with it and names the right month
+- No trace of the previous subject stays under the reader's header
+
 ## What's new in 0.1.3
 
 Tegami Mail is in beta, and its version numbers now say so: 0.1.3 follows 0.1.2, the release once published as 1.0.2. Version 1.0.0 will be the first stable release.

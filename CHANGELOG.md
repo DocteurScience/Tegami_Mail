@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.4 — 2026-12-11
 
 - **Message list:** dragging the scrollbar thumb no longer makes the rows
   jump back and forth while the thumb is held still, and the month beside
