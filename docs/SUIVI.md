@@ -185,6 +185,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `db29829` | Liste : l’ascenseur tenu immobile ne fait plus tressauter la liste ; pendant le glissement, la position suit le pointeur seul, pas l’estimation de hauteur de GtkListView (retour du propriétaire, 2026-12-10) |
 | `9ee86d1` | Liste : la bulle du mois reste en face du curseur de l’ascenseur sans trembler (sa hauteur mesurée incluait sa propre marge) et nomme le mois des lignes au milieu de la vue (retour du propriétaire, 2026-12-11 ; confirmé par le propriétaire en 0.1.4 : liste stable, bulle immobile et mois juste) |
 | `111003a` | Version 0.1.4 (demande du propriétaire, 2026-12-11) : Cargo, snap, AppStream, CHANGELOG, « What’s new in 0.1.4 » dans RELEASE_NOTES ; publiée le 2026-12-11 |
+| `7d6649a` | Mesures du temps d’ouverture d’un message (cible de journal `tegami::timing`) : choix, corps reçu (cache ou serveur, durée), recherche de la conversation, affichage, page chargée ; pour trouver où part le temps chez le propriétaire (2026-12-11) |
 
 ## Décisions prises
 
