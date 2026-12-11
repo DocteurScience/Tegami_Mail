@@ -183,6 +183,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `aac2ab2` | Liste : sujet des messages lus en pleine couleur et taille, graisse 500 (retour du propriétaire, 2026-12-10) |
 | `c7bcbf3` | Liste : la ligne d’une conversation porte les étiquettes de tous ses messages du dossier, comme l’en-tête du lecteur (retour du propriétaire, 2026-12-10) |
 | `db29829` | Liste : l’ascenseur tenu immobile ne fait plus tressauter la liste ; pendant le glissement, la position suit le pointeur seul, pas l’estimation de hauteur de GtkListView (retour du propriétaire, 2026-12-10) |
+| `9ee86d1` | Liste : la bulle du mois reste en face du curseur de l’ascenseur sans trembler (sa hauteur mesurée incluait sa propre marge) et nomme le mois des lignes au milieu de la vue (retour du propriétaire, 2026-12-11) |
 
 ## Décisions prises
 
