@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Reader:** a message with attachments is downloaded once, not twice:
+  its attachments are kept from the download that brings its text. A
+  conversation with a few large files opens in a few seconds instead of
+  twenty on a Gmail account.
+
 ## 0.1.4 — 2026-12-11
 
 - **Message list:** dragging the scrollbar thumb no longer makes the rows

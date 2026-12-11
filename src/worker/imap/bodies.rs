@@ -158,7 +158,7 @@ pub(in crate::worker) async fn load_body(
     session: &mut ImapSession,
     path: &str,
     uid: u32,
-) -> Result<(String, crate::models::SenderCheck, bool), async_imap::error::Error> {
+) -> Result<Fetched, async_imap::error::Error> {
     select_for_read(session, path).await?;
 
     // Fetch the whole message (PEEK so \Seen isn't set) and extract the body with
@@ -177,7 +177,28 @@ pub(in crate::worker) async fn load_body(
     let raw = fetch_raw_message(session, uid)
         .await?
         .ok_or_else(|| no_content_error(uid))?;
-    Ok(render_raw(&raw))
+    Ok(render_fetched(&raw))
+}
+
+/// A body fetched for the reader: what [`render_raw`] makes of the message,
+/// and its attachments, when it has any and they can be kept.
+pub(in crate::worker) type Fetched = (
+    (String, crate::models::SenderCheck, bool),
+    Option<Vec<crate::models::Attachment>>,
+);
+
+/// [`render_raw`], with the attachments taken from the same bytes. The
+/// body comes off the whole message, attachments and all, and opening it
+/// then asked the server for the whole message again for its attachments:
+/// a conversation with a few large files waited out each twice, ten
+/// seconds and more on a Gmail account. An encrypted message's are left to
+/// that second ask, which decrypts them and does not keep them.
+pub(in crate::worker) fn render_fetched(raw: &[u8]) -> Fetched {
+    let rendered = render_raw(raw);
+    let attachments = (rendered.2 && crate::mail::pgp::detect(raw).is_none())
+        .then(|| crate::worker::render::attachments::extract_attachments(raw))
+        .filter(|items| !items.is_empty());
+    (rendered, attachments)
 }
 
 /// Fetch several messages' bodies from one folder in a single `uid_fetch`.
@@ -191,14 +212,11 @@ pub(super) async fn load_bodies(
     session: &mut ImapSession,
     path: &str,
     uids: &[u32],
-) -> Result<
-    std::collections::HashMap<u32, (String, crate::models::SenderCheck, bool)>,
-    async_imap::error::Error,
-> {
+) -> Result<std::collections::HashMap<u32, Fetched>, async_imap::error::Error> {
     Ok(load_raws(session, path, uids)
         .await?
         .into_iter()
-        .map(|(uid, raw)| (uid, render_raw(&raw)))
+        .map(|(uid, raw)| (uid, render_fetched(&raw)))
         .collect())
 }
 
@@ -233,4 +251,30 @@ pub(super) async fn load_raws(
         out.entry(uid).or_insert(raw);
     }
     Ok(out)
+}
+
+#[cfg(test)]
+mod fetched_tests {
+    use super::render_fetched;
+
+    const WITH_FILE: &[u8] = b"From: a@example.org\r\nTo: b@example.org\r\nSubject: s\r\n\
+MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"x\"\r\n\r\n\
+--x\r\nContent-Type: text/plain\r\n\r\nHello\r\n\
+--x\r\nContent-Type: application/pdf\r\nContent-Disposition: attachment; filename=\"a.pdf\"\r\n\
+Content-Transfer-Encoding: base64\r\n\r\nJVBERi0xLjQK\r\n--x--\r\n";
+
+    const PLAIN: &[u8] = b"From: a@example.org\r\nTo: b@example.org\r\nSubject: s\r\n\r\nHello\r\n";
+
+    /// A body fetched with its files keeps them, so the reader's ask for
+    /// them right after needs no second download of the whole message.
+    #[test]
+    fn a_fetched_body_brings_its_attachments() {
+        let ((body, _, has), files) = render_fetched(WITH_FILE);
+        assert!(body.contains("Hello") && has);
+        let files = files.expect("the attachment comes with the body");
+        assert_eq!(files.len(), 1);
+        assert_eq!(files[0].name, "a.pdf");
+        let ((_, _, has), files) = render_fetched(PLAIN);
+        assert!(!has && files.is_none());
+    }
 }

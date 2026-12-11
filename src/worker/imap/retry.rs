@@ -129,7 +129,7 @@ pub(super) async fn load_body_retry(
     account: &AccountConfig,
     path: &str,
     uid: u32,
-) -> Result<(String, crate::models::SenderCheck, bool), async_imap::error::Error> {
+) -> Result<super::bodies::Fetched, async_imap::error::Error> {
     with_one_retry(session, account, async |s| load_body(s, path, uid).await).await
 }
 
@@ -149,10 +149,7 @@ pub(super) async fn load_bodies_retry(
     account: &AccountConfig,
     path: &str,
     uids: &[u32],
-) -> Result<
-    std::collections::HashMap<u32, (String, crate::models::SenderCheck, bool)>,
-    async_imap::error::Error,
-> {
+) -> Result<std::collections::HashMap<u32, super::bodies::Fetched>, async_imap::error::Error> {
     with_one_retry(session, account, async |s| load_bodies(s, path, uids).await).await
 }
 

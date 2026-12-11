@@ -210,13 +210,14 @@ impl<E: Emit> ImapWorker<E> {
         let emit = &self.emit;
         let started = std::time::Instant::now();
         match load_body_retry(session, account, &path, uid).await {
-            Ok(rendered) => {
+            Ok((rendered, attachments)) => {
                 tracing::info!(
                     target: "tegami::timing",
                     "imap: body of uid {uid} in {path} fetched in {} ms ({} bytes shown)",
                     started.elapsed().as_millis(),
                     rendered.0.len()
                 );
+                keep_attachments(cache.as_ref(), account_id, &path, uid, attachments);
                 deliver_body(
                     cache.as_ref(),
                     account_id,
@@ -265,10 +266,11 @@ impl<E: Emit> ImapWorker<E> {
                     // The UIDs the server answered without a body.
                     let mut missing: Vec<(u32, u32)> = Vec::new();
                     for (message_id, uid) in group {
-                        let Some(rendered) = fetched.remove(uid) else {
+                        let Some((rendered, attachments)) = fetched.remove(uid) else {
                             missing.push((*message_id, *uid));
                             continue;
                         };
+                        keep_attachments(cache.as_ref(), account_id, &path, *uid, attachments);
                         deliver_body(
                             cache.as_ref(),
                             account_id,
@@ -542,6 +544,22 @@ impl<E: Emit> ImapWorker<E> {
 
 /// A fetched body to the cache (unless it is OpenPGP mail) and to the
 /// reader: `Body`, then `SenderChecked`, then whether it has attachments.
+/// Keep the attachments a body fetch brought with it, so the reader's ask
+/// for them, right after, is answered from the cache (see
+/// [`render_fetched`](crate::worker::imap::bodies::render_fetched)).
+fn keep_attachments(
+    cache: Option<&Cache>,
+    account_id: u32,
+    path: &str,
+    uid: u32,
+    attachments: Option<Vec<crate::models::Attachment>>,
+) {
+    if let (Some(c), Some(items)) = (cache, attachments) {
+        c.save_attachments(account_id, path, uid, &items);
+        c.mark_attachments_checked(account_id, path, uid);
+    }
+}
+
 fn deliver_body(
     cache: Option<&Cache>,
     account_id: u32,
