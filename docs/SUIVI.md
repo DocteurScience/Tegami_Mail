@@ -11,7 +11,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 
 - Base : import de Hylki 1.46.0, renommé Tegami Mail (commits du
   2026-10-31 et du 2026-11-01 jusqu'à `fd0ccce`).
-- Version : 0.1.4 (pas encore publiée), bêta (numérotation 0.x jusqu'à la première version
+- Version : 0.1.4 (publiée le 2026-12-11 par `release.yml`, run 48769387649 : Flatpak, snap et AppImage joints, paquets sans zip vérifiés), bêta (numérotation 0.x jusqu'à la première version
   stable, 1.0.0 ; décision du propriétaire, 2026-11-22). Les versions
   publiées en 1.0.0, 1.0.1 et 1.0.2 sont devenues 0.1.0, 0.1.1 et 0.1.2
   dans les documents ; leurs versions GitHub ont été supprimées par le
@@ -184,7 +184,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `c7bcbf3` | Liste : la ligne d’une conversation porte les étiquettes de tous ses messages du dossier, comme l’en-tête du lecteur (retour du propriétaire, 2026-12-10) |
 | `db29829` | Liste : l’ascenseur tenu immobile ne fait plus tressauter la liste ; pendant le glissement, la position suit le pointeur seul, pas l’estimation de hauteur de GtkListView (retour du propriétaire, 2026-12-10) |
 | `9ee86d1` | Liste : la bulle du mois reste en face du curseur de l’ascenseur sans trembler (sa hauteur mesurée incluait sa propre marge) et nomme le mois des lignes au milieu de la vue (retour du propriétaire, 2026-12-11) |
-| `111003a` | Version 0.1.4 (demande du propriétaire, 2026-12-11) : Cargo, snap, AppStream, CHANGELOG, « What’s new in 0.1.4 » dans RELEASE_NOTES ; pas encore publiée |
+| `111003a` | Version 0.1.4 (demande du propriétaire, 2026-12-11) : Cargo, snap, AppStream, CHANGELOG, « What’s new in 0.1.4 » dans RELEASE_NOTES ; publiée le 2026-12-11 |
 
 ## Décisions prises
 
