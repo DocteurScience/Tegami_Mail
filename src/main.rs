@@ -145,14 +145,17 @@ fn main() {
 
 /// Two log sinks: stderr honours RUST_LOG as before, and the console-mode
 /// ring buffer (console_log.rs) always runs verbose so the status bar's
-/// console has everything under the hood to show.
+/// console has everything under the hood to show. The timings of opening a
+/// message (`open_timing.rs`) stay out of stderr unless RUST_LOG asks for
+/// them (`RUST_LOG=tegami::timing=info`): a line per step of every message
+/// opened is noise in the journal.
 fn init_tracing() {
     use tracing_subscriber::layer::SubscriberExt;
     use tracing_subscriber::util::SubscriberInitExt;
     use tracing_subscriber::Layer;
     let stderr = tracing_subscriber::fmt::layer().with_filter(
         tracing_subscriber::EnvFilter::try_from_default_env()
-            .unwrap_or_else(|_| "tegami=info".into()),
+            .unwrap_or_else(|_| "tegami=info,tegami::timing=warn".into()),
     );
     let console = tracing_subscriber::fmt::layer()
         .with_writer(desktop::console_log::ConsoleWriter)
