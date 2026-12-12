@@ -2,6 +2,18 @@
 
 Tegami Mail is an email client for GNOME, written in Rust with GTK 4 and libadwaita. It is a redesign of Hylki 1.46: the same engine, with a calmer, simpler interface. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 0.1.5
+
+Faster conversations.
+
+### Fixed:
+
+- A message with attachments is downloaded once, not twice: its attachments are kept from the download that brings its text. A conversation with a few large files now opens in under a second instead of up to twenty on a Gmail account
+
+### Changed:
+
+- `RUST_LOG=tegami::timing=info` logs how long each step of opening a message takes, to find what is slow
+
 ## What's new in 0.1.4
 
 Calendar date headings and a steadier list.

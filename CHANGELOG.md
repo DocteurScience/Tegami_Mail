@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.1.5 — 2026-12-12
 
 - **Reader:** a message with attachments is downloaded once, not twice:
   its attachments are kept from the download that brings its text. A
   conversation with a few large files opens in a few seconds instead of
   twenty on a Gmail account.
+- **Diagnostics:** `RUST_LOG=tegami::timing=info` logs how long each step
+  of opening a message takes: cache or server, the conversation lookup,
+  the page.
 
 ## 0.1.4 — 2026-12-11
 

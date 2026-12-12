@@ -83,6 +83,14 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="0.1.5" date="2026-12-12" type="development">
+      <description>
+        <p>Faster conversations.</p>
+        <ul>
+          <li>A message with attachments is downloaded once instead of twice, so a conversation with large files opens in under a second instead of up to twenty</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.4" date="2026-12-11" type="development">
       <description>
         <p>Calendar date headings and a steadier list.</p>
