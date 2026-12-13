@@ -239,6 +239,7 @@ impl SimpleComponent for AppModel {
                                     },
                                 },
                             },
+                            pack_start = &crate::ui::companion_apps::buttons(),
                             pack_end = &gtk::MenuButton {
                                 // Tegami Mail's own copy of the three bars: an icon of
                                 // the GNOME name from a theme or another program
@@ -277,6 +278,9 @@ impl SimpleComponent for AppModel {
                                 set_label: &i18n("Mail"),
                                 add_css_class: "app-title",
                             },
+                            // The desktop's calendar and contacts, each
+                            // shown once found (companion_apps).
+                            pack_start = &crate::ui::companion_apps::buttons(),
                             #[name = "sidebar_menu"]
                             pack_end = &gtk::MenuButton {
                                 set_icon_name: "tegami-open-menu-symbolic",

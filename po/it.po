@@ -2958,6 +2958,12 @@ msgstr "Palette comandi"
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Digita un'azione, una cartella o un'etichetta, o > solo per le azioni"
 
+msgid "Open calendar"
+msgstr "Apri il calendario"
+
+msgid "Open contacts"
+msgstr "Apri i contatti"
+
 msgid "{kind} · {size}"
 msgstr "{kind} · {size}"
 

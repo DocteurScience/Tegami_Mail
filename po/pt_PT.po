@@ -2987,6 +2987,12 @@ msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
 "Escreva uma ação, uma pasta ou uma etiqueta, ou > para ver apenas ações"
 
+msgid "Open calendar"
+msgstr "Abrir calendário"
+
+msgid "Open contacts"
+msgstr "Abrir contactos"
+
 msgid "{kind} · {size}"
 msgstr "{kind} · {size}"
 

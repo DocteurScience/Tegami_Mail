@@ -179,7 +179,7 @@ impl ContactSources {
                     &i18n("Kept by Evolution Data Server"),
                     &i18n("The address books GNOME Contacts and Evolution keep on this computer."),
                     &i18n("Open GNOME Contacts"),
-                    crate::ui::contacts_browser::launch_gnome_contacts,
+                    crate::ui::companion_apps::launch_gnome_contacts,
                 ));
                 None
             }

@@ -3017,6 +3017,12 @@ msgstr ""
 "Πληκτρολογήστε μια ενέργεια, έναν φάκελο ή μια ετικέτα, ή > για μόνο "
 "ενέργειες"
 
+msgid "Open calendar"
+msgstr "Άνοιγμα ημερολογίου"
+
+msgid "Open contacts"
+msgstr "Άνοιγμα επαφών"
+
 msgid "{kind} · {size}"
 msgstr "{kind} · {size}"
 

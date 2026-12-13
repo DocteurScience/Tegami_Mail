@@ -2983,6 +2983,12 @@ msgstr "Палитра команд"
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Введите действие, папку или тег, либо > только для действий"
 
+msgid "Open calendar"
+msgstr "Открыть календарь"
+
+msgid "Open contacts"
+msgstr "Открыть контакты"
+
 msgid "{kind} · {size}"
 msgstr "{kind} · {size}"
 

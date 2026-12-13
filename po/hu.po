@@ -2960,6 +2960,12 @@ msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
 "Írjon be egy műveletet, mappát vagy címkét, vagy > jelet csak a műveletekhez"
 
+msgid "Open calendar"
+msgstr "Naptár megnyitása"
+
+msgid "Open contacts"
+msgstr "Névjegyek megnyitása"
+
 msgid "{kind} · {size}"
 msgstr "{kind} · {size}"
 

@@ -2981,6 +2981,12 @@ msgstr ""
 "Escribe una acción, una carpeta o una etiqueta, o > para mostrar solo las "
 "acciones"
 
+msgid "Open calendar"
+msgstr "Abrir el calendario"
+
+msgid "Open contacts"
+msgstr "Abrir los contactos"
+
 msgid "{kind} · {size}"
 msgstr "{kind} · {size}"
 

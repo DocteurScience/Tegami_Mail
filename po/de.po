@@ -3002,6 +3002,12 @@ msgstr "Befehlspalette"
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Aktion, Ordner oder Tag eingeben (oder > nur für Aktionen)"
 
+msgid "Open calendar"
+msgstr "Kalender öffnen"
+
+msgid "Open contacts"
+msgstr "Kontakte öffnen"
+
 msgid "{kind} · {size}"
 msgstr "{kind} · {size}"
 

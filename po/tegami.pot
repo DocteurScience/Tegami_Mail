@@ -2751,6 +2751,12 @@ msgstr ""
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
 
+msgid "Open calendar"
+msgstr ""
+
+msgid "Open contacts"
+msgstr ""
+
 msgid "{kind} · {size}"
 msgstr ""
 

@@ -84,9 +84,15 @@ only when the label earns its place (Reply).
 
 | Pane | Start | Centre | End |
 | --- | --- | --- | --- |
-| Sidebar | none | Mail | main menu |
+| Sidebar | Calendar, Contacts (each only when the desktop has one) | Mail | main menu |
 | List | New message (icon) | folder name | sort and view menu, search toggle |
 | Reading pane | Reply (icon and label), Reply to all, Forward, Archive, Delete | none, left free for dragging | Tags, More actions |
+
+The sidebar's calendar and contacts buttons open the desktop's own
+applications: the default for `.ics` and `.vcf` files when it declares
+itself a calendar or a contact manager. A Flatpak or a snap sees none of the
+host's applications and offers GNOME Calendar and GNOME Contacts only. The
+icon rail hides both.
 
 Every button has a tooltip. A tooltip gives the action and, where one exists,
 its key.

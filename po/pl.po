@@ -2984,6 +2984,12 @@ msgstr "Paleta poleceń"
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Wpisz działanie, katalog lub etykietę albo > tylko dla działań"
 
+msgid "Open calendar"
+msgstr "Otwórz kalendarz"
+
+msgid "Open contacts"
+msgstr "Otwórz kontakty"
+
 msgid "{kind} · {size}"
 msgstr "{kind} · {size}"
 

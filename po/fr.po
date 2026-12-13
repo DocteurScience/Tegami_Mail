@@ -3001,6 +3001,12 @@ msgstr ""
 "Saisissez une action, un dossier ou une étiquette, ou > pour les actions "
 "uniquement"
 
+msgid "Open calendar"
+msgstr "Ouvrir l’agenda"
+
+msgid "Open contacts"
+msgstr "Ouvrir les contacts"
+
 msgid "{kind} · {size}"
 msgstr "{kind} · {size}"
 

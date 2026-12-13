@@ -267,7 +267,7 @@ impl SimpleComponent for ContactSources {
                                         set_title: &i18n("Open Contacts"),
                                         set_activatable: true,
                                         add_suffix = &gtk::Image::from_icon_name("adw-external-link-symbolic"),
-                                        connect_activated => |_| crate::ui::contacts_browser::launch_gnome_contacts(),
+                                        connect_activated => |_| crate::ui::companion_apps::open(crate::ui::companion_apps::Companion::Contacts),
                                     },
                                     adw::ActionRow {
                                         set_title: &i18n("Open Online Accounts"),
