@@ -189,6 +189,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `2b62364` | Mesures, suite : premier relevé du propriétaire, message seul 0,3–0,6 s, conversation 16–17 s ; heure du clic partagée entre fils, étapes du serveur (requêtes et tâches de fond ≥ 300 ms) et de la voie du cache (≥ 100 ms) journalisées |
 | `802c9e0` | Lecteur : les pièces jointes sont gardées du téléchargement qui apporte le texte (le message entier était téléchargé deux fois) ; second relevé du propriétaire : conversation avec pièces jointes jusqu’à 21 s, dont 4,8 s et 10,3 s de second téléchargement |
 | `12cef4b` | Mesures d’ouverture hors du journal par défaut (`RUST_LOG=tegami::timing=info` pour les voir). Troisième relevé du propriétaire, 2026-12-12 : conversations 0,12–0,72 s (contre 16–21 s), messages en cache 0,1–0,2 s ; reste : pendant la synchronisation de démarrage (~15 s), un message pas en cache attend derrière elle — sans gêne en pratique selon le propriétaire (2026-12-12), laissé tel quel |
+| `021502e` | Après une suppression (ou un archivage, un déplacement), toujours le message d’en dessous (choix du propriétaire, 2026-12-12) : clics et flèches ne fixent plus la direction ; seul le raccourci `[` (archiver et remonter) prend celui du dessus, pour cette suppression seulement. Test `removal_tests` |
 
 ## Décisions prises
 
