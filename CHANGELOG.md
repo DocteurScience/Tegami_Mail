@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Message list:** deleting, archiving or moving the open message always
+  opens the one below it. It used to go up after a click on a row higher in
+  the list; only the archive-and-step shortcut `[` goes up now.
+
 ## 0.1.5 — 2026-12-12
 
 - **Reader:** a message with attachments is downloaded once, not twice:

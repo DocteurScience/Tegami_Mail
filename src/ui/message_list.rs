@@ -215,12 +215,12 @@ pub(crate) struct MessageList {
     /// (#392): a selection of one stays closed too, and the reader says how
     /// many are selected. Opening a row, or a plain click, ends it.
     checking: bool,
-    /// Which way the user last moved through the list: +1 down, -1 up.
-    /// Deleting the viewed message advances in this direction (like Apple
-    /// Mail): triaging downward selects the message below the deleted one,
-    /// and after moving up the list, deletion selects the one above instead.
-    /// Updated only by the user's own selection movement — the programmatic
-    /// post-delete advance keeps its index and never flips it.
+    /// Which way the next removal moves the selection: down, the row
+    /// that takes the removed one's place, unless an archive-and-step
+    /// shortcut asked for the one above (Gmail's `[`). Clicks and arrow
+    /// keys leave it alone: deleting went up after a click on a row higher
+    /// in the list, which the owner found surprising (2026-12-12). Spent by
+    /// the removal it steers.
     nav_direction: i32,
     /// The open folder is Sent: rows name recipients instead of senders (#27).
     show_recipient: bool,

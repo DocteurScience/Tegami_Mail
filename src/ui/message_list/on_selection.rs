@@ -91,18 +91,6 @@ impl MessageList {
             // it's already the viewed row (e.g. programmatic restore
             // after a rebuild) so it isn't needlessly reloaded.
             [key] if self.selected_id != Some(*key) => {
-                // Which way did the user move? Only a change with a
-                // known previous row says anything — the post-delete
-                // advance clears selected_id first, so it can never
-                // flip the direction it is itself steering by.
-                let pos =
-                    |k: &(u32, u32)| self.shown.iter().position(|m| (m.account_id, m.id) == *k);
-                if let (Some(old), Some(new)) = (self.selected_id.as_ref().and_then(pos), pos(key))
-                {
-                    if new != old {
-                        self.nav_direction = if new > old { 1 } else { -1 };
-                    }
-                }
                 self.selected_id = Some(*key);
                 if let Some(m) = self
                     .shown
@@ -129,9 +117,6 @@ impl MessageList {
     pub(super) fn on_move_selection(&mut self, delta: i32, sender: &ComponentSender<Self>) {
         if self.shown.is_empty() {
             return;
-        }
-        if delta != 0 {
-            self.nav_direction = delta.signum();
         }
         // From the current row, or from the top/bottom when nothing is
         // selected yet, so the first keypress always lands somewhere.
@@ -161,9 +146,6 @@ impl MessageList {
     pub(super) fn on_move_cursor(&mut self, delta: i32) {
         if self.shown.is_empty() {
             return;
-        }
-        if delta != 0 {
-            self.nav_direction = delta.signum();
         }
         // From the row the keyboard is on, else the open one, else
         // the top or the bottom.
@@ -233,9 +215,6 @@ impl MessageList {
     pub(super) fn on_step_conversation(&mut self, delta: i32) {
         if self.shown.is_empty() {
             return;
-        }
-        if delta != 0 {
-            self.nav_direction = delta.signum();
         }
         let from = self.selected_positions().first().copied();
         let next = self.conversation_step(from, delta);

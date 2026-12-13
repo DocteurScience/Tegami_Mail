@@ -70,13 +70,12 @@ impl MessageList {
 
         if was_viewed {
             match removed_idx {
-                // Advance in the direction the user was triaging: the
-                // row now at the removed slot when moving down the
-                // list, the one above it when moving up (Apple Mail's
-                // behaviour). Selecting it fires SelectionChanged,
-                // which loads it in the reader.
+                // On to the row now at the removed slot, the one above
+                // it only when a shortcut asked (see `nav_direction`).
+                // Selecting it fires SelectionChanged, which loads it in
+                // the reader.
                 Some(idx) if !self.shown.is_empty() => {
-                    let next = self.advance_index(idx);
+                    let next = self.spend_direction(idx);
                     self.select_and_focus(next);
                 }
                 // Nothing left to show → clear the reader.
@@ -87,7 +86,8 @@ impl MessageList {
         } else if had_focus {
             if let Some(idx) = removed_idx {
                 if !self.shown.is_empty() {
-                    self.focus_only(self.advance_index(idx));
+                    let next = self.spend_direction(idx);
+                    self.focus_only(next);
                 }
             }
         }
@@ -223,7 +223,7 @@ impl MessageList {
         } else if was_viewed {
             match first_removed {
                 Some(idx) if !self.shown.is_empty() => {
-                    let next = self.advance_index(idx);
+                    let next = self.spend_direction(idx);
                     self.select_and_focus(next);
                 }
                 _ => {
@@ -233,7 +233,8 @@ impl MessageList {
         } else if had_focus {
             if let Some(idx) = first_removed {
                 if !self.shown.is_empty() {
-                    self.focus_only(self.advance_index(idx));
+                    let next = self.spend_direction(idx);
+                    self.focus_only(next);
                 }
             }
         }

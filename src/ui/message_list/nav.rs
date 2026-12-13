@@ -129,16 +129,18 @@ impl MessageList {
         }
     }
 
-    /// Where deletion advances to, once the row at `idx` is gone: the row now
-    /// occupying that slot when the user was moving down the list, the row
-    /// above it when they were moving up. Clamped to the list either way.
+    /// [`Self::advance_index`], and the direction back to down: a
+    /// shortcut's "up" steers the one removal it came with.
+    pub(super) fn spend_direction(&mut self, idx: usize) -> usize {
+        let next = self.advance_index(idx);
+        self.nav_direction = 1;
+        next
+    }
+
+    /// Where deletion advances to, once the row at `idx` is gone; see
+    /// [`next_after_removal`].
     pub(super) fn advance_index(&self, idx: usize) -> usize {
-        let next = if self.nav_direction < 0 {
-            idx.saturating_sub(1)
-        } else {
-            idx
-        };
-        next.min(self.shown.len().saturating_sub(1))
+        next_after_removal(idx, self.shown.len(), self.nav_direction)
     }
 
     /// Put keyboard focus on row `idx` without touching selection — the
@@ -175,5 +177,35 @@ impl MessageList {
             .filter_map(|key| self.shown.iter().position(|m| (m.account_id, m.id) == *key))
             .collect();
         self.select_positions(&positions);
+    }
+}
+
+/// The row to go on to once the row at `idx` has gone and `len` are left:
+/// the one that took its place, the one above it when `direction` says up,
+/// and the last row when the removed one was the last.
+pub(super) fn next_after_removal(idx: usize, len: usize, direction: i32) -> usize {
+    let next = if direction < 0 {
+        idx.saturating_sub(1)
+    } else {
+        idx
+    };
+    next.min(len.saturating_sub(1))
+}
+
+#[cfg(test)]
+mod removal_tests {
+    use super::next_after_removal;
+
+    #[test]
+    fn removal_goes_on_to_the_row_below() {
+        assert_eq!(next_after_removal(3, 10, 1), 3);
+        assert_eq!(next_after_removal(9, 9, 1), 8);
+        assert_eq!(next_after_removal(0, 0, 1), 0);
+    }
+
+    #[test]
+    fn a_shortcut_going_up_takes_the_row_above() {
+        assert_eq!(next_after_removal(3, 10, -1), 2);
+        assert_eq!(next_after_removal(0, 10, -1), 0);
     }
 }
