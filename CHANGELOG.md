@@ -2,10 +2,11 @@
 
 ## Unreleased
 
-- **Sidebar:** two buttons open the desktop's calendar and contacts
-  applications: the defaults for calendar and contact files (GNOME Calendar,
-  KOrganizer, Merkuro…), or GNOME's own in the Flatpak and the snap. A
-  button shows only when its application is installed. Settings' "Open
+- **Sidebar:** Calendar and Contacts rows, under the accounts, open the
+  desktop's calendar and contacts applications: the defaults for calendar
+  and contact files (GNOME Calendar, KOrganizer, Merkuro…), or GNOME's own
+  in the Flatpak and the snap. A row shows only when its application is
+  installed. Settings' "Open
   Contacts" opens the same contacts application.
 - **Message list:** deleting, archiving or moving the open message always
   opens the one below it. It used to go up after a click on a row higher in

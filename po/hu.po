@@ -2960,6 +2960,12 @@ msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
 "Írjon be egy műveletet, mappát vagy címkét, vagy > jelet csak a műveletekhez"
 
+msgid "Calendar"
+msgstr "Naptár"
+
+msgid "Contacts"
+msgstr "Névjegyek"
+
 msgid "Open calendar"
 msgstr "Naptár megnyitása"
 
@@ -3464,9 +3470,6 @@ msgstr ""
 
 msgid "LDAP directory"
 msgstr "LDAP Mappa"
-
-msgid "Contacts"
-msgstr "Névjegyek"
 
 msgid "Books"
 msgstr "Címjegyzékek"

@@ -2751,6 +2751,12 @@ msgstr ""
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
 
+msgid "Calendar"
+msgstr ""
+
+msgid "Contacts"
+msgstr ""
+
 msgid "Open calendar"
 msgstr ""
 
@@ -3215,9 +3221,6 @@ msgid ""
 msgstr ""
 
 msgid "LDAP directory"
-msgstr ""
-
-msgid "Contacts"
 msgstr ""
 
 msgid "Books"

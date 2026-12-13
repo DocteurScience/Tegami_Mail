@@ -3017,6 +3017,12 @@ msgstr ""
 "Πληκτρολογήστε μια ενέργεια, έναν φάκελο ή μια ετικέτα, ή > για μόνο "
 "ενέργειες"
 
+msgid "Calendar"
+msgstr "Ημερολόγιο"
+
+msgid "Contacts"
+msgstr "Επαφές"
+
 msgid "Open calendar"
 msgstr "Άνοιγμα ημερολογίου"
 
@@ -3529,9 +3535,6 @@ msgstr ""
 
 msgid "LDAP directory"
 msgstr "Κατάλογος LDAP"
-
-msgid "Contacts"
-msgstr "Επαφές"
 
 msgid "Books"
 msgstr "Βιβλία"

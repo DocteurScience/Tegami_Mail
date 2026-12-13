@@ -51,7 +51,6 @@ pub(super) fn set_sidebar_header_compact(
         header.pack_end(menu);
     }
     title.set_visible(!compact);
-    crate::ui::companion_apps::show_in(header.upcast_ref(), !compact);
 }
 
 /// How the sidebar layout (sidebar.toml: folder order, favorites, folded

@@ -2965,6 +2965,12 @@ msgstr "Paleta d'ordres"
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Escriu una acció, una carpeta o una etiqueta, o > per a només accions"
 
+msgid "Calendar"
+msgstr "Calendari"
+
+msgid "Contacts"
+msgstr "Contactes"
+
 msgid "Open calendar"
 msgstr "Obre el calendari"
 
@@ -3468,9 +3474,6 @@ msgstr ""
 
 msgid "LDAP directory"
 msgstr "Directori LDAP"
-
-msgid "Contacts"
-msgstr "Contactes"
 
 msgid "Books"
 msgstr "Llibretes"

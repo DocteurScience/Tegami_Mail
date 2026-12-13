@@ -3001,6 +3001,12 @@ msgstr ""
 "Saisissez une action, un dossier ou une étiquette, ou > pour les actions "
 "uniquement"
 
+msgid "Calendar"
+msgstr "Agenda"
+
+msgid "Contacts"
+msgstr "Contacts"
+
 msgid "Open calendar"
 msgstr "Ouvrir l’agenda"
 
@@ -3517,9 +3523,6 @@ msgstr ""
 
 msgid "LDAP directory"
 msgstr "Annuaire LDAP"
-
-msgid "Contacts"
-msgstr "Contacts"
 
 msgid "Books"
 msgstr "Carnets"

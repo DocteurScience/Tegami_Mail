@@ -1868,3 +1868,9 @@ image.pref-row-icon {
   border-radius: 16px;
   background-color: alpha(currentColor, 0.08);
 }
+
+/* The Calendar and Contacts rows under the accounts: set apart from the
+   last account's folders. */
+.navigation-sidebar.companion-apps {
+  margin-top: 12px;
+}

@@ -1,5 +1,6 @@
-//! The desktop's calendar and contacts applications: finding them, and the
-//! two header buttons that open them (DESIGN.md, "Header bars"). Linux has
+//! The desktop's calendar and contacts applications: finding them, opening
+//! them, and showing the sidebar rows that open them only while they exist
+//! (DESIGN.md, "Sidebar"). Linux has
 //! no "default calendar" setting, so the default is read the way a file
 //! manager would: the application that opens `.ics` (or `.vcf`) files, as
 //! long as it calls itself a calendar (or contact manager). A sandbox sees
@@ -127,7 +128,7 @@ struct Gnome {
 }
 
 impl Companion {
-    const ALL: [Companion; 2] = [Companion::Calendar, Companion::Contacts];
+    pub(crate) const ALL: [Companion; 2] = [Companion::Calendar, Companion::Contacts];
 
     /// The freedesktop.org category an application of this kind declares.
     fn category(self) -> &'static str {
@@ -166,14 +167,23 @@ impl Companion {
         }
     }
 
-    fn icon_name(self) -> &'static str {
+    pub(crate) fn icon_name(self) -> &'static str {
         match self {
             Companion::Calendar => "x-office-calendar-symbolic",
             Companion::Contacts => "x-office-address-book-symbolic",
         }
     }
 
-    fn tooltip(self) -> String {
+    /// The row's name.
+    pub(crate) fn label(self) -> String {
+        match self {
+            Companion::Calendar => i18n("Calendar"),
+            Companion::Contacts => i18n("Contacts"),
+        }
+    }
+
+    /// What the row does, for its tooltip and screen readers.
+    pub(crate) fn tooltip(self) -> String {
         match self {
             Companion::Calendar => i18n("Open calendar"),
             Companion::Contacts => i18n("Open contacts"),
@@ -291,14 +301,16 @@ fn bus_names() -> Option<Vec<String>> {
 }
 
 thread_local! {
-    /// What [`refresh`] last found, and the buttons it shows or hides.
+    /// What [`refresh`] last found, and the widgets it shows or hides.
     static STATE: RefCell<State> = RefCell::new(State::default());
 }
 
 #[derive(Default)]
 struct State {
     found: [Option<Found>; 2],
-    buttons: Vec<(Companion, glib::WeakRef<gtk::Button>)>,
+    /// A widget for one kind, or (`None`) for either: the rows' list,
+    /// hidden when neither application is there.
+    watched: Vec<(Option<Companion>, glib::WeakRef<gtk::Widget>)>,
     /// Watches installs and removals, once.
     monitor: Option<gio::AppInfoMonitor>,
 }
@@ -313,50 +325,43 @@ fn refresh() {
     tracing::info!("companion apps: {found:?}");
     STATE.with_borrow_mut(|s| {
         s.found = found;
-        s.buttons.retain(|(_, b)| b.upgrade().is_some());
-        for (kind, button) in &s.buttons {
-            if let Some(b) = button.upgrade() {
-                b.set_visible(s.found[slot(*kind)].is_some());
+        s.watched.retain(|(_, w)| w.upgrade().is_some());
+        for (kind, widget) in &s.watched {
+            if let Some(w) = widget.upgrade() {
+                w.set_visible(s.shows(*kind));
             }
         }
     });
 }
 
-/// The calendar and contacts buttons for a header bar, each shown only once
-/// its application is found. The first call looks, after the window has
-/// had its first frame, and again whenever applications are installed or
-/// removed.
-pub(crate) fn buttons() -> gtk::Box {
-    let row = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-    row.set_widget_name("companion-apps");
-    for kind in Companion::ALL {
-        let button = gtk::Button::from_icon_name(kind.icon_name());
-        button.add_css_class("flat");
-        button.set_valign(gtk::Align::Center);
-        let tip = kind.tooltip();
-        button.set_tooltip_text(Some(&tip));
-        button.update_property(&[gtk::accessible::Property::Label(&tip)]);
-        button.connect_clicked(move |_| open(kind));
-        let known = STATE.with_borrow_mut(|s| {
-            s.buttons.push((kind, button.downgrade()));
-            s.found[slot(kind)].is_some()
-        });
-        button.set_visible(known);
-        row.append(&button);
-    }
-    let first = STATE.with_borrow_mut(|s| {
-        if s.monitor.is_some() {
-            return false;
+impl State {
+    fn shows(&self, kind: Option<Companion>) -> bool {
+        match kind {
+            Some(k) => self.found[slot(k)].is_some(),
+            None => self.found.iter().any(Option::is_some),
         }
-        let monitor = gio::AppInfoMonitor::get();
-        monitor.connect_changed(|_| refresh());
-        s.monitor = Some(monitor);
-        true
+    }
+}
+
+/// Show `widget` only while the application for `kind` (or, for `None`,
+/// either) is installed. The first call looks, once the window has had its
+/// first frame, and again whenever applications are installed or removed.
+pub(crate) fn watch(widget: &impl IsA<gtk::Widget>, kind: Option<Companion>) {
+    let widget = widget.upcast_ref::<gtk::Widget>();
+    let (shown, first) = STATE.with_borrow_mut(|s| {
+        s.watched.push((kind, widget.downgrade()));
+        let first = s.monitor.is_none();
+        if first {
+            let monitor = gio::AppInfoMonitor::get();
+            monitor.connect_changed(|_| refresh());
+            s.monitor = Some(monitor);
+        }
+        (s.shows(kind), first)
     });
+    widget.set_visible(shown);
     if first {
         glib::idle_add_local_once(refresh);
     }
-    row
 }
 
 /// Open the application for `kind`: the one found, else GNOME's own by the
@@ -378,22 +383,6 @@ pub(crate) fn open(kind: Companion) {
             }
         }
         Some(Found::Gnome) | None => launch_gnome(kind),
-    }
-}
-
-/// Hide or show the header's companion buttons: the icon rail has no room.
-pub(crate) fn show_in(header: &gtk::Widget, show: bool) {
-    let mut stack = vec![header.clone()];
-    while let Some(w) = stack.pop() {
-        if w.widget_name() == "companion-apps" {
-            w.set_visible(show);
-            return;
-        }
-        let mut child = w.first_child();
-        while let Some(c) = child {
-            child = c.next_sibling();
-            stack.push(c);
-        }
     }
 }
 

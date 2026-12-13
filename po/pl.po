@@ -2984,6 +2984,12 @@ msgstr "Paleta poleceń"
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Wpisz działanie, katalog lub etykietę albo > tylko dla działań"
 
+msgid "Calendar"
+msgstr "Kalendarz"
+
+msgid "Contacts"
+msgstr "Kontakty"
+
 msgid "Open calendar"
 msgstr "Otwórz kalendarz"
 
@@ -3489,9 +3495,6 @@ msgstr ""
 
 msgid "LDAP directory"
 msgstr "Katalog LDAP"
-
-msgid "Contacts"
-msgstr "Kontakty"
 
 msgid "Books"
 msgstr "Książki"

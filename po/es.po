@@ -2981,6 +2981,12 @@ msgstr ""
 "Escribe una acción, una carpeta o una etiqueta, o > para mostrar solo las "
 "acciones"
 
+msgid "Calendar"
+msgstr "Calendario"
+
+msgid "Contacts"
+msgstr "Contactos"
+
 msgid "Open calendar"
 msgstr "Abrir el calendario"
 
@@ -3490,9 +3496,6 @@ msgstr ""
 
 msgid "LDAP directory"
 msgstr "Directorio LDAP"
-
-msgid "Contacts"
-msgstr "Contactos"
 
 msgid "Books"
 msgstr "Libretas"

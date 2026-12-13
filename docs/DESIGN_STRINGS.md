@@ -38,6 +38,7 @@ Keyboard shortcuts are not translated.
 | Tags | Étiquettes | yes, French: Tags |
 | More actions | Plus d’actions | new |
 | Main menu | Menu principal | new |
+| Calendar | Agenda | yes |
 | Open calendar | Ouvrir l’agenda | yes |
 | Open contacts | Ouvrir les contacts | yes |
 | Search | Rechercher | yes, French: Rechercher |

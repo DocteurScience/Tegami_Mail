@@ -48,6 +48,7 @@ impl Sidebar {
         for (section_idx, section) in sections.iter().enumerate() {
             self.build_account_section(section_idx, section, container, sender);
         }
+        self.build_companion_rows(container);
 
         self.load_account_css(&sections);
         self.arm_revealers();
@@ -298,6 +299,56 @@ impl Sidebar {
         if !self.smart_folders.is_empty() {
             self.build_unified_run(container, &[UnifiedRow::Smart], sender);
         }
+    }
+
+    /// Calendar and Contacts, under the accounts: they open the desktop's
+    /// own applications, so they are activated, never selected, and each
+    /// shows only while its application is installed (companion_apps).
+    fn build_companion_rows(&self, container: &gtk::Box) {
+        use crate::ui::companion_apps::{self, Companion};
+        let list = gtk::ListBox::new();
+        list.set_selection_mode(gtk::SelectionMode::None);
+        list.add_css_class("navigation-sidebar");
+        list.add_css_class("companion-apps");
+        for kind in Companion::ALL {
+            let row = gtk::ListBoxRow::new();
+            let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+            hbox.add_css_class("folder-row");
+            let img = gtk::Image::from_icon_name(kind.icon_name());
+            img.add_css_class("folder-icon");
+            pin_icon_size(&img);
+            hbox.append(&img);
+            let tip = kind.tooltip();
+            if self.collapsed {
+                hbox.set_halign(gtk::Align::Center);
+            } else {
+                let label = gtk::Label::new(Some(&kind.label()));
+                label.set_hexpand(true);
+                label.set_halign(gtk::Align::Start);
+                label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+                label.add_css_class("account-name");
+                hbox.append(&label);
+                // Says it leaves Tegami Mail, as Settings' external rows do.
+                let out = gtk::Image::from_icon_name("adw-external-link-symbolic");
+                out.add_css_class("dim-label");
+                hbox.append(&out);
+            }
+            row.set_tooltip_text(Some(&tip));
+            row.update_property(&[gtk::accessible::Property::Label(&tip)]);
+            row.set_child(Some(&hbox));
+            companion_apps::watch(&row, Some(kind));
+            list.append(&row);
+        }
+        list.connect_row_activated(|_, row| {
+            if let Some(kind) = usize::try_from(row.index())
+                .ok()
+                .and_then(|i| Companion::ALL.get(i))
+            {
+                companion_apps::open(*kind);
+            }
+        });
+        companion_apps::watch(&list, None);
+        container.append(&list);
     }
 
     fn build_outbox_row(&mut self, container: &gtk::Box, sender: &ComponentSender<Self>) {

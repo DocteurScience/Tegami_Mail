@@ -73,6 +73,15 @@ Three panes, built with nested `AdwNavigationSplitView`:
 - Lists and the reading text have a maximum width (about 560 px for the text)
   so that large windows do not stretch lines.
 
+Under the last account, the sidebar has two rows, Calendar and Contacts,
+with an external-link icon: they open the desktop's own applications, never
+select anything, and the icon rail keeps their icons. The application is the
+default for `.ics` and `.vcf` files when it declares itself a calendar or a
+contact manager; a Flatpak or a snap sees none of the host's applications
+and offers GNOME Calendar and GNOME Contacts only. A row shows only while its
+application is installed (owner's choice, 2026-12-13, after a first try in
+the sidebar's header bar).
+
 Screens: `14-narrow-1024x600.png`, `15-phone-width.png`.
 
 ## Header bars
@@ -84,15 +93,9 @@ only when the label earns its place (Reply).
 
 | Pane | Start | Centre | End |
 | --- | --- | --- | --- |
-| Sidebar | Calendar, Contacts (each only when the desktop has one) | Mail | main menu |
+| Sidebar | none | Mail | main menu |
 | List | New message (icon) | folder name | sort and view menu, search toggle |
 | Reading pane | Reply (icon and label), Reply to all, Forward, Archive, Delete | none, left free for dragging | Tags, More actions |
-
-The sidebar's calendar and contacts buttons open the desktop's own
-applications: the default for `.ics` and `.vcf` files when it declares
-itself a calendar or a contact manager. A Flatpak or a snap sees none of the
-host's applications and offers GNOME Calendar and GNOME Contacts only. The
-icon rail hides both.
 
 Every button has a tooltip. A tooltip gives the action and, where one exists,
 its key.
