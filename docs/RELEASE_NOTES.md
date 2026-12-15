@@ -2,6 +2,20 @@
 
 Tegami Mail is an email client for GNOME, written in Rust with GTK 4 and libadwaita. It is a redesign of Hylki 1.46: the same engine, with a calmer, simpler interface. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 0.1.6
+
+Your coming events in the sidebar.
+
+### New:
+
+- An Agenda section at the bottom of the sidebar lists the events of the next seven days from your GNOME calendars (GNOME Calendar, GNOME Online Accounts), with a "Now" badge on the one under way. It folds from its heading and is read again on refresh and when you come back to the window
+- Clicking an event shows its hours, place, calendar, attendees and note, with "Write to attendees" and "Open in Calendar"
+- The Agenda heading and a Contacts row open the desktop's calendar and contacts applications, when they are installed; the icon rail keeps both icons
+
+### Changed:
+
+- Deleting, archiving or moving the open message always opens the one below it; only the `[` shortcut goes up
+
 ## What's new in 0.1.5
 
 Faster conversations.

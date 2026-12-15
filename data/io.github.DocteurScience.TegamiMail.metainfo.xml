@@ -83,6 +83,17 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="0.1.6" date="2026-12-15" type="development">
+      <description>
+        <p>Your coming events in the sidebar.</p>
+        <ul>
+          <li>The sidebar shows the next seven days of your GNOME calendars, with a badge on the event under way</li>
+          <li>Clicking an event shows its hours, place and attendees, and lets you write to them or open it in Calendar</li>
+          <li>The Agenda heading and a Contacts row open the desktop's calendar and contacts applications</li>
+          <li>Deleting or moving the open message always opens the one below it</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.5" date="2026-12-12" type="development">
       <description>
         <p>Faster conversations.</p>

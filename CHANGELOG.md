@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.6 — 2026-12-15
 
 - **Agenda:** the sidebar shows the coming events of the desktop's
   calendars (GNOME Calendar, GNOME Online Accounts), seven days ahead, with
