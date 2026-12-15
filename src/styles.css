@@ -1874,3 +1874,41 @@ image.pref-row-icon {
 .navigation-sidebar.companion-apps {
   margin-top: 12px;
 }
+
+/* The Agenda section (mockups 53 and 54). The day headings are small and
+   bold; the time line stays at 75 % so it keeps 4.5:1 contrast. */
+.agenda-list > row.activatable {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+label.agenda-day {
+  font-size: 0.86em;
+  font-weight: bold;
+  opacity: 0.75;
+  margin-left: 6px;
+  margin-top: 6px;
+}
+.agenda-event {
+  margin-left: 6px;
+}
+label.agenda-when {
+  font-size: 0.9em;
+  opacity: 0.75;
+}
+label.agenda-now {
+  font-size: 0.78em;
+  font-weight: bold;
+  color: @success_fg_color;
+  background-color: @success_bg_color;
+  border-radius: 5px;
+  padding: 0 5px;
+}
+.agenda-popover {
+  margin: 8px;
+}
+.agenda-fact-icon {
+  opacity: 0.75;
+}
+label.agenda-note {
+  opacity: 0.8;
+}

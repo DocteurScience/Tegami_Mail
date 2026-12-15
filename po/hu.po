@@ -4900,6 +4900,50 @@ msgstr "Fiókbeállítások…"
 msgid "Remove account…"
 msgstr "Fiók eltávolítása…"
 
+msgid "Show the coming events"
+msgstr "Közelgő események megjelenítése"
+
+msgid "Tomorrow"
+msgstr "Holnap"
+
+msgid "All day"
+msgstr "Egész nap"
+
+msgid "until {time}"
+msgstr "eddig: {time}"
+
+msgid "{start} – {end}"
+msgstr "{start} – {end}"
+
+msgid "all day"
+msgstr "egész nap"
+
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
+
+msgid "Now"
+msgstr "Most"
+
+msgid "{title}, now, {when}"
+msgstr "{title}, most, {when}"
+
+msgid "{title}, {when}"
+msgstr "{title}, {when}"
+
+msgid "Write to attendees"
+msgstr "Levél a résztvevőknek"
+
+msgid "Open in Calendar"
+msgstr "Megnyitás a Naptárban"
+
+msgid "{first} and {second}"
+msgstr "{first} és {second}"
+
+msgid "{first}, {second} and {n} other"
+msgid_plural "{first}, {second} and {n} others"
+msgstr[0] "{first}, {second} és még {n} fő"
+msgstr[1] "{first}, {second} és még {n} fő"
+
 msgid "Follow settings: {sort}"
 msgstr "Beállítások követése: {sort}"
 

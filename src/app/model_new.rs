@@ -49,6 +49,7 @@ impl AppModel {
             favorites_expanded,
             smart_expanded,
             tags_expanded_accounts,
+            agenda_expanded,
         } = sidebar_state;
         let Children {
             sidebar,
@@ -226,6 +227,7 @@ impl AppModel {
             favorites_expanded,
             smart_expanded,
             tags_expanded_accounts,
+            agenda_expanded,
             app_theme: prefs.app_theme,
             current: None,
             allowed_senders: prefs.allowed_senders,

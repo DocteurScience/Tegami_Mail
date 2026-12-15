@@ -4933,6 +4933,50 @@ msgstr "Ajustes de la cuenta…"
 msgid "Remove account…"
 msgstr "Eliminar cuenta…"
 
+msgid "Show the coming events"
+msgstr "Mostrar los próximos eventos"
+
+msgid "Tomorrow"
+msgstr "Mañana"
+
+msgid "All day"
+msgstr "Todo el día"
+
+msgid "until {time}"
+msgstr "hasta las {time}"
+
+msgid "{start} – {end}"
+msgstr "{start} – {end}"
+
+msgid "all day"
+msgstr "todo el día"
+
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
+
+msgid "Now"
+msgstr "Ahora"
+
+msgid "{title}, now, {when}"
+msgstr "{title}, ahora, {when}"
+
+msgid "{title}, {when}"
+msgstr "{title}, {when}"
+
+msgid "Write to attendees"
+msgstr "Escribir a los asistentes"
+
+msgid "Open in Calendar"
+msgstr "Abrir en Calendario"
+
+msgid "{first} and {second}"
+msgstr "{first} y {second}"
+
+msgid "{first}, {second} and {n} other"
+msgid_plural "{first}, {second} and {n} others"
+msgstr[0] "{first}, {second} y {n} más"
+msgstr[1] "{first}, {second} y {n} más"
+
 msgid "Follow settings: {sort}"
 msgstr "Seguir Ajustes: {sort}"
 

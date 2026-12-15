@@ -154,6 +154,7 @@ pub(crate) struct SidebarInit {
     pub(crate) tags_expanded: bool,
     pub(crate) favorites_expanded: bool,
     pub(crate) smart_expanded: bool,
+    pub(crate) agenda_expanded: bool,
 }
 
 /// What is currently selected in the sidebar.

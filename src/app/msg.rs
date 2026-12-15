@@ -576,6 +576,13 @@ pub(crate) enum AppMsg {
     EditAsNewCurrent,
     /// Write a new message to this address (an address's menu).
     ComposeTo(String),
+    /// An event's "Write to attendees": a new message to these (name,
+    /// address) pairs, less the user's own addresses.
+    WriteToAttendees(Vec<(String, String)>),
+    /// The coming events, read from the calendars off the UI thread.
+    AgendaRead(Vec<crate::calendar::Occurrence>),
+    /// The Agenda section was folded or opened.
+    AgendaOpen(bool),
     /// Open a composer from a `mailto:` URI.
     OpenMailto(String),
     /// The click on a "message ready" desktop alert: raise the window and

@@ -89,6 +89,14 @@ pub(crate) enum SidebarInput {
     SetOutboxCount(u32),
     /// The "Outbox" row was chosen.
     OutboxRowSelected,
+    /// The coming events, read from the calendars (`crate::calendar`).
+    SetAgenda(Vec<crate::calendar::Occurrence>),
+    /// A minute on: an event may have started or ended.
+    AgendaTick,
+    /// The Agenda heading or its chevron: show or hide the events.
+    ToggleAgendaExpand,
+    /// The other sidebar folded or opened its Agenda: follow.
+    SetAgendaOpen(bool),
     /// Update unread badges in place without rebuilding the sidebar.
     SetUnread {
         folders: HashMap<(u32, u32), u32>,
@@ -107,6 +115,11 @@ pub(crate) enum SidebarInput {
 pub(crate) enum SidebarOutput {
     /// The Tags heading's + button: the New Tag dialog.
     NewTagRequested,
+    /// The Agenda section's open state, for persistence.
+    AgendaOpen(bool),
+    /// An event's "Write to attendees": a new message to these (name,
+    /// address) pairs.
+    WriteTo(Vec<(String, String)>),
     /// The unified sections' open state changed (a click, or the rail's
     /// fold-up) — for persistence.
     SectionsOpen {

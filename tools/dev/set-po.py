@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Set translations in a .po file and drop their fuzzy flag and previous-msgid lines.
 Usage: setpo.py FILE MSGID TRANSLATION [MSGID TRANSLATION ...]
-A plural entry is given as MSGID and "singular|plural" (split on the first |)."""
+A plural entry is given as MSGID and its forms joined by | ("singular|plural",
+or three forms for Polish and Russian)."""
 import re, sys
 path, args = sys.argv[1], sys.argv[2:]
 text = open(path, encoding="utf-8").read()
@@ -30,8 +31,7 @@ for mid, tr in zip(args[::2], args[1::2]):
         while j < len(keep) and not keep[j].startswith("msgstr"):
             head.append(keep[j]); j += 1
         if field(lines, "msgid_plural") is not None:
-            one, many = tr.split("|", 1)
-            body = [f'msgstr[0] "{q(one)}"', f'msgstr[1] "{q(many)}"']
+            body = [f'msgstr[{n}] "{q(form)}"' for n, form in enumerate(tr.split("|"))]
         else:
             body = [f'msgstr "{q(tr)}"']
         blocks[i] = "\n".join(head + body)

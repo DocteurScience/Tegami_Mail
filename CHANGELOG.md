@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Agenda:** the sidebar shows the coming events of the desktop's
+  calendars (GNOME Calendar, GNOME Online Accounts), seven days ahead, with
+  a "Now" badge on the one under way. Clicking an event shows its hours,
+  place, calendar and attendees, with buttons to write to the attendees or
+  open it in Calendar. The section folds from its heading.
 - **Sidebar:** Calendar and Contacts rows, under the accounts, open the
   desktop's calendar and contacts applications: the defaults for calendar
   and contact files (GNOME Calendar, KOrganizer, Merkuro…), or GNOME's own

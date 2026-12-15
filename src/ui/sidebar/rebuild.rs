@@ -48,7 +48,12 @@ impl Sidebar {
         for (section_idx, section) in sections.iter().enumerate() {
             self.build_account_section(section_idx, section, container, sender);
         }
-        self.build_companion_rows(container);
+        if self.collapsed {
+            self.build_companion_rows(container, &crate::ui::companion_apps::Companion::ALL);
+        } else {
+            self.build_agenda(container, sender);
+            self.build_companion_rows(container, &[crate::ui::companion_apps::Companion::Contacts]);
+        }
 
         self.load_account_css(&sections);
         self.arm_revealers();
@@ -175,6 +180,7 @@ impl Sidebar {
         self.custom_revealers.clear();
         self.custom_chevrons.clear();
         self.outbox_list = None;
+        self.agenda_widgets = None;
         self.folder_badges.clear();
         self.tree_chevrons.clear();
         self.tree_row_revealers.clear();
@@ -301,16 +307,23 @@ impl Sidebar {
         }
     }
 
-    /// Calendar and Contacts, under the accounts: they open the desktop's
-    /// own applications, so they are activated, never selected, and each
-    /// shows only while its application is installed (companion_apps).
-    fn build_companion_rows(&self, container: &gtk::Box) {
-        use crate::ui::companion_apps::{self, Companion};
+    /// Rows that open the desktop's own applications, under the accounts:
+    /// Contacts after the Agenda section, or both icons in the rail. They
+    /// are activated, never selected, and each shows only while its
+    /// application is installed (companion_apps).
+    fn build_companion_rows(
+        &self,
+        container: &gtk::Box,
+        kinds: &[crate::ui::companion_apps::Companion],
+    ) {
+        use crate::ui::companion_apps;
         let list = gtk::ListBox::new();
         list.set_selection_mode(gtk::SelectionMode::None);
         list.add_css_class("navigation-sidebar");
-        list.add_css_class("companion-apps");
-        for kind in Companion::ALL {
+        if self.collapsed {
+            list.add_css_class("companion-apps");
+        }
+        for &kind in kinds {
             let row = gtk::ListBoxRow::new();
             let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 12);
             hbox.add_css_class("folder-row");
@@ -339,15 +352,17 @@ impl Sidebar {
             companion_apps::watch(&row, Some(kind));
             list.append(&row);
         }
-        list.connect_row_activated(|_, row| {
-            if let Some(kind) = usize::try_from(row.index())
-                .ok()
-                .and_then(|i| Companion::ALL.get(i))
-            {
+        let watched = match kinds {
+            [one] => Some(*one),
+            _ => None,
+        };
+        let kinds = kinds.to_vec();
+        list.connect_row_activated(move |_, row| {
+            if let Some(kind) = usize::try_from(row.index()).ok().and_then(|i| kinds.get(i)) {
                 companion_apps::open(*kind);
             }
         });
-        companion_apps::watch(&list, None);
+        companion_apps::watch(&list, watched);
         container.append(&list);
     }
 

@@ -8,7 +8,7 @@ use super::Stamp;
 /// A zone the document defines itself, for when its name means nothing to
 /// the system.
 #[derive(Debug, Default)]
-pub(super) struct TimeZoneSpec {
+pub(crate) struct TimeZoneSpec {
     pub(super) id: String,
     pub(super) observances: Vec<Observance>,
 }

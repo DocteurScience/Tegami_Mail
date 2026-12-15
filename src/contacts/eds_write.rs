@@ -48,7 +48,7 @@ fn bus_dest(prefix: &str) -> Option<String> {
 /// some of them on the UI thread, and the name does not change under a
 /// running session. Only a name found is kept, so EDS starting late is
 /// still picked up.
-pub(super) fn remembered(
+pub(crate) fn remembered(
     prefix: &'static str,
     from_files: fn() -> Option<String>,
 ) -> Option<String> {
@@ -80,7 +80,7 @@ fn factory_dest_from_files() -> Option<String> {
 
 /// The bus name in the first of the host's D-Bus service files whose file
 /// name holds `file_needle` and whose name `accept` takes.
-pub(super) fn dest_from_service_files(
+pub(crate) fn dest_from_service_files(
     file_needle: &str,
     accept: impl Fn(&str) -> bool,
 ) -> Option<String> {

@@ -279,6 +279,8 @@ pub(crate) struct AppModel {
     pub(super) favorites: Vec<String>,
     pub(super) favorites_expanded: bool,
     pub(super) smart_expanded: bool,
+    /// The Agenda section's open state (persisted with the sidebar).
+    pub(super) agenda_expanded: bool,
     /// Account emails whose own Tags sections are open.
     pub(super) tags_expanded_accounts: Vec<String>,
     /// The app chrome's theme preference (follow system / light / dark).

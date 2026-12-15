@@ -128,6 +128,7 @@ pub(super) fn sidebar_init(
         tags_expanded: state.tags_expanded,
         favorites_expanded: state.favorites_expanded,
         smart_expanded: state.smart_expanded,
+        agenda_expanded: state.agenda_expanded,
     }
 }
 

@@ -11,6 +11,7 @@ use crate::models::{Account, Folder, FolderKind};
 use super::demo::demo_mode;
 use super::model::AppModel;
 use super::msg::AppMsg;
+use crate::ui::sidebar::SidebarInput;
 
 /// Trim the sidebar header in the icon-only rail so it no longer forces a minimum
 /// width wider than the rail: hide the (redundant) window-control buttons and tag
@@ -59,7 +60,34 @@ pub(super) fn folder_key(email: &str, path: &str) -> String {
     format!("{email}\t{path}")
 }
 
+/// How often the calendars are read again: an event added in GNOME
+/// Calendar shows here within this many seconds.
+const AGENDA_EVERY: u32 = 300;
+
 impl AppModel {
+    /// Read the calendars now and every [`AGENDA_EVERY`] seconds, off the UI
+    /// thread (each calendar may take a few seconds to answer); the demo
+    /// mode lists its own events.
+    pub(super) fn start_agenda(sender: &ComponentSender<Self>) {
+        fn read(sender: ComponentSender<AppModel>) {
+            std::thread::spawn(move || {
+                let now = crate::datefmt::now();
+                let events = if demo_mode() {
+                    crate::calendar::demo_events(now)
+                } else {
+                    crate::calendar::fetch(now).unwrap_or_default()
+                };
+                sender.input(AppMsg::AgendaRead(events));
+            });
+        }
+        read(sender.clone());
+        let s = sender.clone();
+        gtk::glib::timeout_add_seconds_local(AGENDA_EVERY, move || {
+            read(s.clone());
+            gtk::glib::ControlFlow::Continue
+        });
+    }
+
     /// Persist the sidebar's per-account state (order, collapse, custom-folders
     /// expansion, and icon-only mode).
     pub(super) fn save_sidebar_state(&self) {
@@ -75,6 +103,7 @@ impl AppModel {
             favorites_expanded: self.favorites_expanded,
             smart_expanded: self.smart_expanded,
             tags_expanded_accounts: self.tags_expanded_accounts.clone(),
+            agenda_expanded: self.agenda_expanded,
         });
     }
 
@@ -296,6 +325,19 @@ impl AppModel {
             }
 
             msg @ AppMsg::SidebarSectionsOpen { .. } => self.on_sidebar_sections_open(msg),
+
+            AppMsg::AgendaRead(events) => {
+                self.sidebars_emit(SidebarInput::SetAgenda(events));
+            }
+
+            AppMsg::AgendaOpen(open) => {
+                if self.agenda_expanded != open {
+                    self.agenda_expanded = open;
+                    self.save_sidebar_state();
+                }
+                // The other sidebar (the docked one or the peek) follows.
+                self.sidebars_emit(SidebarInput::SetAgendaOpen(open));
+            }
 
             AppMsg::AccountsReordered(emails) => {
                 // Display order only (by email) — no reconnect needed.

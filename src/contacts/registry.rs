@@ -226,7 +226,7 @@ pub(super) fn group_format_for(backend: Option<&str>) -> Option<GroupFormat> {
 }
 
 /// Whether a source keyfile's `[Data Source]` group says `Enabled=false`.
-pub(super) fn data_source_disabled(data: &str) -> bool {
+pub(crate) fn data_source_disabled(data: &str) -> bool {
     crate::desktop::platform::keyfile(data).and_then(|kf| kf.boolean("Data Source", "Enabled").ok())
         == Some(false)
 }

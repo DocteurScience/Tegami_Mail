@@ -726,6 +726,7 @@ impl AppModel {
     }
 
     pub(super) fn prime_and_connect(&mut self, sender: &ComponentSender<Self>) {
+        AppModel::start_agenda(sender);
         self.prime_from_cache();
         self.refresh_tag_css();
         if self.filters.iter().any(|r| r.needs_contacts()) {

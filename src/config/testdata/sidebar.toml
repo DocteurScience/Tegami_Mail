@@ -15,3 +15,4 @@ favorites = ["a@x\tINBOX"]
 favorites_expanded = false
 smart_expanded = false
 tags_expanded_accounts = ["b@x"]
+agenda_expanded = true

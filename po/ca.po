@@ -4909,6 +4909,50 @@ msgstr "Paràmetres del compte…"
 msgid "Remove account…"
 msgstr "Elimina el compte…"
 
+msgid "Show the coming events"
+msgstr "Mostra els propers esdeveniments"
+
+msgid "Tomorrow"
+msgstr "Demà"
+
+msgid "All day"
+msgstr "Tot el dia"
+
+msgid "until {time}"
+msgstr "fins a les {time}"
+
+msgid "{start} – {end}"
+msgstr "{start} – {end}"
+
+msgid "all day"
+msgstr "tot el dia"
+
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
+
+msgid "Now"
+msgstr "Ara"
+
+msgid "{title}, now, {when}"
+msgstr "{title}, ara, {when}"
+
+msgid "{title}, {when}"
+msgstr "{title}, {when}"
+
+msgid "Write to attendees"
+msgstr "Escriu als assistents"
+
+msgid "Open in Calendar"
+msgstr "Obre al Calendari"
+
+msgid "{first} and {second}"
+msgstr "{first} i {second}"
+
+msgid "{first}, {second} and {n} other"
+msgid_plural "{first}, {second} and {n} others"
+msgstr[0] "{first}, {second} i {n} més"
+msgstr[1] "{first}, {second} i {n} més"
+
 msgid "Follow settings: {sort}"
 msgstr "Segueix els paràmetres: {sort}"
 

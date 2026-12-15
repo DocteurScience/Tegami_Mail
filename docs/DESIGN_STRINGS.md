@@ -41,6 +41,15 @@ Keyboard shortcuts are not translated.
 | Calendar | Agenda | yes |
 | Open calendar | Ouvrir l’agenda | yes |
 | Open contacts | Ouvrir les contacts | yes |
+| Show the coming events | Afficher les événements à venir | yes |
+| Today | Aujourd’hui | yes |
+| Tomorrow | Demain | yes |
+| Now | En cours | yes |
+| All day | Toute la journée | yes |
+| until {time} | jusqu’à {time} | yes |
+| {start} – {end} | {start} – {end} | yes |
+| Write to attendees | Écrire aux participants | yes |
+| Open in Calendar | Ouvrir dans Agenda | yes |
 | Search | Rechercher | yes, French: Rechercher |
 | Sort and view | Trier et afficher | new |
 | Show folders | Afficher les dossiers | new |

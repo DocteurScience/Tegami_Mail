@@ -84,6 +84,8 @@ impl AppModel {
             | AppMsg::SetAccountFolderSort { .. }
             | AppMsg::FolderNodeCollapsed { .. }
             | AppMsg::SidebarSectionsOpen { .. }
+            | AppMsg::AgendaRead(..)
+            | AppMsg::AgendaOpen(..)
             | AppMsg::AccountsReordered(..)
             | AppMsg::ToggleAccountTags(..)) => self.on_sidebar(msg),
             msg @ (AppMsg::SidebarCollapsed(..)
@@ -187,6 +189,7 @@ impl AppModel {
             | AppMsg::ForwardAsAttachment
             | AppMsg::EditAsNewCurrent
             | AppMsg::ComposeTo(..)
+            | AppMsg::WriteToAttendees(..)
             | AppMsg::OpenMailto(..)
             | AppMsg::PresentComposers) => self.on_compose_open(msg, sender),
             msg @ (AppMsg::AddContactAddr(..)

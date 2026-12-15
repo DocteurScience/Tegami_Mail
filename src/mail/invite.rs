@@ -43,7 +43,8 @@ mod tz;
 
 use ics::{unfold, Line};
 pub(crate) use reply::reply_ics;
-use tz::{Observance, TimeZoneSpec};
+use tz::Observance;
+pub(crate) use tz::TimeZoneSpec;
 
 /// The largest calendar part that is read. An invitation is a few KB; a
 /// published calendar export can be megabytes, and it would be stored
@@ -101,10 +102,46 @@ pub(crate) fn detect(parsed: &mail_parser::Message) -> Option<Invite> {
 /// invitation and reads as nothing, so the reader shows the message as it
 /// always did rather than an empty card.
 fn parse(ics: &str) -> Option<Invite> {
+    let Components {
+        method,
+        zones,
+        events,
+    } = components(ics);
+    let props = events.into_iter().next()?;
+    let (start, end) = props.span(&zones);
+    Some(Invite {
+        method,
+        uid: props.uid,
+        sequence: props.sequence,
+        summary: props.summary,
+        location: props.location,
+        start: start.unwrap_or_default(),
+        end: end.unwrap_or_default(),
+        all_day: props.start.as_ref().is_some_and(|s| s.date_only),
+        recurrence_id: props.recurrence_id,
+        repeats: props.rrule,
+        organizer: props.organizer,
+        attendees: props.attendees,
+        cancelled: props.status.eq_ignore_ascii_case("CANCELLED"),
+        ics: ics.to_string(),
+    })
+}
+
+/// What an iCalendar document holds, as far as events go: its method, the
+/// zones it defines, and every `VEVENT` outside a `VTIMEZONE`, in order. An
+/// invitation reads the first; a calendar (`crate::calendar`) reads them
+/// all, a repeating event's exceptions included.
+pub(crate) struct Components {
+    pub(crate) method: String,
+    pub(crate) zones: Vec<TimeZoneSpec>,
+    pub(crate) events: Vec<EventProps>,
+}
+
+pub(crate) fn components(ics: &str) -> Components {
     let lines = unfold(ics);
     let mut method = String::new();
     let mut zones: Vec<TimeZoneSpec> = Vec::new();
-    let mut event: Option<EventProps> = None;
+    let mut events: Vec<EventProps> = Vec::new();
     // Which component each line belongs to, innermost last.
     let mut stack: Vec<String> = Vec::new();
     let mut current: Option<EventProps> = None;
@@ -117,7 +154,7 @@ fn parse(ics: &str) -> Option<Invite> {
             "BEGIN" => {
                 let component = line.value.to_ascii_uppercase();
                 match component.as_str() {
-                    "VEVENT" if event.is_none() && !in_timezone(&stack) => {
+                    "VEVENT" if current.is_none() && !in_timezone(&stack) => {
                         current = Some(EventProps::default());
                     }
                     "VTIMEZONE" => zone = Some(TimeZoneSpec::default()),
@@ -132,7 +169,7 @@ fn parse(ics: &str) -> Option<Invite> {
                 match component.as_str() {
                     "VEVENT" => {
                         if let Some(props) = current.take() {
-                            event = Some(props);
+                            events.push(props);
                         }
                     }
                     "VTIMEZONE" => {
@@ -175,34 +212,11 @@ fn parse(ics: &str) -> Option<Invite> {
             props.take(line);
         }
     }
-
-    let props = event?;
-    let start = props.start.as_ref().and_then(|s| s.resolve(&zones));
-    let end = props
-        .end
-        .as_ref()
-        .and_then(|e| e.resolve(&zones))
-        .or_else(|| Some(start? + props.duration?))
-        // An event with a start and no end runs to the end of the day when
-        // it is all-day, and is a point in time otherwise — which is what
-        // iCalendar means by a missing DTEND.
-        .or(start);
-    Some(Invite {
+    Components {
         method,
-        uid: props.uid,
-        sequence: props.sequence,
-        summary: props.summary,
-        location: props.location,
-        start: start.unwrap_or_default(),
-        end: end.unwrap_or_default(),
-        all_day: props.start.as_ref().is_some_and(|s| s.date_only),
-        recurrence_id: props.recurrence_id,
-        repeats: props.rrule,
-        organizer: props.organizer,
-        attendees: props.attendees,
-        cancelled: props.status.eq_ignore_ascii_case("CANCELLED"),
-        ics: ics.to_string(),
-    })
+        zones,
+        events,
+    }
 }
 
 /// Whether the component being read sits inside a `VTIMEZONE`, whose
@@ -218,19 +232,25 @@ fn in_timezone(stack: &[String]) -> bool {
 /// The fields of a `VEVENT`, as read; the dates still unresolved because a
 /// `TZID` may name a zone the document defines further down.
 #[derive(Debug, Default)]
-struct EventProps {
-    uid: String,
-    sequence: i64,
-    summary: String,
-    location: String,
-    status: String,
-    recurrence_id: String,
-    rrule: String,
-    start: Option<Stamp>,
-    end: Option<Stamp>,
-    duration: Option<i64>,
-    organizer: Option<InvitePerson>,
-    attendees: Vec<InvitePerson>,
+pub(crate) struct EventProps {
+    pub(crate) uid: String,
+    pub(crate) sequence: i64,
+    pub(crate) summary: String,
+    pub(crate) location: String,
+    pub(crate) description: String,
+    pub(crate) status: String,
+    pub(crate) recurrence_id: String,
+    /// `RECURRENCE-ID` as a date-time, for matching an exception to the
+    /// occurrence it replaces.
+    pub(crate) recurrence_stamp: Option<Stamp>,
+    pub(crate) rrule: String,
+    /// `EXDATE`s: occurrences of the rule that do not take place.
+    pub(crate) exdates: Vec<Stamp>,
+    pub(crate) start: Option<Stamp>,
+    pub(crate) end: Option<Stamp>,
+    pub(crate) duration: Option<i64>,
+    pub(crate) organizer: Option<InvitePerson>,
+    pub(crate) attendees: Vec<InvitePerson>,
 }
 
 impl EventProps {
@@ -240,8 +260,24 @@ impl EventProps {
             "SEQUENCE" => self.sequence = line.value.trim().parse().unwrap_or_default(),
             "SUMMARY" => self.summary = line.value.trim().to_string(),
             "LOCATION" => self.location = line.value.trim().to_string(),
+            "DESCRIPTION" => self.description = line.value.trim().to_string(),
             "STATUS" => self.status = line.value.trim().to_string(),
-            "RECURRENCE-ID" => self.recurrence_id = line.raw.trim().to_string(),
+            "RECURRENCE-ID" => {
+                self.recurrence_id = line.raw.trim().to_string();
+                self.recurrence_stamp = Stamp::read(line);
+            }
+            // One line can list several dates.
+            "EXDATE" => self.exdates.extend(line.raw.split(',').filter_map(|v| {
+                let mut stamp = Stamp::parse(v.trim())?;
+                stamp.tzid = line.param("TZID").unwrap_or_default().trim().to_string();
+                if line
+                    .param("VALUE")
+                    .is_some_and(|v| v.eq_ignore_ascii_case("DATE"))
+                {
+                    stamp.date_only = true;
+                }
+                Some(stamp)
+            })),
             "RRULE" => self.rrule = line.raw.trim().to_ascii_uppercase(),
             "DTSTART" => self.start = Stamp::read(line),
             "DTEND" => self.end = Stamp::read(line),
@@ -254,6 +290,26 @@ impl EventProps {
             }
             _ => {}
         }
+    }
+}
+
+impl EventProps {
+    /// Start and end in unix seconds. An event with a start and no end runs
+    /// to the end of the day when it is all-day, and is a point in time
+    /// otherwise, which is what iCalendar means by a missing `DTEND`.
+    pub(crate) fn span(&self, zones: &[TimeZoneSpec]) -> (Option<i64>, Option<i64>) {
+        let start = self.start.as_ref().and_then(|s| s.resolve(zones));
+        let end = self
+            .end
+            .as_ref()
+            .and_then(|e| e.resolve(zones))
+            .or_else(|| Some(start? + self.duration?))
+            .or_else(|| {
+                let s = self.start.as_ref()?;
+                s.date_only.then(|| start.map(|t| t + 86_400)).flatten()
+            })
+            .or(start);
+        (start, end)
     }
 }
 
@@ -298,21 +354,21 @@ fn person(line: &Line) -> Option<InvitePerson> {
 }
 
 /// A date-time as written, before the zone it names has been found.
-#[derive(Debug)]
-struct Stamp {
+#[derive(Debug, Clone)]
+pub(crate) struct Stamp {
     /// Calendar fields, as written on the wire.
-    y: i32,
-    mo: i32,
-    d: i32,
-    h: i32,
-    mi: i32,
-    s: i32,
+    pub(crate) y: i32,
+    pub(crate) mo: i32,
+    pub(crate) d: i32,
+    pub(crate) h: i32,
+    pub(crate) mi: i32,
+    pub(crate) s: i32,
     /// `…Z`: the value is UTC and names no zone.
-    utc: bool,
+    pub(crate) utc: bool,
     /// `VALUE=DATE`: an all-day event, with no time of day at all.
-    date_only: bool,
+    pub(crate) date_only: bool,
     /// The `TZID` parameter, empty for a floating time.
-    tzid: String,
+    pub(crate) tzid: String,
 }
 
 impl Stamp {
@@ -329,7 +385,7 @@ impl Stamp {
     }
 
     /// `20261102`, `20261102T090000` or `20261102T080000Z`.
-    fn parse(text: &str) -> Option<Stamp> {
+    pub(crate) fn parse(text: &str) -> Option<Stamp> {
         let digits: String = text.chars().filter(|c| c.is_ascii_digit()).collect();
         if digits.len() < 8 {
             return None;
@@ -355,26 +411,49 @@ impl Stamp {
     }
 
     /// The moment this stands for, in unix seconds.
-    fn resolve(&self, zones: &[TimeZoneSpec]) -> Option<i64> {
-        let tz = if self.utc {
-            glib::TimeZone::utc()
-        } else if self.tzid.is_empty() {
-            // A floating time (and an all-day date) means "the same clock
-            // reading wherever you are", which is the local one.
-            glib::TimeZone::local()
-        } else {
-            self.zone(zones)?
-        };
+    pub(crate) fn resolve(&self, zones: &[TimeZoneSpec]) -> Option<i64> {
+        let tz = self.time_zone(zones)?;
         glib::DateTime::new(&tz, self.y, self.mo, self.d, self.h, self.mi, self.s as f64)
             .ok()
             .map(|d| d.to_unix())
     }
 
+    /// The zone the clock reading is in: UTC, the named zone, or the local
+    /// one for a floating time (and an all-day date), which means "the same
+    /// clock reading wherever you are".
+    pub(crate) fn time_zone(&self, zones: &[TimeZoneSpec]) -> Option<glib::TimeZone> {
+        if self.utc {
+            Some(glib::TimeZone::utc())
+        } else if self.tzid.is_empty() {
+            Some(glib::TimeZone::local())
+        } else {
+            self.zone(zones)
+        }
+    }
+
+    /// The same calendar fields on another day: an occurrence of a
+    /// repeating event keeps its start's clock reading and zone.
+    pub(crate) fn on(&self, y: i32, mo: i32, d: i32) -> Stamp {
+        Stamp {
+            y,
+            mo,
+            d,
+            ..self.clone()
+        }
+    }
+
     /// The zone this names: the system's database first, then the
     /// `VTIMEZONE` the document carries — which is the only hope for the
     /// Windows zone names Exchange writes ("W. Europe Standard Time").
+    /// libical's own names carry a prefix ("/freeassociation.sourceforge.net/
+    /// Europe/Paris"), which Evolution Data Server hands on as it is.
     fn zone(&self, zones: &[TimeZoneSpec]) -> Option<glib::TimeZone> {
         if let Some(tz) = glib::TimeZone::from_identifier(Some(&self.tzid)) {
+            return Some(tz);
+        }
+        if let Some(tz) =
+            olson_name(&self.tzid).and_then(|name| glib::TimeZone::from_identifier(Some(name)))
+        {
             return Some(tz);
         }
         let spec = zones
@@ -388,6 +467,33 @@ impl Stamp {
         };
         glib::TimeZone::from_identifier(Some(&format!("{sign}{:02}:{:02}", mins / 60, mins % 60)))
     }
+}
+
+/// The zone database name inside a libical one: "Europe/Paris" in
+/// "/freeassociation.sourceforge.net/Europe/Paris" or in the older
+/// "/softwarestudio.org/Olson_20011030_5/Europe/Paris".
+pub(crate) fn olson_name(tzid: &str) -> Option<&str> {
+    if !tzid.starts_with('/') {
+        return None;
+    }
+    const AREAS: [&str; 11] = [
+        "Africa/",
+        "America/",
+        "Antarctica/",
+        "Arctic/",
+        "Asia/",
+        "Atlantic/",
+        "Australia/",
+        "Europe/",
+        "Indian/",
+        "Pacific/",
+        "Etc/",
+    ];
+    AREAS
+        .iter()
+        .filter_map(|a| tzid.find(a))
+        .min()
+        .map(|at| &tzid[at..])
 }
 
 /// `PT1H30M`, `P1D`, `-PT15M`: a length of time, in seconds.

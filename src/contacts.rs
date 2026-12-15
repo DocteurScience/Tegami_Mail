@@ -16,11 +16,11 @@ use crate::i18n::ni18n_f;
 
 mod demo;
 mod details;
-mod eds_write;
+pub(crate) mod eds_write;
 mod names;
 mod photos;
 mod read;
-mod registry;
+pub(crate) mod registry;
 mod vcard;
 
 pub(crate) mod carddav;

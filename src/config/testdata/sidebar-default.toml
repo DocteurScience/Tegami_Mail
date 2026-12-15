@@ -9,3 +9,4 @@ favorites = []
 favorites_expanded = false
 smart_expanded = false
 tags_expanded_accounts = []
+agenda_expanded = true

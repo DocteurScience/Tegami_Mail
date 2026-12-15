@@ -19,6 +19,7 @@ use crate::models::{Account, Folder, FolderKind};
 use crate::ui::context_menu::{show_context_menu_with_header, MenuEntry};
 
 mod account_section;
+mod agenda;
 mod contents;
 mod dnd;
 mod menus;
@@ -112,6 +113,12 @@ pub(crate) struct Sidebar {
     /// only exists while this is non-zero — an empty Outbox is the normal state
     /// and does not deserve permanent furniture.
     outbox_count: u32,
+    /// The coming events (`crate::calendar`), whether the Agenda section
+    /// lists them, its widgets, and what its list last showed.
+    agenda: Vec<crate::calendar::Occurrence>,
+    agenda_expanded: bool,
+    agenda_widgets: Option<agenda::AgendaWidgets>,
+    agenda_drawn: Option<agenda::Drawn>,
     /// Unread badge labels by (account_id, folder_id), updated in place.
     folder_badges: HashMap<(u32, u32), gtk::Label>,
     /// The favorite folders (#367), in the order they were added.
@@ -212,8 +219,17 @@ impl Component for Sidebar {
     fn init(
         init: Self::Init,
         root: Self::Root,
-        _sender: ComponentSender<Self>,
+        sender: ComponentSender<Self>,
     ) -> ComponentParts<Self> {
+        // An event starting or ending moves the agenda along; it is
+        // redrawn only when what it shows has changed.
+        let tick = sender.input_sender().clone();
+        gtk::glib::timeout_add_seconds_local(30, move || {
+            if tick.send(SidebarInput::AgendaTick).is_err() {
+                return gtk::glib::ControlFlow::Break;
+            }
+            gtk::glib::ControlFlow::Continue
+        });
         let color_provider = crate::ui::DisplayCss::new();
 
         let mut model = Sidebar {
@@ -247,6 +263,10 @@ impl Component for Sidebar {
             mirror: init.mirror,
             reannounce: None,
             outbox_count: 0,
+            agenda: Vec::new(),
+            agenda_expanded: init.agenda_expanded,
+            agenda_widgets: None,
+            agenda_drawn: None,
             folder_badges: HashMap::new(),
             favorite_folders: Vec::new(),
             favorites_expanded: init.favorites_expanded,
@@ -312,6 +332,10 @@ impl Sidebar {
             msg @ SidebarInput::SetContents { .. } => self.on_set_contents(msg, widgets, sender),
             SidebarInput::OutboxRowSelected => self.on_outbox_row_selected(sender),
             SidebarInput::SetOutboxCount(count) => self.on_set_outbox_count(count, widgets, sender),
+            SidebarInput::SetAgenda(events) => self.on_set_agenda(events),
+            SidebarInput::AgendaTick => self.fill_agenda(),
+            SidebarInput::ToggleAgendaExpand => self.on_toggle_agenda(&sender),
+            SidebarInput::SetAgendaOpen(open) => self.on_set_agenda_open(open),
             SidebarInput::TagRowSelected { slot, index } => {
                 self.on_tag_row_selected(slot, index, sender)
             }

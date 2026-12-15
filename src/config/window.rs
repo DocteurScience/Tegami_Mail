@@ -46,6 +46,10 @@ pub(crate) struct SidebarState {
     pub(crate) smart_expanded: bool,
     #[serde(default)]
     pub(crate) tags_expanded_accounts: Vec<String>,
+    /// Whether the Agenda section lists the coming events; open when the
+    /// file predates it.
+    #[serde(default = "default_on")]
+    pub(crate) agenda_expanded: bool,
 }
 
 /// A first launch: every section closed but Tags, which the redesign
@@ -64,6 +68,7 @@ impl Default for SidebarState {
             favorites_expanded: false,
             smart_expanded: false,
             tags_expanded_accounts: Vec::new(),
+            agenda_expanded: true,
         }
     }
 }

@@ -12,7 +12,8 @@ use adw::prelude::*;
 use crate::i18n::i18n;
 use gtk::gio;
 use gtk::glib;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 
 /// One way of starting GNOME Contacts, tried in [`launch_gnome_contacts`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -305,12 +306,20 @@ thread_local! {
     static STATE: RefCell<State> = RefCell::new(State::default());
 }
 
+/// A widget shown while an application is there, or (`also`) while
+/// something else of its own says it should be.
+struct Watched {
+    kind: Option<Companion>,
+    widget: glib::WeakRef<gtk::Widget>,
+    also: Option<Rc<Cell<bool>>>,
+}
+
 #[derive(Default)]
 struct State {
     found: [Option<Found>; 2],
     /// A widget for one kind, or (`None`) for either: the rows' list,
     /// hidden when neither application is there.
-    watched: Vec<(Option<Companion>, glib::WeakRef<gtk::Widget>)>,
+    watched: Vec<Watched>,
     /// Watches installs and removals, once.
     monitor: Option<gio::AppInfoMonitor>,
 }
@@ -325,10 +334,12 @@ fn refresh() {
     tracing::info!("companion apps: {found:?}");
     STATE.with_borrow_mut(|s| {
         s.found = found;
-        s.watched.retain(|(_, w)| w.upgrade().is_some());
-        for (kind, widget) in &s.watched {
-            if let Some(w) = widget.upgrade() {
-                w.set_visible(s.shows(*kind));
+        s.watched.retain(|w| w.widget.upgrade().is_some());
+        for watched in &s.watched {
+            if let Some(w) = watched.widget.upgrade() {
+                w.set_visible(
+                    s.shows(watched.kind) || watched.also.as_ref().is_some_and(|a| a.get()),
+                );
             }
         }
     });
@@ -347,9 +358,25 @@ impl State {
 /// either) is installed. The first call looks, once the window has had its
 /// first frame, and again whenever applications are installed or removed.
 pub(crate) fn watch(widget: &impl IsA<gtk::Widget>, kind: Option<Companion>) {
+    watch_or(widget, kind, None);
+}
+
+/// [`watch`], and shown as well while `also` holds: the Agenda heading
+/// stays while there are events to list, application or not. Whoever
+/// changes `also` sets the widget's visibility with [`found`] itself.
+pub(crate) fn watch_or(
+    widget: &impl IsA<gtk::Widget>,
+    kind: Option<Companion>,
+    also: Option<Rc<Cell<bool>>>,
+) {
     let widget = widget.upcast_ref::<gtk::Widget>();
+    let extra = also.as_ref().is_some_and(|a| a.get());
     let (shown, first) = STATE.with_borrow_mut(|s| {
-        s.watched.push((kind, widget.downgrade()));
+        s.watched.push(Watched {
+            kind,
+            widget: widget.downgrade(),
+            also,
+        });
         let first = s.monitor.is_none();
         if first {
             let monitor = gio::AppInfoMonitor::get();
@@ -358,10 +385,15 @@ pub(crate) fn watch(widget: &impl IsA<gtk::Widget>, kind: Option<Companion>) {
         }
         (s.shows(kind), first)
     });
-    widget.set_visible(shown);
+    widget.set_visible(shown || extra);
     if first {
         glib::idle_add_local_once(refresh);
     }
+}
+
+/// Whether the application for `kind` has been found.
+pub(crate) fn found(kind: Companion) -> bool {
+    STATE.with_borrow(|s| s.found[slot(kind)].is_some())
 }
 
 /// Open the application for `kind`: the one found, else GNOME's own by the

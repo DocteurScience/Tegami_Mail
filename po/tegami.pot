@@ -4592,6 +4592,50 @@ msgstr ""
 msgid "Remove account…"
 msgstr ""
 
+msgid "Show the coming events"
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "All day"
+msgstr ""
+
+msgid "until {time}"
+msgstr ""
+
+msgid "{start} – {end}"
+msgstr ""
+
+msgid "all day"
+msgstr ""
+
+msgid "{day}, {time}"
+msgstr ""
+
+msgid "Now"
+msgstr ""
+
+msgid "{title}, now, {when}"
+msgstr ""
+
+msgid "{title}, {when}"
+msgstr ""
+
+msgid "Write to attendees"
+msgstr ""
+
+msgid "Open in Calendar"
+msgstr ""
+
+msgid "{first} and {second}"
+msgstr ""
+
+msgid "{first}, {second} and {n} other"
+msgid_plural "{first}, {second} and {n} others"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Follow settings: {sort}"
 msgstr ""
 

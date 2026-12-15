@@ -73,14 +73,40 @@ Three panes, built with nested `AdwNavigationSplitView`:
 - Lists and the reading text have a maximum width (about 560 px for the text)
   so that large windows do not stretch lines.
 
-Under the last account, the sidebar has two rows, Calendar and Contacts,
-with an external-link icon: they open the desktop's own applications, never
-select anything, and the icon rail keeps their icons. The application is the
-default for `.ics` and `.vcf` files when it declares itself a calendar or a
-contact manager; a Flatpak or a snap sees none of the host's applications
-and offers GNOME Calendar and GNOME Contacts only. A row shows only while its
-application is installed (owner's choice, 2026-12-13, after a first try in
-the sidebar's header bar).
+Under the accounts, the sidebar ends with the **Agenda** section, then a
+Contacts row with an external-link icon that opens the desktop's contacts
+application. The icon rail keeps a Calendar and a Contacts icon, which open
+the applications. An application is the default for `.ics` or `.vcf` files
+when it declares itself a calendar or a contact manager; a Flatpak or a snap
+sees none of the host's applications and offers GNOME Calendar and GNOME
+Contacts only. A Contacts row shows only while its application is installed
+(owner's choice, 2026-12-13, after a first try in the sidebar's header bar).
+
+### Agenda
+
+The coming events of the desktop's calendars, read from Evolution Data
+Server, the store GNOME Calendar and GNOME Online Accounts write to
+(owner's choice, 2026-12-14; mockups 53 and 54):
+
+- The heading "Calendar" folds the section (the choice is kept in
+  `sidebar.toml`); its external-link icon opens the calendar application
+  when there is one. The section shows when there is an application or an
+  event.
+- Up to six events, from today to seven days ahead, grouped under "Today",
+  "Tomorrow", then the short date. Each row has the calendar's colour as a
+  bar, the title and the hours ("All day", "until 10:00" for an event under
+  way, which also gets a "Now" badge: colour is never the only sign).
+- Repeating events are expanded by Tegami (daily, weekly, monthly, yearly
+  rules with their exceptions); a rule it cannot read shows its first
+  occurrence only. The list is read again every five minutes, and redrawn
+  every thirty seconds so that finished events leave it.
+- Clicking an event opens a popover: the title, then the hours, the place,
+  the calendar and its account, the attendees, each with its icon, then the
+  start of the note. "Write to attendees" opens the composer addressed to
+  them (without the user's own addresses); "Open in Calendar" opens the
+  application.
+- Read only for now: answering an invitation does not yet write it in the
+  calendar (later, owner's choice).
 
 Screens: `14-narrow-1024x600.png`, `15-phone-width.png`.
 
@@ -603,4 +629,5 @@ All in [`data/repo/design/`](../data/repo/design/): `01-list.png`,
 `21-custom-period.png`, then the preferences, `22-prefs-messages.png` to
 `48-prefs-backup.png`: the five pages and every sub-page and editor of Accounts
 (see Preferences above for what each one is); then the first-run wizard,
-`49-welcome.png` to `52-welcome-done.png` (see First run).
+`49-welcome.png` to `52-welcome-done.png` (see First run); then the agenda,
+`53-agenda-sidebar.png` and `54-agenda-event.png` (see Agenda).

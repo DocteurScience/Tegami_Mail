@@ -200,6 +200,8 @@ pub(super) fn sidebar_output_msg(out: SidebarOutput) -> AppMsg {
         SidebarOutput::AccountFolded { id, folded } => AppMsg::AccountFolded { id, folded },
         SidebarOutput::ToggleCustomFolders(id) => AppMsg::ToggleCustomFolders(id),
         SidebarOutput::CollapsedChanged(collapsed) => AppMsg::SidebarCollapsed(collapsed),
+        SidebarOutput::AgendaOpen(open) => AppMsg::AgendaOpen(open),
+        SidebarOutput::WriteTo(people) => AppMsg::WriteToAttendees(people),
         SidebarOutput::SectionsOpen {
             tags,
             favorites,

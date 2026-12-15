@@ -4936,6 +4936,51 @@ msgstr "Параметры учётной записи…"
 msgid "Remove account…"
 msgstr "Удалить учётную запись…"
 
+msgid "Show the coming events"
+msgstr "Показать предстоящие события"
+
+msgid "Tomorrow"
+msgstr "Завтра"
+
+msgid "All day"
+msgstr "Весь день"
+
+msgid "until {time}"
+msgstr "до {time}"
+
+msgid "{start} – {end}"
+msgstr "{start} – {end}"
+
+msgid "all day"
+msgstr "весь день"
+
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
+
+msgid "Now"
+msgstr "Сейчас"
+
+msgid "{title}, now, {when}"
+msgstr "{title}, сейчас, {when}"
+
+msgid "{title}, {when}"
+msgstr "{title}, {when}"
+
+msgid "Write to attendees"
+msgstr "Написать участникам"
+
+msgid "Open in Calendar"
+msgstr "Открыть в Календаре"
+
+msgid "{first} and {second}"
+msgstr "{first} и {second}"
+
+msgid "{first}, {second} and {n} other"
+msgid_plural "{first}, {second} and {n} others"
+msgstr[0] "{first}, {second} и ещё {n}"
+msgstr[1] "{first}, {second} и ещё {n}"
+msgstr[2] "{first}, {second} и ещё {n}"
+
 msgid "Follow settings: {sort}"
 msgstr "Из параметров: {sort}"
 

@@ -493,6 +493,28 @@ impl AppModel {
                 );
             }
 
+            AppMsg::WriteToAttendees(people) => {
+                let own: Vec<String> = self.identities_map().into_values().flatten().collect();
+                let to: Vec<String> = people
+                    .into_iter()
+                    .filter(|(_, email)| !own.contains(&email.to_lowercase()))
+                    .map(|(name, email)| {
+                        if name.trim().is_empty() {
+                            email
+                        } else {
+                            format!("{} <{email}>", name.trim().replace('"', ""))
+                        }
+                    })
+                    .collect();
+                self.compose_addressed(
+                    ComposePrefill {
+                        to: to.join(", "),
+                        ..Default::default()
+                    },
+                    &sender,
+                );
+            }
+
             AppMsg::OpenMailto(uri) => self.open_mailto(uri, sender),
 
             AppMsg::PresentComposers => {

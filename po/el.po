@@ -4977,6 +4977,50 @@ msgstr "Ρυθμίσεις λογαριασμού…"
 msgid "Remove account…"
 msgstr "Αφαίρεση λογαριασμού…"
 
+msgid "Show the coming events"
+msgstr "Εμφάνιση επερχόμενων συμβάντων"
+
+msgid "Tomorrow"
+msgstr "Αύριο"
+
+msgid "All day"
+msgstr "Ολοήμερο"
+
+msgid "until {time}"
+msgstr "έως {time}"
+
+msgid "{start} – {end}"
+msgstr "{start} – {end}"
+
+msgid "all day"
+msgstr "ολοήμερο"
+
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
+
+msgid "Now"
+msgstr "Τώρα"
+
+msgid "{title}, now, {when}"
+msgstr "{title}, τώρα, {when}"
+
+msgid "{title}, {when}"
+msgstr "{title}, {when}"
+
+msgid "Write to attendees"
+msgstr "Γράψτε στους συμμετέχοντες"
+
+msgid "Open in Calendar"
+msgstr "Άνοιγμα στο Ημερολόγιο"
+
+msgid "{first} and {second}"
+msgstr "{first} και {second}"
+
+msgid "{first}, {second} and {n} other"
+msgid_plural "{first}, {second} and {n} others"
+msgstr[0] "{first}, {second} και {n} ακόμη"
+msgstr[1] "{first}, {second} και {n} ακόμη"
+
 msgid "Follow settings: {sort}"
 msgstr "Ακολούθηση ρυθμίσεων: {sort}"
 
