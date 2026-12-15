@@ -65,26 +65,44 @@ pub(super) fn folder_key(email: &str, path: &str) -> String {
 const AGENDA_EVERY: u32 = 300;
 
 impl AppModel {
-    /// Read the calendars now and every [`AGENDA_EVERY`] seconds, off the UI
-    /// thread (each calendar may take a few seconds to answer); the demo
-    /// mode lists its own events.
-    pub(super) fn start_agenda(sender: &ComponentSender<Self>) {
-        fn read(sender: ComponentSender<AppModel>) {
-            std::thread::spawn(move || {
-                let now = crate::datefmt::now();
-                let events = if demo_mode() {
-                    crate::calendar::demo_events(now)
-                } else {
-                    crate::calendar::fetch(now).unwrap_or_default()
-                };
-                sender.input(AppMsg::AgendaRead(events));
-            });
-        }
-        read(sender.clone());
+    /// Read the calendars now, every [`AGENDA_EVERY`] seconds, and each time
+    /// the window comes back to the front: an event just added in the
+    /// calendar application shows when one returns to Tegami, without waiting
+    /// for the timer. A Refresh reads them too (see `read_agenda`).
+    pub(super) fn start_agenda(&self, sender: &ComponentSender<Self>) {
+        AppModel::read_agenda(sender);
         let s = sender.clone();
         gtk::glib::timeout_add_seconds_local(AGENDA_EVERY, move || {
-            read(s.clone());
+            AppModel::read_agenda(&s);
             gtk::glib::ControlFlow::Continue
+        });
+        let s = sender.clone();
+        self.window.connect_is_active_notify(move |w| {
+            if w.is_active() {
+                AppModel::read_agenda(&s);
+            }
+        });
+    }
+
+    /// Read the calendars off the UI thread. A read already under way is
+    /// not doubled: focus changes and Refresh can come in bursts, and each
+    /// read opens every calendar over D-Bus.
+    pub(super) fn read_agenda(sender: &ComponentSender<Self>) {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        static READING: AtomicBool = AtomicBool::new(false);
+        if READING.swap(true, Ordering::AcqRel) {
+            return;
+        }
+        let sender = sender.clone();
+        std::thread::spawn(move || {
+            let now = crate::datefmt::now();
+            let events = if demo_mode() {
+                crate::calendar::demo_events(now)
+            } else {
+                crate::calendar::fetch(now).unwrap_or_default()
+            };
+            READING.store(false, Ordering::Release);
+            sender.input(AppMsg::AgendaRead(events));
         });
     }
 

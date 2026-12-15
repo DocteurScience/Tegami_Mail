@@ -98,8 +98,10 @@ Server, the store GNOME Calendar and GNOME Online Accounts write to
   way, which also gets a "Now" badge: colour is never the only sign).
 - Repeating events are expanded by Tegami (daily, weekly, monthly, yearly
   rules with their exceptions); a rule it cannot read shows its first
-  occurrence only. The list is read again every five minutes, and redrawn
-  every thirty seconds so that finished events leave it.
+  occurrence only. The list is read again on Refresh, when the window comes
+  back to the front (an event just added in the calendar application shows
+  on return) and every five minutes; it is redrawn every thirty seconds so
+  that finished events leave it.
 - Clicking an event opens a popover: the title, then the hours, the place,
   the calendar and its account, the attendees, each with its icon, then the
   start of the note. "Write to attendees" opens the composer addressed to

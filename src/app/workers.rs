@@ -568,6 +568,8 @@ impl AppModel {
         match msg {
             AppMsg::Refresh => {
                 self.resend_launcher_count();
+                // "Synchronise" covers the calendars shown in the sidebar.
+                AppModel::read_agenda(&sender);
                 // The monitor can be wrong about the network (one with no
                 // default route): a Refresh asked for while it says offline
                 // tries the servers anyway (#442).
@@ -726,7 +728,7 @@ impl AppModel {
     }
 
     pub(super) fn prime_and_connect(&mut self, sender: &ComponentSender<Self>) {
-        AppModel::start_agenda(sender);
+        self.start_agenda(sender);
         self.prime_from_cache();
         self.refresh_tag_css();
         if self.filters.iter().any(|r| r.needs_contacts()) {
