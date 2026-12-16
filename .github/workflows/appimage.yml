@@ -7,7 +7,7 @@
 # directly. quick-sharun starts the app under strace on Xvfb to find the
 # libraries loaded with dlopen, hence the ptrace capability.
 #
-# The result is the `appimage` artifact: Tegami Mail-x86_64.AppImage.
+# The result is the artifact Tegami-Mail-<version>-x86_64.AppImage.
 
 name: AppImage
 

@@ -8,8 +8,13 @@
 #                                    # beta worktree) with this script
 #
 # Output lands in packaging/out/:
-#   Tegami Mail-<arch>.AppImage            - the stable bundle
-#   Tegami Mail-Beta-<arch>.AppImage       - the beta, when the version is X.Y.Z-beta.N
+#   Tegami-Mail-<version>-<arch>.AppImage  - e.g. Tegami-Mail-0.1.6-x86_64.AppImage,
+#                                            or Tegami-Mail-0.2.0-beta.1-x86_64.AppImage
+#                                            for the beta
+#
+# Named like the Flatpak and the snap (Tegami-Mail-<version>.flatpak), so that
+# every package of a release carries the same version (owner's choice,
+# 2026-12-16).
 #
 # A beta is the beta app, as in the Flatpak: built with the `beta` feature,
 # app ID io.github.DocteurScience.TegamiMail.Beta, its own launcher and icon. Outside the
@@ -158,7 +163,8 @@ export VERSION ARCH
 export ICON="/usr/share/icons/hicolor/256x256/apps/$APP_ID.png"
 export DESKTOP="/usr/share/applications/$APP_ID.desktop"
 export OUTPATH="$OUT"
-export OUTNAME="$NAME-$ARCH.AppImage"
+FILE="Tegami-Mail-$VERSION-$ARCH.AppImage"
+export OUTNAME="$FILE"
 # The window has to match the launcher's StartupWMClass or the desktop shows
 # the app twice in the dock; on X11 the class comes out wrong without the shim.
 export STARTUPWMCLASS="$APP_ID"
@@ -289,7 +295,7 @@ quick-sharun --make-appimage
 
 # The .zsync quick-sharun writes is for its own address; Flatout makes the
 # one that is served.
-rm -f "$OUT/$NAME-$ARCH.AppImage.zsync"
+rm -f "$OUT/$FILE.zsync"
 
 echo "==> AppImage in $OUT:"
-ls -lh "$OUT/$NAME-$ARCH.AppImage"
+ls -lh "$OUT/$FILE"

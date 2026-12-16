@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **AppImage:** named after its version, like the Flatpak and the snap:
+  `Tegami-Mail-0.1.7-x86_64.AppImage`.
 - **Snap:** the snap asks for `calendar-service`, so the sidebar's Agenda
   can read the calendars once the access is granted (Settings › Apps, or
   `sudo snap connect tegami-mail:calendar-service`).

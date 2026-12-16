@@ -45,9 +45,9 @@ Download the latest release:
   [latest release](https://github.com/DocteurScience/Tegami_Mail/releases/latest),
   installed with `flatpak install --user Tegami-Mail-*.flatpak` (the GNOME
   runtime comes from Flathub, which `flatpak install` asks for).
-- **[AppImage](https://github.com/DocteurScience/Tegami_Mail/releases/latest/download/Tegami.Mail-x86_64.AppImage)**
-  for x86_64: make it executable (`chmod +x Tegami.Mail-x86_64.AppImage`)
-  and run it.
+- **AppImage:** the `Tegami-Mail-<version>-x86_64.AppImage` file of the
+  [latest release](https://github.com/DocteurScience/Tegami_Mail/releases/latest):
+  make it executable (`chmod +x Tegami-Mail-*-x86_64.AppImage`) and run it.
 - **Snap:** the `Tegami-Mail-<version>.snap` file of the
   [latest release](https://github.com/DocteurScience/Tegami_Mail/releases/latest),
   for x86_64, installed with `sudo snap install --dangerous Tegami-Mail-*.snap`. A snap installed this
