@@ -53,10 +53,10 @@ Download the latest release:
   for x86_64, installed with `sudo snap install --dangerous Tegami-Mail-*.snap`. A snap installed this
   way, outside the Snap Store, gets only the permissions snapd grants
   everyone; connect the others it needs (the keyring, GNOME Online
-  Accounts and GNOME Contacts, OpenPGP, USB drives):
+  Accounts, GNOME Contacts and the calendars, OpenPGP, USB drives):
 
   ```bash
-  for p in password-manager-service online-accounts-service contacts-service evolution-files desktop-launch gpg-keys gpg-public-keys removable-media; do sudo snap connect tegami-mail:$p; done
+  for p in password-manager-service online-accounts-service contacts-service calendar-service evolution-files desktop-launch gpg-keys gpg-public-keys removable-media; do sudo snap connect tegami-mail:$p; done
   ```
 
 Every release, with its notes, is on the

@@ -69,6 +69,7 @@ apps:
       - password-manager-service    # the keyring: passwords and OAuth tokens
       - online-accounts-service     # GNOME Online Accounts
       - contacts-service            # Evolution Data Server's address books: Add to Contacts, the books' names
+      - calendar-service            # Evolution Data Server's calendars: the sidebar's Agenda
       - evolution-files             # the address books' files (see plugs above)
       - desktop-launch              # "Open GNOME Contacts": snapd opens the host's app
       - gpg-keys                    # OpenPGP signing and encryption

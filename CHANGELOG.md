@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Snap:** the snap asks for `calendar-service`, so the sidebar's Agenda
+  can read the calendars once the access is granted (Settings › Apps, or
+  `sudo snap connect tegami-mail:calendar-service`).
+
 ## 0.1.6 — 2026-12-15
 
 - **Agenda:** the sidebar shows the coming events of the desktop's
