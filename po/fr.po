@@ -594,6 +594,18 @@ msgstr "Joindre quand même"
 msgid "Upload to cloud storage"
 msgstr "Téléverser vers un stockage en ligne"
 
+msgid "Added to your calendar {calendar}."
+msgstr "Ajoutée à votre agenda {calendar}."
+
+msgid "Updated in your calendar {calendar}."
+msgstr "Mise à jour dans votre agenda {calendar}."
+
+msgid "Removed from your calendar {calendar}."
+msgstr "Retirée de votre agenda {calendar}."
+
+msgid "The calendar {calendar} could not be changed: {error}"
+msgstr "L’agenda {calendar} n’a pas pu être modifié : {error}"
+
 msgid "This message carries no calendar file to open."
 msgstr "Ce message ne contient aucun fichier de calendrier à ouvrir."
 
@@ -1487,6 +1499,9 @@ msgstr "Rechercher dans le message (Ctrl+F)"
 msgid "Downloading attachments…"
 msgstr "Téléchargement des pièces jointes…"
 
+msgid "Personal"
+msgstr "Personnel"
+
 msgid "Signature"
 msgstr "Signature"
 
@@ -1654,9 +1669,6 @@ msgstr "Importez la clé publique de l’expéditeur pour la vérifier."
 
 msgid "Labeled"
 msgstr "Étiqueté"
-
-msgid "Personal"
-msgstr "Personnel"
 
 msgid "Private"
 msgstr "Privé"
@@ -4004,6 +4016,12 @@ msgstr "Vous avez refusé cette invitation."
 msgid "You declined this invitation on {date}."
 msgstr "Vous avez refusé cette invitation le {date}."
 
+msgid "It is still in your calendar {calendar}."
+msgstr "Elle est encore dans votre agenda {calendar}."
+
+msgid "In your calendar {calendar}."
+msgstr "Dans votre agenda {calendar}."
+
 msgid "Accept"
 msgstr "Accepter"
 
@@ -4022,11 +4040,26 @@ msgstr "Refuser"
 msgid "Tells the organiser you will not be there"
 msgstr "Indique à l’organisateur que vous ne serez pas présent(e)"
 
-msgid "Opens the meeting in your calendar application"
-msgstr "Ouvre la réunion dans votre application de calendrier"
+msgid "Takes the meeting out of your calendar"
+msgstr "Retire la réunion de votre agenda"
+
+msgid "Remove from calendar"
+msgstr "Retirer de l’agenda"
+
+msgid "Writes the new time and details in your calendar"
+msgstr "Inscrit le nouvel horaire et les détails dans votre agenda"
+
+msgid "Update in calendar"
+msgstr "Mettre à jour dans l’agenda"
+
+msgid "Adds the meeting to your calendar"
+msgstr "Ajoute la réunion à votre agenda"
 
 msgid "Add to calendar"
-msgstr "Ajouter au calendrier"
+msgstr "Ajouter à l’agenda"
+
+msgid "Opens the meeting in your calendar application"
+msgstr "Ouvre la réunion dans votre application d’agenda"
 
 msgid "Open link"
 msgstr "Ouvrir le lien"
@@ -4609,6 +4642,18 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Ajouter un mot"
+
+msgid "Invitations"
+msgstr "Invitations"
+
+msgid "Add accepted invitations to"
+msgstr "Ajouter les invitations acceptées à"
+
+msgid "Automatic uses the calendar of the account that received it."
+msgstr "Automatique utilise l’agenda du compte qui l’a reçue."
+
+msgid "{calendar} ({account})"
+msgstr "{calendar} ({account})"
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords and "

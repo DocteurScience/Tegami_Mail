@@ -107,8 +107,21 @@ Server, the store GNOME Calendar and GNOME Online Accounts write to
   start of the note. "Write to attendees" opens the composer addressed to
   them (without the user's own addresses); "Open in Calendar" opens the
   application.
-- Read only for now: answering an invitation does not yet write it in the
-  calendar (later, owner's choice).
+- **Invitations** go into the same calendars (owner's choice, 2026-12-16).
+  Accept and Maybe send the answer and write the meeting, with that
+  answer, in a calendar; Decline takes the answer to a copy already there
+  (Evolution Data Server keeps it as declined or drops it). The banner
+  says which calendar holds the meeting ("In your calendar Work."), offers
+  "Update in calendar" when the organizer sent a newer version, and
+  "Remove from calendar" for one called off; "Add to calendar" writes it
+  without answering. A meeting already in a calendar (Google and Microsoft
+  file invitations on arrival) is updated there, never copied.
+- The calendar for a new one is Settings › Messages › Invitations, "Add
+  accepted invitations to": Automatic by default, which is the calendar of
+  the account the invitation came to (the one named after its address
+  first), else Personal. Without Evolution Data Server the group is hidden
+  and "Add to calendar" opens the file in the calendar application, as
+  before.
 
 Screens: `14-narrow-1024x600.png`, `15-phone-width.png`.
 

@@ -276,3 +276,73 @@ fn a_cards_attachment_row_lists_its_own_files() {
         "<div class=\"tegami-atts\" data-key=\"1:8\"></div>"
     );
 }
+
+/// The calendar's button follows where the meeting stands (docs/DESIGN.md,
+/// "Agenda"): added when it is in no calendar, updated when the organizer
+/// sent a newer version, removed when it was called off, and opened in the
+/// calendar application when there is no calendar to write in.
+#[test]
+fn the_calendar_button_follows_where_the_meeting_is() {
+    use crate::calendar::store::Place;
+    let invite = |method: &str, sequence: i64| crate::models::Invite {
+        method: method.into(),
+        uid: "abc".into(),
+        sequence,
+        summary: "Review".into(),
+        ics: "BEGIN:VCALENDAR".into(),
+        organizer: Some(crate::models::InvitePerson {
+            email: "ada@example.org".into(),
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    let place = |sequence: i64| Place {
+        calendar: "work".into(),
+        name: "Work".into(),
+        event: invite("REQUEST", sequence),
+    };
+    let verbs = |inv: &crate::models::Invite, at: &InCalendar| -> Vec<String> {
+        invite_buttons((1, 2), inv, None, at)
+            .split("data-inv=\"")
+            .skip(1)
+            .map(|s| s.split('"').next().unwrap_or("").to_string())
+            .collect()
+    };
+    let request = invite("REQUEST", 2);
+    assert_eq!(
+        verbs(&request, &InCalendar::Absent),
+        ["yes", "maybe", "no", "cal"]
+    );
+    assert!(invite_buttons((1, 2), &request, None, &InCalendar::Absent)
+        .contains("Adds the meeting to your calendar"));
+    assert!(invite_buttons((1, 2), &request, None, &InCalendar::Unknown)
+        .contains("Opens the meeting in your calendar application"));
+    // Already there, same version: nothing to add.
+    let same = place(2);
+    assert_eq!(
+        verbs(&request, &InCalendar::Present(&same)),
+        ["yes", "maybe", "no"]
+    );
+    // The calendar has an older version.
+    let older = place(1);
+    assert_eq!(
+        verbs(&request, &InCalendar::Present(&older)),
+        ["yes", "maybe", "no", "update"]
+    );
+    // Called off: out of the calendar it is in, nothing otherwise.
+    let cancel = invite("CANCEL", 3);
+    assert_eq!(verbs(&cancel, &InCalendar::Present(&same)), ["remove"]);
+    assert!(verbs(&cancel, &InCalendar::Absent).is_empty());
+    // Someone else's answer is not a meeting to file.
+    assert!(verbs(&invite("REPLY", 2), &InCalendar::Absent).is_empty());
+
+    assert_eq!(
+        calendar_note(&request, &InCalendar::Present(&same)),
+        "In your calendar Work."
+    );
+    assert_eq!(
+        calendar_note(&cancel, &InCalendar::Present(&same)),
+        "It is still in your calendar Work."
+    );
+    assert_eq!(calendar_note(&request, &InCalendar::Absent), "");
+}

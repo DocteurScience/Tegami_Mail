@@ -145,6 +145,14 @@ whether the catalogue has a "{n} messages" pair before adding one.
 | Source string (English) | Proposed French | In the catalogue |
 | --- | --- | --- |
 | Show message | Afficher le message | new |
+| Add to calendar | Ajouter à l’agenda | yes |
+| Update in calendar | Mettre à jour dans l’agenda | yes |
+| Remove from calendar | Retirer de l’agenda | yes |
+| In your calendar {calendar}. | Dans votre agenda {calendar}. | yes |
+| It is still in your calendar {calendar}. | Elle est encore dans votre agenda {calendar}. | yes |
+| Added to your calendar {calendar}. | Ajoutée à votre agenda {calendar}. | yes |
+| Invitations | Invitations | yes |
+| Add accepted invitations to | Ajouter les invitations acceptées à | yes |
 
 ### Composer
 

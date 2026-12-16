@@ -130,7 +130,10 @@ The full list. The [README](../README.md) carries a shorter one.
   Ctrl+0, or a click on the chip, returns to it.
 - **Meeting invitations:** what the meeting is, when it runs in your own
   clock and time zone, where it is and who organised it, with Accept, Maybe,
-  Decline and Add to Calendar.
+  Decline and Add to Calendar. With GNOME's calendars (Evolution Data
+  Server), accepting writes the meeting in your calendar, and the banner
+  says which one holds it, updates it when the organizer changes it and
+  removes it when it is called off.
 - **Folding conversations:** a click on a message's header folds it to its
   sender and first lines, and messages already read start folded, so a long
   conversation opens on what is new.

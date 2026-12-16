@@ -130,14 +130,19 @@ fn iso(ts: i64) -> Option<String> {
         .map(|s| s.to_string())
 }
 
-/// One calendar's objects in the window, with the zones they name that the
-/// system does not know (a calendar keeps those itself), as one document.
-fn read_calendar(
+/// Open calendar `uid`, hand `work` a way to call its methods, and close it
+/// again whatever happened: each OpenCalendar is a client of its own on the
+/// calendar's side, and one left open would pile up at every refresh.
+/// `timeout` bounds each call, in milliseconds.
+pub(super) fn with_calendar<T>(
     conn: &gio::DBusConnection,
     dest: &str,
     uid: &str,
-    query: &str,
-) -> Result<String, String> {
+    timeout: i32,
+    work: impl FnOnce(
+        &dyn Fn(&str, Option<&glib::Variant>) -> Result<glib::Variant, String>,
+    ) -> Result<T, String>,
+) -> Result<T, String> {
     let call = |bus: &str, path: &str, iface: &str, method: &str, args: Option<&glib::Variant>| {
         conn.call_sync(
             Some(bus),
@@ -147,7 +152,7 @@ fn read_calendar(
             args,
             None,
             gio::DBusCallFlags::NONE,
-            TIMEOUT,
+            timeout,
             gio::Cancellable::NONE,
         )
         .map_err(|e| e.to_string())
@@ -160,25 +165,35 @@ fn read_calendar(
         Some(&(uid,).to_variant()),
     )?;
     let (path, bus): (String, String) = opened.get().ok_or("odd OpenCalendar reply")?;
-    let result = (|| {
-        call(&bus, &path, CAL_IFACE, "Open", None)?;
-        let reply = call(
-            &bus,
-            &path,
-            CAL_IFACE,
-            "GetObjectList",
-            Some(&(query,).to_variant()),
-        )?;
+    let on_calendar =
+        |method: &str, args: Option<&glib::Variant>| call(&bus, &path, CAL_IFACE, method, args);
+    let result = on_calendar("Open", None).and_then(|_| work(&on_calendar));
+    let _ = on_calendar("Close", None);
+    result
+}
+
+/// The session bus and the calendar factory's name, or why not.
+pub(super) fn connect() -> Result<(gio::DBusConnection, String), String> {
+    let dest = factory_dest().ok_or("Evolution Data Server is not available")?;
+    let conn = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE)
+        .map_err(|e| e.to_string())?;
+    Ok((conn, dest))
+}
+
+/// One calendar's objects in the window, with the zones they name that the
+/// system does not know (a calendar keeps those itself), as one document.
+fn read_calendar(
+    conn: &gio::DBusConnection,
+    dest: &str,
+    uid: &str,
+    query: &str,
+) -> Result<String, String> {
+    with_calendar(conn, dest, uid, TIMEOUT, |call| {
+        let reply = call("GetObjectList", Some(&(query,).to_variant()))?;
         let (objects,): (Vec<String>,) = reply.get().ok_or("odd GetObjectList reply")?;
         let mut doc = String::from("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n");
         for tzid in unknown_zones(&objects) {
-            match call(
-                &bus,
-                &path,
-                CAL_IFACE,
-                "GetTimezone",
-                Some(&(tzid.as_str(),).to_variant()),
-            ) {
+            match call("GetTimezone", Some(&(tzid.as_str(),).to_variant())) {
                 Ok(z) => {
                     if let Some((zone,)) = z.get::<(String,)>() {
                         doc.push_str(zone.trim());
@@ -194,11 +209,7 @@ fn read_calendar(
         }
         doc.push_str("END:VCALENDAR\r\n");
         Ok(doc)
-    })();
-    // Each OpenCalendar is a client of its own on the calendar's side:
-    // left open, one would pile up at every refresh.
-    let _ = call(&bus, &path, CAL_IFACE, "Close", None);
-    result
+    })
 }
 
 /// The `TZID`s the objects name that the system's zone database does not

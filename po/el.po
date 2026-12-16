@@ -599,6 +599,18 @@ msgstr "Επισύναψη ούτως ή άλλως"
 msgid "Upload to cloud storage"
 msgstr "Μεταφόρτωση σε αποθήκευση cloud"
 
+msgid "Added to your calendar {calendar}."
+msgstr "Προστέθηκε στο ημερολόγιό σας {calendar}."
+
+msgid "Updated in your calendar {calendar}."
+msgstr "Ενημερώθηκε στο ημερολόγιό σας {calendar}."
+
+msgid "Removed from your calendar {calendar}."
+msgstr "Αφαιρέθηκε από το ημερολόγιό σας {calendar}."
+
+msgid "The calendar {calendar} could not be changed: {error}"
+msgstr "Δεν ήταν δυνατή η αλλαγή του ημερολογίου {calendar}: {error}"
+
 msgid "This message carries no calendar file to open."
 msgstr "Αυτό το μήνυμα δεν περιέχει αρχείο ημερολογίου για άνοιγμα."
 
@@ -1491,6 +1503,9 @@ msgstr "Εύρεση στο μήνυμα (Ctrl+F)"
 msgid "Downloading attachments…"
 msgstr "Λήψη συνημμένων…"
 
+msgid "Personal"
+msgstr "Προσωπικό"
+
 msgid "Signature"
 msgstr "Υπογραφή"
 
@@ -1656,9 +1671,6 @@ msgstr "Εισαγάγετε το δημόσιο κλειδί του αποστ�
 
 msgid "Labeled"
 msgstr "Με ετικέτα"
-
-msgid "Personal"
-msgstr "Προσωπικό"
 
 msgid "Private"
 msgstr "Ιδιωτικό"
@@ -4016,6 +4028,12 @@ msgstr "Απορρίψατε αυτή την πρόσκληση."
 msgid "You declined this invitation on {date}."
 msgstr "Απορρίψατε αυτή την πρόσκληση στις {date}."
 
+msgid "It is still in your calendar {calendar}."
+msgstr "Βρίσκεται ακόμη στο ημερολόγιό σας {calendar}."
+
+msgid "In your calendar {calendar}."
+msgstr "Στο ημερολόγιό σας {calendar}."
+
 msgid "Accept"
 msgstr "Αποδοχή"
 
@@ -4034,11 +4052,26 @@ msgstr "Απόρριψη"
 msgid "Tells the organiser you will not be there"
 msgstr "Ενημερώνει τον διοργανωτή ότι δεν θα παρευρεθείτε"
 
-msgid "Opens the meeting in your calendar application"
-msgstr "Ανοίγει τη συνάντηση στην εφαρμογή ημερολογίου σας"
+msgid "Takes the meeting out of your calendar"
+msgstr "Αφαιρεί τη σύσκεψη από το ημερολόγιό σας"
+
+msgid "Remove from calendar"
+msgstr "Αφαίρεση από το ημερολόγιο"
+
+msgid "Writes the new time and details in your calendar"
+msgstr "Γράφει τη νέα ώρα και τις λεπτομέρειες στο ημερολόγιό σας"
+
+msgid "Update in calendar"
+msgstr "Ενημέρωση στο ημερολόγιο"
+
+msgid "Adds the meeting to your calendar"
+msgstr "Προσθέτει τη σύσκεψη στο ημερολόγιό σας"
 
 msgid "Add to calendar"
 msgstr "Προσθήκη στο ημερολόγιο"
+
+msgid "Opens the meeting in your calendar application"
+msgstr "Ανοίγει τη συνάντηση στην εφαρμογή ημερολογίου σας"
 
 msgid "Open link"
 msgstr "Άνοιγμα συνδέσμου"
@@ -4619,6 +4652,18 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Προσθήκη λέξης"
+
+msgid "Invitations"
+msgstr "Προσκλήσεις"
+
+msgid "Add accepted invitations to"
+msgstr "Προσθήκη αποδεκτών προσκλήσεων στο"
+
+msgid "Automatic uses the calendar of the account that received it."
+msgstr "Το «Αυτόματα» χρησιμοποιεί το ημερολόγιο του λογαριασμού που τη δέχτηκε."
+
+msgid "{calendar} ({account})"
+msgstr "{calendar} ({account})"
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords and "

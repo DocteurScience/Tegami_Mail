@@ -492,6 +492,9 @@ impl Component for MessageView {
             } => self.on_unsubscribe_state(account_id, id, state),
             MessageViewInput::SetIdentities(identities) => self.on_set_identities(identities),
             MessageViewInput::SetInviteAnswers(answers) => self.on_set_invite_answers(answers),
+            MessageViewInput::SetInvitePlaces { places, ready } => {
+                self.on_set_invite_places(places, ready)
+            }
             MessageViewInput::InviteAction {
                 account_id,
                 id,

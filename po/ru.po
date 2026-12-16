@@ -613,6 +613,18 @@ msgstr "Всё равно прикрепить"
 msgid "Upload to cloud storage"
 msgstr "Загрузить в облачное хранилище"
 
+msgid "Added to your calendar {calendar}."
+msgstr "Добавлено в календарь {calendar}."
+
+msgid "Updated in your calendar {calendar}."
+msgstr "Обновлено в календаре {calendar}."
+
+msgid "Removed from your calendar {calendar}."
+msgstr "Удалено из календаря {calendar}."
+
+msgid "The calendar {calendar} could not be changed: {error}"
+msgstr "Не удалось изменить календарь {calendar}: {error}"
+
 msgid "This message carries no calendar file to open."
 msgstr "В этом сообщении нет файла календаря для открытия."
 
@@ -1511,6 +1523,9 @@ msgstr "Найти в сообщении (Ctrl+F)"
 msgid "Downloading attachments…"
 msgstr "Загрузка вложений…"
 
+msgid "Personal"
+msgstr "Личное"
+
 msgid "Signature"
 msgstr "Подпись"
 
@@ -1671,9 +1686,6 @@ msgstr "Импортируйте открытый ключ отправител�
 
 msgid "Labeled"
 msgstr "С меткой"
-
-msgid "Personal"
-msgstr "Личное"
 
 msgid "Private"
 msgstr "Частное"
@@ -3985,6 +3997,12 @@ msgstr "Вы отклонили это приглашение."
 msgid "You declined this invitation on {date}."
 msgstr "Вы отклонили это приглашение {date}."
 
+msgid "It is still in your calendar {calendar}."
+msgstr "Оно всё ещё в календаре {calendar}."
+
+msgid "In your calendar {calendar}."
+msgstr "В календаре {calendar}."
+
 msgid "Accept"
 msgstr "Принять"
 
@@ -4003,11 +4021,26 @@ msgstr "Отклонить"
 msgid "Tells the organiser you will not be there"
 msgstr "Сообщает организатору, что вы не прийдете"
 
-msgid "Opens the meeting in your calendar application"
-msgstr "Открывает встречу в календарном приложении"
+msgid "Takes the meeting out of your calendar"
+msgstr "Убирает встречу из календаря"
+
+msgid "Remove from calendar"
+msgstr "Убрать из календаря"
+
+msgid "Writes the new time and details in your calendar"
+msgstr "Записывает новое время и подробности в календарь"
+
+msgid "Update in calendar"
+msgstr "Обновить в календаре"
+
+msgid "Adds the meeting to your calendar"
+msgstr "Добавляет встречу в календарь"
 
 msgid "Add to calendar"
 msgstr "Добавить в Календарь"
+
+msgid "Opens the meeting in your calendar application"
+msgstr "Открывает встречу в календарном приложении"
 
 msgid "Open link"
 msgstr "Открыть ссылку"
@@ -4585,6 +4618,18 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Добавить слово"
+
+msgid "Invitations"
+msgstr "Приглашения"
+
+msgid "Add accepted invitations to"
+msgstr "Добавлять принятые приглашения в"
+
+msgid "Automatic uses the calendar of the account that received it."
+msgstr "«Автоматически» — календарь учётной записи, получившей приглашение."
+
+msgid "{calendar} ({account})"
+msgstr "{calendar} ({account})"
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords and "

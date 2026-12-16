@@ -96,13 +96,22 @@ impl AppModel {
         let sender = sender.clone();
         std::thread::spawn(move || {
             let now = crate::datefmt::now();
-            let events = if demo_mode() {
-                crate::calendar::demo_events(now)
+            // The calendars an invitation can go to come with the events:
+            // Settings lists them, and the reader needs to know there are
+            // any before it offers to write in one.
+            let (events, calendars) = if demo_mode() {
+                (
+                    crate::calendar::demo_events(now),
+                    crate::calendar::demo_calendars(),
+                )
             } else {
-                crate::calendar::fetch(now).unwrap_or_default()
+                (
+                    crate::calendar::fetch(now).unwrap_or_default(),
+                    crate::calendar::store::writable(),
+                )
             };
             READING.store(false, Ordering::Release);
-            sender.input(AppMsg::AgendaRead(events));
+            sender.input(AppMsg::AgendaRead(events, calendars));
         });
     }
 
@@ -344,8 +353,9 @@ impl AppModel {
 
             msg @ AppMsg::SidebarSectionsOpen { .. } => self.on_sidebar_sections_open(msg),
 
-            AppMsg::AgendaRead(events) => {
+            AppMsg::AgendaRead(events, calendars) => {
                 self.sidebars_emit(SidebarInput::SetAgenda(events));
+                self.set_calendars(calendars);
             }
 
             AppMsg::AgendaOpen(open) => {

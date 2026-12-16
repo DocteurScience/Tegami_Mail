@@ -171,6 +171,11 @@ pub(crate) enum MessageWindowInput {
     SetIdentities(std::collections::HashMap<u32, Vec<String>>),
     /// The invitations answered so far, for those banners.
     SetInviteAnswers(std::collections::HashMap<String, (String, i64)>),
+    /// Where the invitations are in the calendars, for those banners.
+    SetInvitePlaces {
+        places: std::collections::HashMap<String, Option<crate::calendar::store::Place>>,
+        ready: bool,
+    },
 }
 
 #[derive(Debug)]

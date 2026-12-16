@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Invitations:** Accept and Maybe write the meeting in your calendar
+  (GNOME Calendar's calendars, through Evolution Data Server), with your
+  answer; the banner says which calendar holds it, and offers to update it
+  when the organizer changes it or remove it when it is called off. A
+  meeting your server already filed is updated, not copied. Settings ›
+  Messages › Invitations chooses the calendar: by default the receiving
+  account's, else Personal.
 - **AppImage:** named after its version, like the Flatpak and the snap:
   `Tegami-Mail-0.1.7-x86_64.AppImage`.
 - **Snap:** the snap asks for `calendar-service`, so the sidebar's Agenda

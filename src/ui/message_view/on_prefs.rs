@@ -69,6 +69,22 @@ impl MessageView {
         }
     }
 
+    pub(super) fn on_set_invite_places(
+        &mut self,
+        places: std::collections::HashMap<String, Option<crate::calendar::store::Place>>,
+        ready: bool,
+    ) {
+        if self.invite_places == places && self.calendars_ready == ready {
+            return;
+        }
+        self.invite_places = places;
+        self.calendars_ready = ready;
+        let keys: Vec<(u32, u32)> = self.thread.iter().map(|m| (m.account_id, m.id)).collect();
+        for (account_id, id) in keys {
+            self.patch_invite(account_id, id);
+        }
+    }
+
     pub(super) fn on_set_read_mark(&mut self, policy: crate::config::ReadMark) {
         if self.read_mark != policy {
             self.read_mark = policy;

@@ -53,7 +53,7 @@ pub(super) fn unfold(ics: &str) -> Vec<Line> {
 /// Read one content line. The name and its parameters end at the first colon
 /// that is not inside a quoted parameter value — `TZID="Europe/Paris"` and
 /// `mailto:someone@example.org` both put colons where a naive split breaks.
-fn split_line(line: &str) -> Option<Line> {
+pub(super) fn split_line(line: &str) -> Option<Line> {
     if line.trim().is_empty() {
         return None;
     }
@@ -93,7 +93,7 @@ fn split_line(line: &str) -> Option<Line> {
 }
 
 /// Split on a separator that is outside double quotes.
-fn split_unquoted(text: &str, sep: char) -> impl Iterator<Item = &str> {
+pub(super) fn split_unquoted(text: &str, sep: char) -> impl Iterator<Item = &str> {
     let mut quoted = false;
     let mut bounds = vec![0usize];
     for (i, c) in text.char_indices() {

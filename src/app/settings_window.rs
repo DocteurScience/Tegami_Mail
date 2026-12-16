@@ -82,6 +82,8 @@ impl AppModel {
             swipe_enabled: self.swipe_enabled,
             files: self.files_prefs,
             compose_default_from: self.compose_default_from.clone(),
+            invite_calendar: self.invite_calendar.clone(),
+            calendars: self.calendars.clone(),
             paste_plain: self.paste_plain,
             return_paragraph: self.return_paragraph,
             toolbar_expanded: self.toolbar_expanded,

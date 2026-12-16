@@ -102,6 +102,8 @@ impl MessageView {
             detected: std::cell::RefCell::new(std::collections::HashMap::new()),
             identities: std::collections::HashMap::new(),
             invite_answers: std::collections::HashMap::new(),
+            invite_places: std::collections::HashMap::new(),
+            calendars_ready: false,
             link_preview: link_preview.clone(),
             seq: std::cell::Cell::new(0),
             pending_load: Default::default(),

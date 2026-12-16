@@ -323,6 +323,17 @@ pub(crate) struct AppModel {
     pub(super) avatars: bool,
     /// The address book new contacts go to (empty: automatic).
     pub(super) contact_book: String,
+    /// The calendar accepted invitations go to; empty chooses (see
+    /// `calendar::store::pick`).
+    pub(super) invite_calendar: String,
+    /// The calendars an invitation can go to, read with the agenda.
+    pub(super) calendars: Vec<crate::calendar::store::CalendarChoice>,
+    /// Where each invitation looked up is, by event UID: its calendar, or
+    /// `None` for none (`invite_calendar`).
+    pub(super) invite_places:
+        std::collections::HashMap<String, Option<crate::calendar::store::Place>>,
+    /// The invitations being looked up, so a banner drawn twice asks once.
+    pub(super) invite_lookups: std::collections::HashSet<String>,
     /// Whether a sender's site icon may fill their circle (#30).
     pub(super) sender_logos: bool,
     /// Seconds between automatic mail checks (0 = manual only).

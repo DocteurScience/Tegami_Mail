@@ -214,6 +214,12 @@ pub(crate) enum MessageViewInput {
     /// The invitations answered so far (event key → PARTSTAT and when),
     /// from the app; the cards' banners are patched to match (#223).
     SetInviteAnswers(std::collections::HashMap<String, (String, i64)>),
+    /// Where each invitation is in the calendars (by event UID), and
+    /// whether there is a calendar to write in at all.
+    SetInvitePlaces {
+        places: std::collections::HashMap<String, Option<crate::calendar::store::Place>>,
+        ready: bool,
+    },
     /// One of a card's invitation buttons was pressed (#223).
     InviteAction {
         account_id: u32,
@@ -485,6 +491,11 @@ pub(crate) enum TrState {
 pub(crate) enum InviteAction {
     /// One of the three answers.
     Answer(crate::models::Rsvp),
-    /// Hand the event to whatever application opens calendar files.
+    /// Write the event in a calendar, or, with none to write in, hand it
+    /// to whatever application opens calendar files.
     AddToCalendar,
+    /// Write a newer version of the event over the calendar's copy.
+    UpdateInCalendar,
+    /// Take a called-off event out of its calendar.
+    RemoveFromCalendar,
 }

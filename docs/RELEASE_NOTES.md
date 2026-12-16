@@ -6,6 +6,11 @@ Tegami Mail is an email client for GNOME, written in Rust with GTK 4 and libadwa
 
 In preparation.
 
+### New:
+
+- Accepting an invitation writes the meeting in your calendar (GNOME Calendar, through Evolution Data Server), with your answer. The invitation shows which calendar holds it, and offers "Update in calendar" when the organizer changes it and "Remove from calendar" when it is called off. A meeting your Google or Microsoft account already filed is updated rather than copied
+- Settings › Messages › Invitations chooses the calendar accepted invitations go to; Automatic uses the calendar of the account that received the invitation, else Personal
+
 ### Changed:
 
 - The snap asks for access to the calendars (`calendar-service`), so its Agenda can show your events once you allow it in Settings › Apps or with `sudo snap connect tegami-mail:calendar-service`

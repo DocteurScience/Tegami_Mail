@@ -216,6 +216,9 @@ impl AppModel {
             | AppMsg::UnsubscribeByMail { .. }
             | AppMsg::UnsubscribeDone { .. }) => self.on_unsubscribe(msg, sender),
             msg @ AppMsg::InviteAction { .. } => self.on_invites(msg),
+            msg @ (AppMsg::InvitePlaceFound(..) | AppMsg::InviteWritten { .. }) => {
+                self.on_invite_calendar(msg)
+            }
             AppMsg::ReceiptAnswer { message, send } => self.answer_receipt(&message, send),
             msg @ AppMsg::ListCount(..) => self.on_list_header(msg),
             AppMsg::ShowcaseListFilters(which) => self.showcase_list_filters(&which, &sender),
@@ -380,6 +383,7 @@ impl AppModel {
             | PrefOutput::SetStatusBarTop(..)
             | PrefOutput::SetConsoleMode(..)) => self.on_prefs_general_pref(pref, sender),
             pref @ (PrefOutput::SetContactBook(..)
+            | PrefOutput::SetInviteCalendar(..)
             | PrefOutput::LoadContactBooks
             | PrefOutput::ExportSettings
             | PrefOutput::ExportLog

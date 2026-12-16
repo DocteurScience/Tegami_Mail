@@ -17,6 +17,7 @@ impl AppModel {
             gravatar: self.gravatar,
             avatars: self.avatars,
             contact_book: self.contact_book.clone(),
+            invite_calendar: self.invite_calendar.clone(),
             sender_logos: self.sender_logos,
             fetch_interval_secs: self.fetch_interval_secs,
             push: self.push,

@@ -580,7 +580,20 @@ pub(crate) enum AppMsg {
     /// address) pairs, less the user's own addresses.
     WriteToAttendees(Vec<(String, String)>),
     /// The coming events, read from the calendars off the UI thread.
-    AgendaRead(Vec<crate::calendar::Occurrence>),
+    /// Where an invitation is in the calendars, looked up off the main
+    /// thread: its event UID, and the calendar holding it, if any.
+    InvitePlaceFound(String, Option<Box<crate::calendar::store::Place>>),
+    /// An invitation written in a calendar, or why not.
+    InviteWritten {
+        uid: String,
+        calendar: String,
+        what: super::invite_calendar::CalendarWrite,
+        error: Option<String>,
+    },
+    AgendaRead(
+        Vec<crate::calendar::Occurrence>,
+        Vec<crate::calendar::store::CalendarChoice>,
+    ),
     /// The Agenda section was folded or opened.
     AgendaOpen(bool),
     /// Open a composer from a `mailto:` URI.

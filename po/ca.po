@@ -587,6 +587,18 @@ msgstr "Adjunta-ho igualment"
 msgid "Upload to cloud storage"
 msgstr "Puja a l'emmagatzematge al núvol"
 
+msgid "Added to your calendar {calendar}."
+msgstr "S’ha afegit al calendari {calendar}."
+
+msgid "Updated in your calendar {calendar}."
+msgstr "S’ha actualitzat al calendari {calendar}."
+
+msgid "Removed from your calendar {calendar}."
+msgstr "S’ha tret del calendari {calendar}."
+
+msgid "The calendar {calendar} could not be changed: {error}"
+msgstr "No s’ha pogut modificar el calendari {calendar}: {error}"
+
 msgid "This message carries no calendar file to open."
 msgstr "Aquest missatge no porta cap fitxer de calendari per obrir."
 
@@ -1470,6 +1482,9 @@ msgstr "Cerca al missatge (Ctrl+F)"
 msgid "Downloading attachments…"
 msgstr "S'estan baixant els adjunts…"
 
+msgid "Personal"
+msgstr "Personal"
+
 msgid "Signature"
 msgstr "Signatura"
 
@@ -1634,9 +1649,6 @@ msgstr "Importa la clau pública del remitent per verificar-ho."
 
 msgid "Labeled"
 msgstr "Etiquetat"
-
-msgid "Personal"
-msgstr "Personal"
 
 msgid "Private"
 msgstr "Privat"
@@ -3953,6 +3965,12 @@ msgstr "Has rebutjat aquesta invitació."
 msgid "You declined this invitation on {date}."
 msgstr "Vas rebutjar aquesta invitació el {date}."
 
+msgid "It is still in your calendar {calendar}."
+msgstr "Encara és al calendari {calendar}."
+
+msgid "In your calendar {calendar}."
+msgstr "Al calendari {calendar}."
+
 msgid "Accept"
 msgstr "Accepta"
 
@@ -3971,11 +3989,26 @@ msgstr "Rebutja"
 msgid "Tells the organiser you will not be there"
 msgstr "Diu a l'organitzador que no hi seràs"
 
-msgid "Opens the meeting in your calendar application"
-msgstr "Obre la reunió a la teva aplicació de calendari"
+msgid "Takes the meeting out of your calendar"
+msgstr "Treu la reunió del calendari"
+
+msgid "Remove from calendar"
+msgstr "Treu del calendari"
+
+msgid "Writes the new time and details in your calendar"
+msgstr "Escriu la nova hora i els detalls al calendari"
+
+msgid "Update in calendar"
+msgstr "Actualitza al calendari"
+
+msgid "Adds the meeting to your calendar"
+msgstr "Afegeix la reunió al calendari"
 
 msgid "Add to calendar"
 msgstr "Afegeix al calendari"
+
+msgid "Opens the meeting in your calendar application"
+msgstr "Obre la reunió a la teva aplicació de calendari"
 
 msgid "Open link"
 msgstr "Obre l'enllaç"
@@ -4555,6 +4588,18 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Afegeix una paraula"
+
+msgid "Invitations"
+msgstr "Invitacions"
+
+msgid "Add accepted invitations to"
+msgstr "Afegeix les invitacions acceptades a"
+
+msgid "Automatic uses the calendar of the account that received it."
+msgstr "Automàtic fa servir el calendari del compte que l’ha rebuda."
+
+msgid "{calendar} ({account})"
+msgstr "{calendar} ({account})"
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords and "

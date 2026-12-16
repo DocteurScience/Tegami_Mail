@@ -67,6 +67,7 @@ mod folder_menu;
 mod folders;
 mod hand_off;
 mod identity;
+mod invite_calendar;
 mod invites;
 mod keymap;
 mod legacy_book;

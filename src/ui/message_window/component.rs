@@ -169,6 +169,10 @@ impl Component for MessageWindow {
             MessageWindowInput::SetInviteAnswers(answers) => {
                 self.view.emit(MessageViewInput::SetInviteAnswers(answers));
             }
+            MessageWindowInput::SetInvitePlaces { places, ready } => {
+                self.view
+                    .emit(MessageViewInput::SetInvitePlaces { places, ready });
+            }
             MessageWindowInput::UnsubscribeState {
                 account_id,
                 id,

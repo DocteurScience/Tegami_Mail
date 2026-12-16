@@ -55,6 +55,9 @@ impl AppModel {
             PrefOutput::SetContactBook(uid) => {
                 pref!(self.contact_book = uid);
             }
+            PrefOutput::SetInviteCalendar(uid) => {
+                pref!(self.invite_calendar = uid);
+            }
             PrefOutput::LoadContactBooks => {
                 if demo_mode() {
                     sender.input(AppMsg::ContactBooksLoaded(crate::contacts::demo_books()));

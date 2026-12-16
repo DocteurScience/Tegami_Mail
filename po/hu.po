@@ -588,6 +588,18 @@ msgstr "Csatolás mindenképpen"
 msgid "Upload to cloud storage"
 msgstr "Feltöltés a felhőbe"
 
+msgid "Added to your calendar {calendar}."
+msgstr "Hozzáadva a(z) {calendar} naptárhoz."
+
+msgid "Updated in your calendar {calendar}."
+msgstr "Frissítve a(z) {calendar} naptárban."
+
+msgid "Removed from your calendar {calendar}."
+msgstr "Eltávolítva a(z) {calendar} naptárból."
+
+msgid "The calendar {calendar} could not be changed: {error}"
+msgstr "A(z) {calendar} naptár nem módosítható: {error}"
+
 msgid "This message carries no calendar file to open."
 msgstr "Ez az üzenet nem tartalmaz megnyitható naptárfájlt."
 
@@ -1472,6 +1484,9 @@ msgstr "Keresés az üzenetben (Ctrl+F)"
 msgid "Downloading attachments…"
 msgstr "Mellékletek letöltése…"
 
+msgid "Personal"
+msgstr "Személyes"
+
 msgid "Signature"
 msgstr "Aláírás"
 
@@ -1632,9 +1647,6 @@ msgstr "Az ellenőrzéshez importálja a feladó nyilvános kulcsát."
 
 msgid "Labeled"
 msgstr "Címkézett"
-
-msgid "Personal"
-msgstr "Személyes"
 
 msgid "Private"
 msgstr "Magánjellegű"
@@ -3948,6 +3960,12 @@ msgstr "Elutasítottad ezt a meghívást."
 msgid "You declined this invitation on {date}."
 msgstr "Ezt a meghívást {date} napon elutasította."
 
+msgid "It is still in your calendar {calendar}."
+msgstr "Még benne van a(z) {calendar} naptárban."
+
+msgid "In your calendar {calendar}."
+msgstr "A(z) {calendar} naptárban."
+
 msgid "Accept"
 msgstr "Elfogadás"
 
@@ -3966,11 +3984,26 @@ msgstr "Elutasít"
 msgid "Tells the organiser you will not be there"
 msgstr "Jelzi a szervezőnek, hogy nem leszel ott"
 
-msgid "Opens the meeting in your calendar application"
-msgstr "Megnyitja az értekezletet a naptáralkalmazásban"
+msgid "Takes the meeting out of your calendar"
+msgstr "Eltávolítja a megbeszélést a naptárából"
+
+msgid "Remove from calendar"
+msgstr "Eltávolítás a naptárból"
+
+msgid "Writes the new time and details in your calendar"
+msgstr "Beírja az új időpontot és a részleteket a naptárába"
+
+msgid "Update in calendar"
+msgstr "Frissítés a naptárban"
+
+msgid "Adds the meeting to your calendar"
+msgstr "Hozzáadja a megbeszélést a naptárához"
 
 msgid "Add to calendar"
 msgstr "Hozzáadás a naptárhoz"
+
+msgid "Opens the meeting in your calendar application"
+msgstr "Megnyitja az értekezletet a naptáralkalmazásban"
 
 msgid "Open link"
 msgstr "Hivatkozás megnyitása"
@@ -4548,6 +4581,18 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Szó hozzáadása"
+
+msgid "Invitations"
+msgstr "Meghívások"
+
+msgid "Add accepted invitations to"
+msgstr "Elfogadott meghívások hozzáadása ide"
+
+msgid "Automatic uses the calendar of the account that received it."
+msgstr "Az Automatikus annak a fióknak a naptárát használja, amely kapta."
+
+msgid "{calendar} ({account})"
+msgstr "{calendar} ({account})"
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords and "

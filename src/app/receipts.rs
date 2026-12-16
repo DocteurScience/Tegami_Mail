@@ -102,6 +102,10 @@ impl AppModel {
         check: &SenderCheck,
         shown: bool,
     ) -> Box<SenderCheck> {
+        // A meeting on screen: find out whether a calendar has it already.
+        if let Some(invite) = &check.invite {
+            self.look_up_invite(&invite.uid, false);
+        }
         let mut out = Box::new(check.clone());
         let Some(request) = out.receipt.take() else {
             return out;

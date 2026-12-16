@@ -587,6 +587,18 @@ msgstr "Allega comunque"
 msgid "Upload to cloud storage"
 msgstr "Carica nell'archivio cloud"
 
+msgid "Added to your calendar {calendar}."
+msgstr "Aggiunto al calendario {calendar}."
+
+msgid "Updated in your calendar {calendar}."
+msgstr "Aggiornato nel calendario {calendar}."
+
+msgid "Removed from your calendar {calendar}."
+msgstr "Rimosso dal calendario {calendar}."
+
+msgid "The calendar {calendar} could not be changed: {error}"
+msgstr "Impossibile modificare il calendario {calendar}: {error}"
+
 msgid "This message carries no calendar file to open."
 msgstr "Questo messaggio non contiene nessun file calendario da aprire."
 
@@ -1474,6 +1486,9 @@ msgstr "Trova nel messaggio (Ctrl+F)"
 msgid "Downloading attachments…"
 msgstr "Download allegati in corso…"
 
+msgid "Personal"
+msgstr "Personale"
+
 msgid "Signature"
 msgstr "Firma"
 
@@ -1636,9 +1651,6 @@ msgstr "Importa la chiave pubblica del mittente per verificarla."
 
 msgid "Labeled"
 msgstr "Etichettato"
-
-msgid "Personal"
-msgstr "Personale"
 
 msgid "Private"
 msgstr "Privato"
@@ -3941,6 +3953,12 @@ msgstr "Hai rifiutato questo invito."
 msgid "You declined this invitation on {date}."
 msgstr "Hai rifiutato questo invito il {date}."
 
+msgid "It is still in your calendar {calendar}."
+msgstr "È ancora nel calendario {calendar}."
+
+msgid "In your calendar {calendar}."
+msgstr "Nel calendario {calendar}."
+
 msgid "Accept"
 msgstr "Accetta"
 
@@ -3959,11 +3977,26 @@ msgstr "Rifiuta"
 msgid "Tells the organiser you will not be there"
 msgstr "Comunica all'organizzatore che non sarai presente"
 
-msgid "Opens the meeting in your calendar application"
-msgstr "Apre la riunione nella tua applicazione di calendario"
+msgid "Takes the meeting out of your calendar"
+msgstr "Toglie la riunione dal calendario"
+
+msgid "Remove from calendar"
+msgstr "Rimuovi dal calendario"
+
+msgid "Writes the new time and details in your calendar"
+msgstr "Scrive il nuovo orario e i dettagli nel calendario"
+
+msgid "Update in calendar"
+msgstr "Aggiorna nel calendario"
+
+msgid "Adds the meeting to your calendar"
+msgstr "Aggiunge la riunione al calendario"
 
 msgid "Add to calendar"
 msgstr "Aggiungi al calendario"
+
+msgid "Opens the meeting in your calendar application"
+msgstr "Apre la riunione nella tua applicazione di calendario"
 
 msgid "Open link"
 msgstr "Apri link"
@@ -4543,6 +4576,18 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Aggiungi una parola"
+
+msgid "Invitations"
+msgstr "Inviti"
+
+msgid "Add accepted invitations to"
+msgstr "Aggiungi gli inviti accettati a"
+
+msgid "Automatic uses the calendar of the account that received it."
+msgstr "Automatico usa il calendario dell’account che lo ha ricevuto."
+
+msgid "{calendar} ({account})"
+msgstr "{calendar} ({account})"
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords and "

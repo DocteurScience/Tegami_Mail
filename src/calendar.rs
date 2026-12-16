@@ -3,7 +3,8 @@
 //!
 //! The events come from Evolution Data Server, where GNOME Calendar keeps
 //! them (`eds`): the same calendars, local or online, with their names and
-//! colours. Tegami Mail only reads them. This module turns what a calendar
+//! colours. The agenda only reads them; an invitation answered in the
+//! reader is the one thing Tegami Mail writes there (`store`). This module turns what a calendar
 //! hands out (one object per event, a repeating one with its rule and its
 //! exceptions) into the occurrences that fall in the window shown, which is
 //! the part a client is expected to do itself (`recur`).
@@ -11,6 +12,7 @@
 mod demo;
 mod eds;
 pub(crate) mod recur;
+pub(crate) mod store;
 
 use chrono::{Datelike, NaiveDate};
 use gtk::glib;
@@ -18,7 +20,7 @@ use gtk::glib;
 use crate::mail::invite::{components, EventProps, Stamp, TimeZoneSpec};
 use crate::models::InvitePerson;
 
-pub(crate) use demo::demo_events;
+pub(crate) use demo::{demo_calendars, demo_events};
 pub(crate) use eds::fetch;
 
 /// How far ahead the agenda looks: today and the next six days.

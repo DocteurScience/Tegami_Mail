@@ -27,6 +27,11 @@ pub(crate) struct PrefInit {
     /// The identity new messages are sent from (#157); empty = the open
     /// folder's account. One of `identities`' addresses.
     pub(crate) compose_default_from: String,
+    /// The calendar accepted invitations go to, empty to choose; and the
+    /// calendars there are to pick from (none without Evolution Data
+    /// Server, and the row is hidden).
+    pub(crate) invite_calendar: String,
+    pub(crate) calendars: Vec<crate::calendar::store::CalendarChoice>,
     pub(crate) paste_plain: bool,
     pub(crate) return_paragraph: bool,
     pub(crate) toolbar_expanded: bool,
@@ -137,6 +142,8 @@ pub(crate) enum PrefInput {
 #[derive(Debug)]
 pub(crate) enum PrefOutput {
     SetContactBook(String),
+    /// The calendar accepted invitations go to; empty chooses.
+    SetInviteCalendar(String),
     /// The Contacts page is showing: read the books new contacts can go to
     /// (D-Bus, so off the main thread) and send them back.
     LoadContactBooks,

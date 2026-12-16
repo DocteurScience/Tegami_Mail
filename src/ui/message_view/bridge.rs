@@ -110,6 +110,8 @@ pub(super) fn parse_bridge(msg: &str) -> Option<Bridge> {
                 Some("maybe") => InviteAction::Answer(Rsvp::Tentative),
                 Some("no") => InviteAction::Answer(Rsvp::Declined),
                 Some("cal") => InviteAction::AddToCalendar,
+                Some("update") => InviteAction::UpdateInCalendar,
+                Some("remove") => InviteAction::RemoveFromCalendar,
                 _ => return None,
             };
             MessageViewInput::InviteAction {
@@ -303,6 +305,14 @@ mod tests {
             (
                 "invite:1:2:cal",
                 "Some(Input(InviteAction { account_id: 1, id: 2, action: AddToCalendar }))",
+            ),
+            (
+                "invite:1:2:update",
+                "Some(Input(InviteAction { account_id: 1, id: 2, action: UpdateInCalendar }))",
+            ),
+            (
+                "invite:1:2:remove",
+                "Some(Input(InviteAction { account_id: 1, id: 2, action: RemoveFromCalendar }))",
             ),
             (
                 "attopen:1:2: 3",

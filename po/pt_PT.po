@@ -598,6 +598,18 @@ msgstr "Anexar mesmo assim"
 msgid "Upload to cloud storage"
 msgstr "Carregar para o armazenamento na nuvem"
 
+msgid "Added to your calendar {calendar}."
+msgstr "Adicionado ao seu calendário {calendar}."
+
+msgid "Updated in your calendar {calendar}."
+msgstr "Atualizado no seu calendário {calendar}."
+
+msgid "Removed from your calendar {calendar}."
+msgstr "Removido do seu calendário {calendar}."
+
+msgid "The calendar {calendar} could not be changed: {error}"
+msgstr "Não foi possível alterar o calendário {calendar}: {error}"
+
 msgid "This message carries no calendar file to open."
 msgstr "Esta mensagem não contém nenhum ficheiro de calendário para abrir."
 
@@ -1485,6 +1497,9 @@ msgstr "Localizar na mensagem (Ctrl+F)"
 msgid "Downloading attachments…"
 msgstr "A transferir anexos…"
 
+msgid "Personal"
+msgstr "Pessoal"
+
 msgid "Signature"
 msgstr "Assinatura"
 
@@ -1650,9 +1665,6 @@ msgstr "Importe a chave pública do remetente para a verificar."
 
 msgid "Labeled"
 msgstr "Classificada"
-
-msgid "Personal"
-msgstr "Pessoal"
 
 msgid "Private"
 msgstr "Privada"
@@ -3979,6 +3991,12 @@ msgstr "Recusou este convite."
 msgid "You declined this invitation on {date}."
 msgstr "Recusou este convite em {date}."
 
+msgid "It is still in your calendar {calendar}."
+msgstr "Ainda está no seu calendário {calendar}."
+
+msgid "In your calendar {calendar}."
+msgstr "No seu calendário {calendar}."
+
 msgid "Accept"
 msgstr "Aceitar"
 
@@ -3997,11 +4015,26 @@ msgstr "Recusar"
 msgid "Tells the organiser you will not be there"
 msgstr "Indica ao organizador que não estará presente"
 
-msgid "Opens the meeting in your calendar application"
-msgstr "Abre a reunião na sua aplicação de calendário"
+msgid "Takes the meeting out of your calendar"
+msgstr "Retira a reunião do seu calendário"
+
+msgid "Remove from calendar"
+msgstr "Remover do calendário"
+
+msgid "Writes the new time and details in your calendar"
+msgstr "Escreve a nova hora e os detalhes no seu calendário"
+
+msgid "Update in calendar"
+msgstr "Atualizar no calendário"
+
+msgid "Adds the meeting to your calendar"
+msgstr "Adiciona a reunião ao seu calendário"
 
 msgid "Add to calendar"
 msgstr "Adicionar ao calendário"
+
+msgid "Opens the meeting in your calendar application"
+msgstr "Abre a reunião na sua aplicação de calendário"
 
 msgid "Open link"
 msgstr "Abrir ligação"
@@ -4579,6 +4612,18 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Adicionar uma palavra"
+
+msgid "Invitations"
+msgstr "Convites"
+
+msgid "Add accepted invitations to"
+msgstr "Adicionar convites aceites a"
+
+msgid "Automatic uses the calendar of the account that received it."
+msgstr "Automático usa o calendário da conta que o recebeu."
+
+msgid "{calendar} ({account})"
+msgstr "{calendar} ({account})"
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords and "

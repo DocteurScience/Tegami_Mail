@@ -121,14 +121,21 @@ impl MessageView {
         let answered = self.invite_answer_of(inv, m.account_id);
         let note = invite_note(inv, answered);
 
-        let buttons = invite_buttons(key, inv, answered);
+        let place = self.invite_places.get(&inv.uid).cloned().flatten();
+        let calendar = match (&place, self.calendars_ready) {
+            (Some(p), _) => InCalendar::Present(p),
+            (None, true) => InCalendar::Absent,
+            (None, false) => InCalendar::Unknown,
+        };
+        let filed = calendar_note(inv, &calendar);
+        let buttons = invite_buttons(key, inv, answered, &calendar);
 
         format!(
             "<div class=\"tegami-inv-icon\">{icon}</div>\
              <div class=\"tegami-inv-body\">\
                <div class=\"tegami-inv-head\">\
                  <span class=\"tegami-inv-title{struck}\">{title}</span>{kind}\
-               </div>{when}{where_}{who}{note}{acts}\
+               </div>{when}{where_}{who}{note}{filed}{acts}\
              </div>",
             icon = inline_icon_svg("x-office-calendar-symbolic"),
             struck = if inv.cancelled || inv.method == "CANCEL" {
@@ -154,6 +161,14 @@ impl MessageView {
                 format!(
                     "<div class=\"tegami-inv-note\">{}</div>",
                     escape_html(&note)
+                )
+            },
+            filed = if filed.is_empty() {
+                String::new()
+            } else {
+                format!(
+                    "<div class=\"tegami-inv-note\">{}</div>",
+                    escape_html(&filed)
                 )
             },
             acts = if buttons.is_empty() {
@@ -294,12 +309,44 @@ fn invite_note(
     }
 }
 
-/// The answer buttons, when the sender asks for one, and Add to
-/// Calendar for anything that is still an event.
-fn invite_buttons(
+/// Where a meeting stands in the reader's calendars (docs/DESIGN.md,
+/// "Agenda").
+pub(super) enum InCalendar<'a> {
+    /// No calendar to write in (no Evolution Data Server): Add to calendar
+    /// hands the file to the calendar application.
+    Unknown,
+    /// In none of them, as far as has been looked.
+    Absent,
+    /// In this one.
+    Present(&'a crate::calendar::store::Place),
+}
+
+/// Which calendar has the meeting, said under the answer.
+pub(super) fn calendar_note(inv: &crate::models::Invite, calendar: &InCalendar) -> String {
+    let InCalendar::Present(place) = calendar else {
+        return String::new();
+    };
+    if inv.method == "REPLY" {
+        return String::new();
+    }
+    if inv.cancelled || inv.method == "CANCEL" {
+        i18n_f(
+            "It is still in your calendar {calendar}.",
+            &[("calendar", &place.name)],
+        )
+    } else {
+        i18n_f("In your calendar {calendar}.", &[("calendar", &place.name)])
+    }
+}
+
+/// The answer buttons, when the sender asks for one, then the calendar's:
+/// Add to calendar for an event in none, Update in calendar for a newer
+/// version of one that is, Remove from calendar for one called off.
+pub(super) fn invite_buttons(
     key: (u32, u32),
     inv: &crate::models::Invite,
     answered: Option<(crate::models::Rsvp, i64)>,
+    calendar: &InCalendar,
 ) -> String {
     // The buttons. An invitation that has been called off, and an
     // answer from someone else, are not things to answer.
@@ -340,18 +387,49 @@ fn invite_buttons(
             i18n("Tells the organiser you will not be there"),
         ));
     }
-    // Handing the event to a calendar is worth offering for anything
-    // that is still an event — including a published one nobody is
-    // asking about.
-    if !inv.cancelled && inv.method != "CANCEL" && inv.method != "REPLY" && !inv.ics.is_empty() {
-        buttons.push_str(&format!(
+    let calendar_button = |verb: &str, title: String, label: String| {
+        format!(
             "<button type=\"button\" class=\"tegami-inv-btn cal\" data-key=\"{}:{}\" \
-             data-inv=\"cal\" title=\"{}\">{}</button>",
+             data-inv=\"{verb}\" title=\"{}\">{}</button>",
             key.0,
             key.1,
-            attr_escape(&i18n("Opens the meeting in your calendar application")),
-            escape_html(&i18n("Add to calendar")),
-        ));
+            attr_escape(&title),
+            escape_html(&label),
+        )
+    };
+    let called_off = inv.cancelled || inv.method == "CANCEL";
+    if inv.method == "REPLY" || inv.ics.is_empty() {
+        return buttons;
+    }
+    match calendar {
+        // A meeting called off that is still in a calendar.
+        InCalendar::Present(_) if called_off => buttons.push_str(&calendar_button(
+            "remove",
+            i18n("Takes the meeting out of your calendar"),
+            i18n("Remove from calendar"),
+        )),
+        // The organizer moved or changed it since the calendar's copy.
+        InCalendar::Present(place) if inv.sequence > place.event.sequence => {
+            buttons.push_str(&calendar_button(
+                "update",
+                i18n("Writes the new time and details in your calendar"),
+                i18n("Update in calendar"),
+            ))
+        }
+        InCalendar::Present(_) => {}
+        _ if called_off => {}
+        // Worth offering for anything that is still an event — including a
+        // published one nobody is asking about.
+        InCalendar::Absent => buttons.push_str(&calendar_button(
+            "cal",
+            i18n("Adds the meeting to your calendar"),
+            i18n("Add to calendar"),
+        )),
+        InCalendar::Unknown => buttons.push_str(&calendar_button(
+            "cal",
+            i18n("Opens the meeting in your calendar application"),
+            i18n("Add to calendar"),
+        )),
     }
     buttons
 }

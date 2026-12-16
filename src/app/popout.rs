@@ -227,6 +227,10 @@ impl AppModel {
         controller.emit(MessageWindowInput::SetInviteAnswers(
             self.invite_answers_map(),
         ));
+        controller.emit(MessageWindowInput::SetInvitePlaces {
+            places: self.invite_places.clone(),
+            ready: !self.calendars.is_empty(),
+        });
         // A verdict already in hand reaches the window now, not only one that
         // arrives later: its seal, and a decrypted message's subject (#493).
         if let Some(check) = self.sender_cache.get(&body_key(&m)).cloned() {

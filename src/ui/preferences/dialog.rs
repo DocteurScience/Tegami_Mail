@@ -256,6 +256,9 @@ impl Preferences {
         let advanced_row = link_row(&i18n("Advanced"), None);
         composing.add(&advanced_row);
         messages.add(&composing);
+        if let Some(invitations) = super::invitations::group(init, sender) {
+            messages.add(&invitations);
+        }
         let (advanced, _) = subpage(&i18n("Advanced"), &widgets.composing.page);
 
         // ---- Notifications (screen 23).

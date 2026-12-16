@@ -228,6 +228,12 @@ pub(crate) struct MessageView {
     /// The invitations already answered, by [`crate::models::Invite::key`]:
     /// the PARTSTAT sent and when, so a meeting opened again says so.
     invite_answers: std::collections::HashMap<String, (String, i64)>,
+    /// Where each invitation is in the calendars, by event UID (`None`:
+    /// in none), as far as the app has looked.
+    invite_places: std::collections::HashMap<String, Option<crate::calendar::store::Place>>,
+    /// Whether there is a calendar to write invitations in; without one the
+    /// banner's Add to calendar opens the calendar application.
+    calendars_ready: bool,
     /// Full URL of the link under the pointer, shown in a corner overlay so a
     /// link's real destination is visible before it is clicked.
     link_preview: gtk::Label,

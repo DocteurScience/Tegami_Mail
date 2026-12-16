@@ -40,6 +40,11 @@ pub(crate) struct PrivacyFile {
     /// first writable EDS book.
     #[serde(default)]
     pub(crate) contact_book: String,
+    /// The calendar accepted invitations go to (docs/DESIGN.md, "Agenda"):
+    /// an EDS source UID. Empty chooses: the calendar of the account the
+    /// invitation came to, else Personal (`calendar::store::pick`).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub(crate) invite_calendar: String,
     /// Seconds between automatic mail checks; 0 = manual only.
     #[serde(default = "default_fetch_interval")]
     pub(crate) fetch_interval_secs: u64,
@@ -257,6 +262,7 @@ impl Default for PrivacyFile {
             gravatar: false,
             avatars: true,
             contact_book: String::new(),
+            invite_calendar: String::new(),
             sender_logos: false,
             fetch_interval_secs: default_fetch_interval(),
             push: true,

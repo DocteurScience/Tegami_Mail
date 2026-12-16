@@ -19,6 +19,7 @@ mod handlers;
 mod init_layout;
 mod init_message_rows;
 mod init_rows;
+mod invitations;
 mod messages;
 mod pages;
 mod rows;

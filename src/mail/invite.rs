@@ -37,10 +37,12 @@ use gtk::glib;
 
 use crate::models::{Invite, InvitePerson};
 
+mod calendar_copy;
 mod ics;
 mod reply;
 mod tz;
 
+pub(crate) use calendar_copy::calendar_copy;
 use ics::{unfold, Line};
 pub(crate) use reply::reply_ics;
 use tz::Observance;
@@ -101,7 +103,7 @@ pub(crate) fn detect(parsed: &mail_parser::Message) -> Option<Invite> {
 /// A document with no `VEVENT` (a free/busy reply, a bare `VTODO`) is not an
 /// invitation and reads as nothing, so the reader shows the message as it
 /// always did rather than an empty card.
-fn parse(ics: &str) -> Option<Invite> {
+pub(crate) fn parse(ics: &str) -> Option<Invite> {
     let Components {
         method,
         zones,

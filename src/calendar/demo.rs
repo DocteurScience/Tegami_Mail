@@ -97,3 +97,21 @@ pub(crate) fn demo_events(now: i64) -> Vec<Occurrence> {
         ),
     ]
 }
+
+/// The demo's calendars an invitation can go to: the personal one and a
+/// work account's.
+pub(crate) fn demo_calendars() -> Vec<super::store::CalendarChoice> {
+    use super::store::CalendarChoice;
+    vec![
+        CalendarChoice {
+            uid: "system-calendar".into(),
+            name: crate::i18n::i18n("Personal"),
+            account: crate::i18n::i18n("On this computer"),
+        },
+        CalendarChoice {
+            uid: "demo-work".into(),
+            name: "Work".into(),
+            account: "jason@example.org".into(),
+        },
+    ]
+}

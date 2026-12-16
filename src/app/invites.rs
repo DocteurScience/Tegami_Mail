@@ -54,8 +54,17 @@ impl AppModel {
     ) {
         use crate::ui::message_view::InviteAction;
         match action {
-            InviteAction::AddToCalendar => self.open_invite_in_calendar(&invite),
-            InviteAction::Answer(rsvp) => self.answer_invite(&message, &invite, rsvp),
+            // Without a calendar to write in, the calendar application
+            // takes the file.
+            InviteAction::AddToCalendar if self.calendars.is_empty() => {
+                self.open_invite_in_calendar(&invite)
+            }
+            InviteAction::Answer(rsvp) => {
+                if self.answer_invite(&message, &invite, rsvp) {
+                    self.file_answer(&message, &invite, rsvp);
+                }
+            }
+            other => self.calendar_action(&message, &invite, other),
         }
     }
 
@@ -92,15 +101,16 @@ impl AppModel {
     /// No copy is filed in Sent — an RSVP is machinery, not correspondence,
     /// and the same is true of the unsubscribe requests the reader sends. A
     /// send that fails is reported and queued in the Outbox like any other.
+    /// Returns whether the answer left (or is queued to).
     fn answer_invite(
         &mut self,
         message: &Message,
         invite: &crate::models::Invite,
         rsvp: crate::models::Rsvp,
-    ) {
+    ) -> bool {
         let Some(organizer) = invite.organizer.as_ref().map(|o| o.email.clone()) else {
             self.notice_error(i18n("This invitation names no organiser to answer."));
-            return;
+            return false;
         };
         let (from_alias, name, address) = self.invite_identity(message, invite);
         let ics = crate::mail::invite::reply_ics(invite, &name, &address, rsvp.partstat());
@@ -153,6 +163,7 @@ impl AppModel {
             crate::models::Rsvp::Tentative => i18n("Your answer has been sent: maybe."),
             crate::models::Rsvp::Declined => i18n("Your answer has been sent: declined."),
         });
+        true
     }
 
     /// The identity an answer leaves under: the address on the invitation's

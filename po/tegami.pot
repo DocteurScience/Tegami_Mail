@@ -546,6 +546,18 @@ msgstr ""
 msgid "Upload to cloud storage"
 msgstr ""
 
+msgid "Added to your calendar {calendar}."
+msgstr ""
+
+msgid "Updated in your calendar {calendar}."
+msgstr ""
+
+msgid "Removed from your calendar {calendar}."
+msgstr ""
+
+msgid "The calendar {calendar} could not be changed: {error}"
+msgstr ""
+
 msgid "This message carries no calendar file to open."
 msgstr ""
 
@@ -1377,6 +1389,9 @@ msgstr ""
 msgid "Downloading attachments…"
 msgstr ""
 
+msgid "Personal"
+msgstr ""
+
 msgid "Signature"
 msgstr ""
 
@@ -1530,9 +1545,6 @@ msgid "Import the sender's public key to verify it."
 msgstr ""
 
 msgid "Labeled"
-msgstr ""
-
-msgid "Personal"
 msgstr ""
 
 msgid "Private"
@@ -3680,6 +3692,12 @@ msgstr ""
 msgid "You declined this invitation on {date}."
 msgstr ""
 
+msgid "It is still in your calendar {calendar}."
+msgstr ""
+
+msgid "In your calendar {calendar}."
+msgstr ""
+
 msgid "Accept"
 msgstr ""
 
@@ -3698,10 +3716,25 @@ msgstr ""
 msgid "Tells the organiser you will not be there"
 msgstr ""
 
-msgid "Opens the meeting in your calendar application"
+msgid "Takes the meeting out of your calendar"
+msgstr ""
+
+msgid "Remove from calendar"
+msgstr ""
+
+msgid "Writes the new time and details in your calendar"
+msgstr ""
+
+msgid "Update in calendar"
+msgstr ""
+
+msgid "Adds the meeting to your calendar"
 msgstr ""
 
 msgid "Add to calendar"
+msgstr ""
+
+msgid "Opens the meeting in your calendar application"
 msgstr ""
 
 msgid "Open link"
@@ -4246,6 +4279,18 @@ msgid ""
 msgstr ""
 
 msgid "Add a word"
+msgstr ""
+
+msgid "Invitations"
+msgstr ""
+
+msgid "Add accepted invitations to"
+msgstr ""
+
+msgid "Automatic uses the calendar of the account that received it."
+msgstr ""
+
+msgid "{calendar} ({account})"
 msgstr ""
 
 msgid ""
