@@ -11,7 +11,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 
 - Base : import de Hylki 1.46.0, renommé Tegami Mail (commits du
   2026-10-31 et du 2026-11-01 jusqu'à `fd0ccce`).
-- Version : 0.1.6 (publiée le 2026-12-15 par `release.yml`, run 49615334540 : Flatpak, snap et AppImage joints), bêta (numérotation 0.x jusqu'à la première version
+- Version : 0.1.7 en préparation (numéro passé le 2026-12-16) ; 0.1.6 publiée le 2026-12-15 par `release.yml`, run 49615334540 : Flatpak, snap et AppImage joints), bêta (numérotation 0.x jusqu'à la première version
   stable, 1.0.0 ; décision du propriétaire, 2026-11-22). Les versions
   publiées en 1.0.0, 1.0.1 et 1.0.2 sont devenues 0.1.0, 0.1.1 et 0.1.2
   dans les documents ; leurs versions GitHub ont été supprimées par le
@@ -196,6 +196,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `0990e16` | Agenda relu à la synchronisation et au retour au premier plan de la fenêtre (un événement ajouté dans GNOME Agenda n’apparaissait qu’après 5 min). |
 | `00b09c2` | Snap : plug `calendar-service` pour la section Agenda (0.1.7) ; à connecter à la main pour un snap installé depuis un fichier (`sudo snap connect tegami-mail:calendar-service` ou Paramètres › Applications), ligne ajoutée au README. |
 | `ca2f64f` | AppImage nommée `Tegami-Mail-<version>-<arch>.AppImage`, comme le Flatpak et le snap : tous les paquets d’une version portent le même numéro (demande du propriétaire, 2026-12-16). |
+| `903f167` | Numéro passé à 0.1.7 dès maintenant : les paquets de test portent la version en préparation ; section « What’s new in 0.1.7 » ouverte (exigée par un test), règle notée dans CLAUDE.md. |
 
 ## Décisions prises
 
