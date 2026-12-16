@@ -68,6 +68,13 @@ Le redesign suit [docs/DESIGN.md](docs/DESIGN.md) et
 - Versions : bêta numérotée 0.x jusqu’à la première version stable, 1.0.0
   (décision du propriétaire, 2026-11-22) ; le titre des versions GitHub 0.x
   porte « (beta) ».
+- Le numéro passe à la version suivante juste après une publication
+  (Cargo.toml, Cargo.lock, snapcraft.yaml, commentaires des workflows) :
+  les paquets de test portent ainsi le numéro de la version en préparation.
+  La section « What's new in X.Y.Z » de `docs/RELEASE_NOTES.md` s'ouvre en
+  même temps (un test l'exige) et se complète au fil des étapes ; AppStream
+  et la date du CHANGELOG restent pour la publication (décision du
+  propriétaire, 2026-12-16).
 - Publier une version : `gh workflow run release.yml --repo DocteurScience/Tegami_Mail -f tag=vX.Y.Z`
   (la session ne peut pousser ni étiquette ni version : proxy en 403) ;
   `.github/workflows/release.yml` construit Flatpak, AppImage et snap, crée la

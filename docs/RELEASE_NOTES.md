@@ -2,6 +2,15 @@
 
 Tegami Mail is an email client for GNOME, written in Rust with GTK 4 and libadwaita. It is a redesign of Hylki 1.46: the same engine, with a calmer, simpler interface. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 0.1.7
+
+In preparation.
+
+### Changed:
+
+- The snap asks for access to the calendars (`calendar-service`), so its Agenda can show your events once you allow it in Settings › Apps or with `sudo snap connect tegami-mail:calendar-service`
+- The AppImage is named after its version, like the Flatpak and the snap: `Tegami-Mail-0.1.7-x86_64.AppImage`
+
 ## What's new in 0.1.6
 
 Your coming events in the sidebar.
