@@ -195,6 +195,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `ae01b2d` | 0.1.6 : section Agenda de la barre latérale (maquettes 53-54) : événements des 7 prochains jours lus dans Evolution Data Server (D-Bus), répétitions développées localement, badge « En cours », bulle de détail (horaires, lieu, agenda, participants, note ; « Écrire aux participants », « Ouvrir dans Agenda »). Lecture seule ; l’écriture des invitations viendra plus tard. Vérifié par le propriétaire avec ses agendas GNOME (2026-12-15). |
 | `0990e16` | Agenda relu à la synchronisation et au retour au premier plan de la fenêtre (un événement ajouté dans GNOME Agenda n’apparaissait qu’après 5 min). |
 | `00b09c2` | Snap : plug `calendar-service` pour la section Agenda (0.1.7) ; à connecter à la main pour un snap installé depuis un fichier (`sudo snap connect tegami-mail:calendar-service` ou Paramètres › Applications), ligne ajoutée au README. |
+| `ca2f64f` | AppImage nommée `Tegami-Mail-<version>-<arch>.AppImage`, comme le Flatpak et le snap : tous les paquets d’une version portent le même numéro (demande du propriétaire, 2026-12-16). |
 
 ## Décisions prises
 
