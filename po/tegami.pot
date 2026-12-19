@@ -4637,7 +4637,7 @@ msgstr ""
 msgid "Remove account…"
 msgstr ""
 
-msgid "Show the coming events"
+msgid "Show or hide the coming events"
 msgstr ""
 
 msgid "Tomorrow"

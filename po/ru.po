@@ -4981,8 +4981,8 @@ msgstr "Параметры учётной записи…"
 msgid "Remove account…"
 msgstr "Удалить учётную запись…"
 
-msgid "Show the coming events"
-msgstr "Показать предстоящие события"
+msgid "Show or hide the coming events"
+msgstr "Показать или скрыть предстоящие события"
 
 msgid "Tomorrow"
 msgstr "Завтра"

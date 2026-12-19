@@ -4954,8 +4954,8 @@ msgstr "Paràmetres del compte…"
 msgid "Remove account…"
 msgstr "Elimina el compte…"
 
-msgid "Show the coming events"
-msgstr "Mostra els propers esdeveniments"
+msgid "Show or hide the coming events"
+msgstr "Mostra o amaga els esdeveniments propers"
 
 msgid "Tomorrow"
 msgstr "Demà"

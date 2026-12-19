@@ -5017,8 +5017,8 @@ msgstr "Kontoeinstellungen…"
 msgid "Remove account…"
 msgstr "Konto entfernen…"
 
-msgid "Show the coming events"
-msgstr "Kommende Termine anzeigen"
+msgid "Show or hide the coming events"
+msgstr "Kommende Termine ein- oder ausblenden"
 
 msgid "Tomorrow"
 msgstr "Morgen"

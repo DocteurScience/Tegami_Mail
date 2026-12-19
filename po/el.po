@@ -4660,7 +4660,8 @@ msgid "Add accepted invitations to"
 msgstr "Προσθήκη αποδεκτών προσκλήσεων στο"
 
 msgid "Automatic uses the calendar of the account that received it."
-msgstr "Το «Αυτόματα» χρησιμοποιεί το ημερολόγιο του λογαριασμού που τη δέχτηκε."
+msgstr ""
+"Το «Αυτόματα» χρησιμοποιεί το ημερολόγιο του λογαριασμού που τη δέχτηκε."
 
 msgid "{calendar} ({account})"
 msgstr "{calendar} ({account})"
@@ -5022,8 +5023,8 @@ msgstr "Ρυθμίσεις λογαριασμού…"
 msgid "Remove account…"
 msgstr "Αφαίρεση λογαριασμού…"
 
-msgid "Show the coming events"
-msgstr "Εμφάνιση επερχόμενων συμβάντων"
+msgid "Show or hide the coming events"
+msgstr "Εμφάνιση ή απόκρυψη των επερχόμενων εκδηλώσεων"
 
 msgid "Tomorrow"
 msgstr "Αύριο"

@@ -46,8 +46,15 @@ pub(crate) fn launch_gnome_contacts() {
     launch_gnome(Companion::Contacts);
 }
 
-/// Launch GNOME's own application for `kind`, by the ways the package allows.
+/// Launch GNOME's own application for `kind`, by the ways the package
+/// allows, off the main thread: each way is a D-Bus call that waits for the
+/// application to start and answer, and a slow start froze the window.
 fn launch_gnome(kind: Companion) {
+    std::thread::spawn(move || launch_gnome_now(kind));
+}
+
+/// [`launch_gnome`]'s work, blocking.
+fn launch_gnome_now(kind: Companion) {
     for way in ways(crate::desktop::platform::is_flatpak(), is_snap()) {
         let tried = match way {
             Way::Activate => activate_host(kind.gnome().bus_name),

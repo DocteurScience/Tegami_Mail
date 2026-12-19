@@ -5007,8 +5007,8 @@ msgstr "Paramètres du compte…"
 msgid "Remove account…"
 msgstr "Supprimer le compte…"
 
-msgid "Show the coming events"
-msgstr "Afficher les événements à venir"
+msgid "Show or hide the coming events"
+msgstr "Afficher ou masquer les événements à venir"
 
 msgid "Tomorrow"
 msgstr "Demain"

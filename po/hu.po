@@ -4945,8 +4945,8 @@ msgstr "Fiókbeállítások…"
 msgid "Remove account…"
 msgstr "Fiók eltávolítása…"
 
-msgid "Show the coming events"
-msgstr "Közelgő események megjelenítése"
+msgid "Show or hide the coming events"
+msgstr "Közelgő események megjelenítése vagy elrejtése"
 
 msgid "Tomorrow"
 msgstr "Holnap"

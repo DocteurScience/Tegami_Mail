@@ -78,7 +78,7 @@ impl Sidebar {
         chevron.add_css_class("flat");
         chevron.add_css_class("chevron-btn");
         chevron.set_valign(gtk::Align::Center);
-        let fold_tip = i18n("Show the coming events");
+        let fold_tip = i18n("Show or hide the coming events");
         chevron.set_tooltip_text(Some(&fold_tip));
         chevron.update_property(&[gtk::accessible::Property::Label(&fold_tip)]);
         let s = sender.input_sender().clone();
@@ -154,6 +154,10 @@ impl Sidebar {
             .set_visible(any || companion_apps::found(Companion::Calendar));
         w.chevron.set_visible(any);
         w.chevron.set_icon_name(chevron_icon(self.agenda_expanded));
+        // The screen reader hears whether the list is open, not only that
+        // the button folds it.
+        w.chevron
+            .update_state(&[gtk::accessible::State::Expanded(Some(self.agenda_expanded))]);
         set_revealed(&w.revealer, any && self.agenda_expanded, animate);
         if self.agenda_drawn.as_ref() == Some(&drawn) {
             return;
@@ -264,7 +268,7 @@ pub(super) fn day_name(ts: i64, now: i64) -> String {
     if day == crate::datefmt::day_key(now) {
         return i18n("Today");
     }
-    if day == crate::datefmt::day_key(now + 86_400) {
+    if day == crate::datefmt::day_key(next_day(now)) {
         return i18n("Tomorrow");
     }
     let text = gtk::glib::DateTime::from_unix_local(ts)
@@ -273,6 +277,15 @@ pub(super) fn day_name(ts: i64, now: i64) -> String {
         .map(|s| s.split_whitespace().collect::<Vec<_>>().join(" "))
         .unwrap_or_default();
     capitalized(&text)
+}
+
+/// The same clock time a calendar day after `ts`: 23 or 25 hours on the
+/// days the clocks change, where adding 24 hours named the wrong
+/// "Tomorrow" for an hour.
+fn next_day(ts: i64) -> i64 {
+    gtk::glib::DateTime::from_unix_local(ts)
+        .and_then(|d| d.add_days(1))
+        .map_or(ts + 86_400, |d| d.to_unix())
 }
 
 /// "sam. 31 oct." as a heading: "Sam. 31 oct.".
@@ -652,6 +665,20 @@ mod tests {
             later.chars().next().is_some_and(|c| !c.is_lowercase()),
             "{later}"
         );
+    }
+
+    /// A day on is a calendar day, whatever the clocks do: the night of
+    /// 29 March 2026 is an hour short in Paris.
+    #[test]
+    fn the_next_day_is_a_calendar_day() {
+        let now = 1_761_730_920;
+        assert_eq!(
+            crate::datefmt::day_key(next_day(now)),
+            crate::datefmt::day_key(now + 86_400)
+        );
+        let at = |ts: i64| gtk::glib::DateTime::from_unix_local(ts).unwrap();
+        let before = 1_774_731_600; // 28 March 2026, 21:00 UTC
+        assert_eq!(at(next_day(before)).hour(), at(before).hour());
     }
 
     #[test]

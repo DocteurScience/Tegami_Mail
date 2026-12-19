@@ -4978,8 +4978,8 @@ msgstr "Ajustes de la cuenta…"
 msgid "Remove account…"
 msgstr "Eliminar cuenta…"
 
-msgid "Show the coming events"
-msgstr "Mostrar los próximos eventos"
+msgid "Show or hide the coming events"
+msgstr "Mostrar u ocultar los próximos eventos"
 
 msgid "Tomorrow"
 msgstr "Mañana"

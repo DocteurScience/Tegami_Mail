@@ -64,11 +64,33 @@ pub(super) fn folder_key(email: &str, path: &str) -> String {
 /// Calendar shows here within this many seconds.
 const AGENDA_EVERY: u32 = 300;
 
+/// The least time between two reads brought by the window coming back: a
+/// quick switch back and forth between windows need not open every
+/// calendar over D-Bus each time.
+const AGENDA_FOCUS_GAP: std::time::Duration = std::time::Duration::from_secs(30);
+
+/// Whether the window coming back at `now` reads the calendars again,
+/// given the last read it brought; records this one when it does.
+fn focus_read_due(
+    last: &std::cell::Cell<Option<std::time::Instant>>,
+    now: std::time::Instant,
+) -> bool {
+    if last
+        .get()
+        .is_some_and(|at| now.duration_since(at) < AGENDA_FOCUS_GAP)
+    {
+        return false;
+    }
+    last.set(Some(now));
+    true
+}
+
 impl AppModel {
-    /// Read the calendars now, every [`AGENDA_EVERY`] seconds, and each time
-    /// the window comes back to the front: an event just added in the
-    /// calendar application shows when one returns to Tegami, without waiting
-    /// for the timer. A Refresh reads them too (see `read_agenda`).
+    /// Read the calendars now, every [`AGENDA_EVERY`] seconds, and when the
+    /// window comes back to the front (at most once in
+    /// [`AGENDA_FOCUS_GAP`]): an event just added in the calendar
+    /// application shows when one returns to Tegami, without waiting for
+    /// the timer. A Refresh reads them too (see `read_agenda`).
     pub(super) fn start_agenda(&self, sender: &ComponentSender<Self>) {
         AppModel::read_agenda(sender);
         let s = sender.clone();
@@ -77,8 +99,9 @@ impl AppModel {
             gtk::glib::ControlFlow::Continue
         });
         let s = sender.clone();
+        let last = std::cell::Cell::new(Some(std::time::Instant::now()));
         self.window.connect_is_active_notify(move |w| {
-            if w.is_active() {
+            if w.is_active() && focus_read_due(&last, std::time::Instant::now()) {
                 AppModel::read_agenda(&s);
             }
         });
@@ -414,5 +437,24 @@ impl AppModel {
             self.smart_expanded = smart;
             self.save_sidebar_state();
         }
+    }
+}
+
+#[cfg(test)]
+mod focus_read_tests {
+    use super::{focus_read_due, AGENDA_FOCUS_GAP};
+    use std::time::{Duration, Instant};
+
+    #[test]
+    fn coming_back_quickly_does_not_read_again() {
+        let start = Instant::now();
+        let last = std::cell::Cell::new(Some(start));
+        assert!(!focus_read_due(&last, start + Duration::from_secs(5)));
+        assert!(focus_read_due(&last, start + AGENDA_FOCUS_GAP));
+        assert!(!focus_read_due(
+            &last,
+            start + AGENDA_FOCUS_GAP + Duration::from_secs(1)
+        ));
+        assert!(focus_read_due(&std::cell::Cell::new(None), start));
     }
 }

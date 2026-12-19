@@ -4977,8 +4977,8 @@ msgstr "Definições da conta…"
 msgid "Remove account…"
 msgstr "Remover conta…"
 
-msgid "Show the coming events"
-msgstr "Mostrar os próximos eventos"
+msgid "Show or hide the coming events"
+msgstr "Mostrar ou ocultar os próximos eventos"
 
 msgid "Tomorrow"
 msgstr "Amanhã"
