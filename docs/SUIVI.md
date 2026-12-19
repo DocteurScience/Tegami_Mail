@@ -200,6 +200,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `12bf4d5` | Invitations écrites dans l’agenda (option 2) : Accepter/Peut-être écrivent la réunion via `ReceiveObjects` d’EDS avec la réponse (PARTSTAT), Refuser met à jour une copie existante ; recherche par UID dans tous les agendas (pas de doublon avec Google) ; bandeau « Dans votre agenda X », « Mettre à jour dans l’agenda », « Retirer de l’agenda » ; réglage Messages › Invitations (Automatique : agenda du compte, sinon Personnel). Testé en démo seulement : à essayer avec de vrais agendas. |
 | `6be71d3` | Agenda qui tressautait à chaque relecture : tri déterministe, comparaison sur le contenu affiché, nouvelles lignes ajoutées avant de retirer les anciennes, position de défilement rétablie, pas de redessin pendant qu’une bulle est ouverte. |
 | `9bcbf61` | Agenda qui tressautait 2-3 fois au démarrage : la section, recréée à chaque reconstruction de la barre latérale, se rouvrait en glissant ; elle s’ouvre désormais d’un coup, et ne glisse que pour un pliage à la main. |
+| `0208ce9` | Lignes de la barre latérale qui tressautaient vers 6 s après le lancement : chaque nouvel envoi du contenu (connexion des comptes, liste des dossiers) reconstruisait toutes les lignes, même identiques (survol perdu, image figée un peu floue). La barre garde une clé de ce qu’elle affiche, compteurs exclus ; même clé, seuls les compteurs changent sur place. |
 
 ## Décisions prises
 
