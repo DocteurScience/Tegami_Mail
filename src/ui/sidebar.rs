@@ -75,6 +75,9 @@ pub(crate) struct Sidebar {
     /// The rail state the rows on screen were built for, so a rebuild can
     /// tell a full ↔ rail toggle from an in-place refresh.
     built_collapsed: bool,
+    /// What the rows on screen were built from (see `contents_key`), so the
+    /// same contents sent again only update the counts.
+    built_contents: Option<String>,
     /// The "Folders" section revealer and its chevron, per account.
     custom_revealers: HashMap<u32, gtk::Revealer>,
     custom_chevrons: HashMap<u32, gtk::Image>,
@@ -248,6 +251,7 @@ impl Component for Sidebar {
             freeze_timer: std::rc::Rc::new(std::cell::RefCell::new(None)),
             freeze_fade: std::rc::Rc::new(std::cell::RefCell::new(None)),
             built_collapsed: init.collapsed,
+            built_contents: None,
             custom_revealers: HashMap::new(),
             custom_chevrons: HashMap::new(),
             sync_stack: None,

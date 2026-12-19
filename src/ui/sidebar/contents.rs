@@ -33,6 +33,16 @@ impl Sidebar {
                 s.folder_sort,
             );
         }
+        // The same contents again (accounts reconnecting, folders listed
+        // anew, a refresh): only the counts may differ, and they change in
+        // place. A rebuild would swap every row under the pointer, dropping
+        // its hover and showing the freeze-frame for a moment.
+        let key = contents_key(&sections, &favorite_folders, &tags, &smart_folders);
+        if self.built_contents.as_deref() == Some(key.as_str()) {
+            self.on_set_unread(unread_of(&sections, &favorite_folders));
+            return;
+        }
+        self.built_contents = Some(key);
         // Seed the tree's collapsed nodes from the persisted state;
         // later chevron clicks flip the local copy.
         self.tree_collapsed = sections
@@ -231,5 +241,95 @@ impl Sidebar {
         if let Some(button) = &self.sync_button {
             crate::ui::show_refresh_offline(button, offline);
         }
+    }
+}
+
+/// What a SetContents draws, the unread counts left out (they are updated
+/// in place): two equal keys build the same rows.
+fn contents_key(
+    sections: &[SectionData],
+    favorites: &[UnifiedFolderRef],
+    tags: &[crate::config::Tag],
+    smart: &[(String, String)],
+) -> String {
+    let mut sections = sections.to_vec();
+    for s in &mut sections {
+        for f in s.folders.iter_mut().chain(s.filtered.iter_mut()) {
+            f.unread = 0;
+        }
+    }
+    let mut favorites = favorites.to_vec();
+    for r in &mut favorites {
+        r.folder.unread = 0;
+    }
+    format!("{sections:?}\n{favorites:?}\n{tags:?}\n{smart:?}")
+}
+
+/// Every count a SetContents carries, keyed as `on_set_unread` takes them.
+fn unread_of(sections: &[SectionData], favorites: &[UnifiedFolderRef]) -> HashMap<(u32, u32), u32> {
+    let mut counts = HashMap::new();
+    for s in sections {
+        for f in s.folders.iter().chain(&s.filtered) {
+            counts.insert((s.account.id, f.id), f.unread);
+        }
+    }
+    for r in favorites {
+        counts.insert((r.account_id, r.folder.id), r.folder.unread);
+    }
+    counts
+}
+
+#[cfg(test)]
+mod key_tests {
+    use super::*;
+    use crate::models::{Account, FolderKind};
+
+    fn section(unread: u32, name: &str) -> SectionData {
+        SectionData {
+            account: Account {
+                id: 1,
+                name: "A".into(),
+                email: "a@example.org".into(),
+                label: "a@example.org".into(),
+                accent: "#000000".into(),
+            },
+            folders: vec![Folder {
+                id: 1,
+                account_id: 1,
+                name: name.into(),
+                path: "INBOX".into(),
+                kind: FolderKind::Inbox,
+                unread,
+            }],
+            collapsed: false,
+            custom_expanded: false,
+            color: "#000000".into(),
+            tree_collapsed: Vec::new(),
+            folder_order: Vec::new(),
+            hierarchy: super::super::tree::Hierarchy {
+                delimiter: '/',
+                namespace: String::new(),
+            },
+            folder_sort: Default::default(),
+            own_folder_sort: None,
+            default_folder_sort: Default::default(),
+            filtered: Vec::new(),
+            has_filters: false,
+            tags_expanded: false,
+            gmail: false,
+        }
+    }
+
+    #[test]
+    fn only_the_counts_changing_keeps_the_rows() {
+        let a = contents_key(&[section(3, "Inbox")], &[], &[], &[]);
+        let b = contents_key(&[section(9, "Inbox")], &[], &[], &[]);
+        let c = contents_key(&[section(3, "Boîte")], &[], &[], &[]);
+        assert_eq!(a, b);
+        assert_ne!(a, c);
+        assert_eq!(
+            unread_of(&[section(9, "Inbox")], &[]).get(&(1, 1)),
+            Some(&9)
+        );
     }
 }
