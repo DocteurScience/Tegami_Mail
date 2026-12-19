@@ -31,11 +31,13 @@ pub(super) struct AgendaWidgets {
     has_events: Rc<Cell<bool>>,
 }
 
-/// What the list last showed: refilling is skipped while it is the same.
+/// What the list last showed — every event as drawn, and whether it was
+/// under way — so that a read of the calendars that brings the same events,
+/// in whatever order, leaves the list alone rather than rebuilding it.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub(super) struct Drawn {
     day: (i32, i32),
-    rows: Vec<(String, i64, bool)>,
+    rows: Vec<(Occurrence, bool)>,
 }
 
 impl Sidebar {
@@ -140,10 +142,7 @@ impl Sidebar {
         let events = crate::calendar::upcoming(self.agenda.clone(), now, LIMIT);
         let drawn = Drawn {
             day: crate::datefmt::day_key(now),
-            rows: events
-                .iter()
-                .map(|e| (e.uid.clone(), e.start, e.ongoing(now)))
-                .collect(),
+            rows: events.iter().map(|e| (e.clone(), e.ongoing(now))).collect(),
         };
         let any = !events.is_empty();
         w.has_events.set(any);
@@ -155,9 +154,16 @@ impl Sidebar {
         if self.agenda_drawn.as_ref() == Some(&drawn) {
             return;
         }
-        while let Some(row) = w.list.row_at_index(0) {
-            w.list.remove(&row);
+        // An event's details are open: the row they hang from stays until
+        // they close, and the next tick redraws.
+        if popover_open(&w.list) {
+            return;
         }
+        // The new rows go in before the old ones leave, and the sidebar's
+        // scroll position is put back: emptied first, the list shrank for
+        // a moment and the sidebar jumped to keep within it.
+        let scroll = scrolled_parent(&w.list).map(|s| (s.vadjustment(), s.vadjustment().value()));
+        let old: Vec<gtk::ListBoxRow> = (0..).map_while(|i| w.list.row_at_index(i)).collect();
         let mut rows = Vec::new();
         let mut last_day = None;
         for event in events {
@@ -170,15 +176,20 @@ impl Sidebar {
             w.list.append(&event_row(&event, now));
             rows.push(Some(event));
         }
+        for row in old {
+            w.list.remove(&row);
+        }
+        if let Some((adjustment, value)) = scroll {
+            adjustment.set_value(value);
+        }
         *w.rows.borrow_mut() = rows;
         self.agenda_drawn = Some(drawn);
     }
 
     pub(super) fn on_set_agenda(&mut self, events: Vec<Occurrence>) {
-        if self.agenda != events {
-            self.agenda = events;
-            self.agenda_drawn = None;
-        }
+        // Whether anything visible changed is `fill_agenda`'s to decide:
+        // calendars are read in no set order.
+        self.agenda = events;
         self.fill_agenda();
     }
 
@@ -194,6 +205,28 @@ impl Sidebar {
             self.fill_agenda();
         }
     }
+}
+
+/// Whether one of the list's events has its details open.
+fn popover_open(list: &gtk::ListBox) -> bool {
+    (0..).map_while(|i| list.row_at_index(i)).any(|row| {
+        let mut child = row.first_child();
+        while let Some(c) = child {
+            if c.downcast_ref::<gtk::Popover>()
+                .is_some_and(|p| p.is_visible())
+            {
+                return true;
+            }
+            child = c.next_sibling();
+        }
+        false
+    })
+}
+
+/// The scrolled window the sidebar scrolls in, if the list is in one.
+fn scrolled_parent(list: &gtk::ListBox) -> Option<gtk::ScrolledWindow> {
+    list.ancestor(gtk::ScrolledWindow::static_type())
+        .and_then(|w| w.downcast::<gtk::ScrolledWindow>().ok())
 }
 
 /// "Today", "Tomorrow", or the weekday and date ("Sat 31 Oct").

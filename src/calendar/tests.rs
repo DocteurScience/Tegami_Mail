@@ -181,3 +181,30 @@ fn the_agenda_drops_what_is_over_and_puts_all_day_events_first() {
     assert!(list[0].ongoing(now));
     assert!(!list[1].ongoing(now));
 }
+
+/// The same events read in another order — calendars answer in none in
+/// particular — list the same, even when two share a title and an hour:
+/// the sidebar compares lists to skip redrawing, and a reordered one made
+/// it jump at every read.
+#[test]
+fn the_same_events_in_any_order_list_the_same() {
+    let now = utc(2026, 10, 29, 9, 42);
+    let ev = |uid: &str, calendar: &str| Occurrence {
+        uid: uid.into(),
+        summary: "Stand-up".into(),
+        location: String::new(),
+        description: String::new(),
+        start: now + 600,
+        end: now + 1_200,
+        all_day: false,
+        calendar: calendar.into(),
+        account: String::new(),
+        color: String::new(),
+        organizer: None,
+        attendees: Vec::new(),
+    };
+    let a = vec![ev("1", "Work"), ev("2", "Home"), ev("3", "Work")];
+    let mut b = a.clone();
+    b.reverse();
+    assert_eq!(upcoming(a, now, 6), upcoming(b, now, 6));
+}

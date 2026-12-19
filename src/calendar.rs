@@ -225,6 +225,12 @@ pub(crate) fn upcoming(mut events: Vec<Occurrence>, now: i64, limit: usize) -> V
             .then(b.all_day.cmp(&a.all_day))
             .then(a.start.cmp(&b.start))
             .then(a.summary.cmp(&b.summary))
+            // Down to the last field, so that the same events read in
+            // another order come out the same and the sidebar is not
+            // redrawn for nothing.
+            .then(a.end.cmp(&b.end))
+            .then(a.calendar.cmp(&b.calendar))
+            .then(a.uid.cmp(&b.uid))
     });
     events.dedup_by(|a, b| a.uid == b.uid && a.start == b.start && a.calendar == b.calendar);
     events.truncate(limit);
