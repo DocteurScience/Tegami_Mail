@@ -48,8 +48,7 @@ pub(crate) fn launch_gnome_contacts() {
 
 /// Launch GNOME's own application for `kind`, by the ways the package allows.
 fn launch_gnome(kind: Companion) {
-    let snap = std::env::var_os("SNAP").is_some_and(|v| !v.is_empty());
-    for way in ways(crate::desktop::platform::is_flatpak(), snap) {
+    for way in ways(crate::desktop::platform::is_flatpak(), is_snap()) {
         let tried = match way {
             Way::Activate => activate_host(kind.gnome().bus_name),
             Way::SnapLauncher => open_desktop_entry_from_snap(kind.gnome().entries),

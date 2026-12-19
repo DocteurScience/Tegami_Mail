@@ -121,12 +121,11 @@ impl MessageView {
         let answered = self.invite_answer_of(inv, m.account_id);
         let note = invite_note(inv, answered);
 
-        let place = self.invite_places.get(&inv.uid).cloned().flatten();
-        let calendar = match (&place, self.calendars_ready) {
-            (Some(p), _) => InCalendar::Present(p),
-            (None, true) => InCalendar::Absent,
-            (None, false) => InCalendar::Unknown,
-        };
+        let calendar = in_calendar(
+            self.invite_places.get(&inv.uid),
+            self.calendars_ready,
+            inv.uid.is_empty(),
+        );
         let filed = calendar_note(inv, &calendar);
         let buttons = invite_buttons(key, inv, answered, &calendar);
 
@@ -319,6 +318,25 @@ pub(super) enum InCalendar<'a> {
     Absent,
     /// In this one.
     Present(&'a crate::calendar::store::Place),
+    /// Being looked for: no calendar button yet, rather than an "Add to
+    /// calendar" that turns into "In your calendar" a moment later.
+    Looking,
+}
+
+/// Where the meeting stands, from what the app has found (`found`: `None`
+/// before an answer, `Some(None)` for in no calendar), whether there is a
+/// calendar to write in, and whether the event has a UID to look for.
+pub(super) fn in_calendar(
+    found: Option<&Option<crate::calendar::store::Place>>,
+    ready: bool,
+    no_uid: bool,
+) -> InCalendar<'_> {
+    match (found, ready) {
+        (Some(Some(place)), _) => InCalendar::Present(place),
+        (_, false) => InCalendar::Unknown,
+        (None, true) if !no_uid => InCalendar::Looking,
+        _ => InCalendar::Absent,
+    }
 }
 
 /// Which calendar has the meeting, said under the answer.
@@ -416,7 +434,7 @@ pub(super) fn invite_buttons(
                 i18n("Update in calendar"),
             ))
         }
-        InCalendar::Present(_) => {}
+        InCalendar::Present(_) | InCalendar::Looking => {}
         _ if called_off => {}
         // Worth offering for anything that is still an event — including a
         // published one nobody is asking about.

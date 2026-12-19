@@ -579,7 +579,6 @@ pub(crate) enum AppMsg {
     /// An event's "Write to attendees": a new message to these (name,
     /// address) pairs, less the user's own addresses.
     WriteToAttendees(Vec<(String, String)>),
-    /// The coming events, read from the calendars off the UI thread.
     /// Where an invitation is in the calendars, looked up off the main
     /// thread: its event UID, and the calendar holding it, if any.
     InvitePlaceFound(String, Option<Box<crate::calendar::store::Place>>),
@@ -590,6 +589,8 @@ pub(crate) enum AppMsg {
         what: super::invite_calendar::CalendarWrite,
         error: Option<String>,
     },
+    /// The coming events, read from the calendars off the UI thread, and
+    /// the calendars an invitation can go to.
     AgendaRead(
         Vec<crate::calendar::Occurrence>,
         Vec<crate::calendar::store::CalendarChoice>,

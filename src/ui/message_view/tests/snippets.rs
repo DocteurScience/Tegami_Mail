@@ -346,3 +346,28 @@ fn the_calendar_button_follows_where_the_meeting_is() {
     );
     assert_eq!(calendar_note(&request, &InCalendar::Absent), "");
 }
+
+/// A banner shown before its meeting has been looked for offers no
+/// calendar button: "Add to calendar" would turn into "In your calendar" a
+/// moment later, or invite a second copy. Once the calendars have answered,
+/// or with none to write in, the button is back.
+#[test]
+fn a_meeting_being_looked_for_has_no_calendar_button() {
+    let invite = crate::models::Invite {
+        method: "REQUEST".into(),
+        uid: "abc".into(),
+        ics: "BEGIN:VCALENDAR".into(),
+        ..Default::default()
+    };
+    let verbs =
+        |at: &InCalendar| invite_buttons((1, 2), &invite, None, at).contains("data-inv=\"cal\"");
+    assert!(matches!(
+        in_calendar(None, true, false),
+        InCalendar::Looking
+    ));
+    assert!(!verbs(&in_calendar(None, true, false)));
+    assert!(verbs(&in_calendar(Some(&None), true, false)));
+    assert!(verbs(&in_calendar(None, false, false)));
+    // Nothing to look for: in no calendar.
+    assert!(verbs(&in_calendar(None, true, true)));
+}

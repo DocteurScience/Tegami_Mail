@@ -542,8 +542,6 @@ impl<E: Emit> ImapWorker<E> {
     }
 }
 
-/// A fetched body to the cache (unless it is OpenPGP mail) and to the
-/// reader: `Body`, then `SenderChecked`, then whether it has attachments.
 /// Keep the attachments a body fetch brought with it, so the reader's ask
 /// for them, right after, is answered from the cache (see
 /// [`render_fetched`](crate::worker::imap::bodies::render_fetched)).
@@ -560,6 +558,8 @@ fn keep_attachments(
     }
 }
 
+/// A fetched body to the cache (unless it is OpenPGP mail) and to the
+/// reader: `Body`, then `SenderChecked`, then whether it has attachments.
 fn deliver_body(
     cache: Option<&Cache>,
     account_id: u32,

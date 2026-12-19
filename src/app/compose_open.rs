@@ -495,20 +495,9 @@ impl AppModel {
 
             AppMsg::WriteToAttendees(people) => {
                 let own: Vec<String> = self.identities_map().into_values().flatten().collect();
-                let to: Vec<String> = people
-                    .into_iter()
-                    .filter(|(_, email)| !own.contains(&email.to_lowercase()))
-                    .map(|(name, email)| {
-                        if name.trim().is_empty() {
-                            email
-                        } else {
-                            format!("{} <{email}>", name.trim().replace('"', ""))
-                        }
-                    })
-                    .collect();
                 self.compose_addressed(
                     ComposePrefill {
-                        to: to.join(", "),
+                        to: attendees_line(people, &own),
                         ..Default::default()
                     },
                     &sender,
@@ -602,5 +591,37 @@ impl AppModel {
         // the error beside it.
         self.compose_addressed(prefill, &sender);
         self.after_hand_off(0, dropped);
+    }
+}
+
+/// An event's attendees as a To line, less the user's own addresses (`own`,
+/// lower case). Each name is quoted where it must be, so "Doe, Jane" stays
+/// one person rather than two broken addresses.
+fn attendees_line(people: Vec<(String, String)>, own: &[String]) -> String {
+    people
+        .into_iter()
+        .filter(|(_, email)| !own.contains(&email.to_lowercase()))
+        .map(|(name, email)| crate::worker::format_recipient(&name, &email))
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+#[cfg(test)]
+mod attendees_tests {
+    use super::attendees_line;
+
+    #[test]
+    fn a_name_with_a_comma_stays_one_recipient() {
+        let people = vec![
+            ("Doe, Jane".to_string(), "jane@example.org".to_string()),
+            (String::new(), "Me@Example.org".to_string()),
+            ("Bob".to_string(), "bob@example.org".to_string()),
+        ];
+        let line = attendees_line(people, &["me@example.org".to_string()]);
+        assert_eq!(
+            line,
+            "\"Doe, Jane\" <jane@example.org>, Bob <bob@example.org>"
+        );
+        assert_eq!(crate::worker::parse_recipients(&line).len(), 2);
     }
 }

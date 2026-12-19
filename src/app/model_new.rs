@@ -250,6 +250,7 @@ impl AppModel {
             calendars: Vec::new(),
             invite_places: Default::default(),
             invite_lookups: Default::default(),
+            invite_asked: Default::default(),
             sender_logos: prefs.sender_logos,
             fetch_interval_secs: prefs.fetch_interval_secs,
             push: prefs.push,

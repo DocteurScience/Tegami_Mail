@@ -334,6 +334,10 @@ pub(crate) struct AppModel {
         std::collections::HashMap<String, Option<crate::calendar::store::Place>>,
     /// The invitations being looked up, so a banner drawn twice asks once.
     pub(super) invite_lookups: std::collections::HashSet<String>,
+    /// Every invitation a banner has asked about, so that calendars read
+    /// later (at start, after the first banner) or changed since are
+    /// looked in for them again.
+    pub(super) invite_asked: std::collections::HashSet<String>,
     /// Whether a sender's site icon may fill their circle (#30).
     pub(super) sender_logos: bool,
     /// Seconds between automatic mail checks (0 = manual only).

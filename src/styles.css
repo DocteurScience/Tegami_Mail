@@ -1891,6 +1891,11 @@ label.agenda-day {
 .agenda-event {
   margin-left: 6px;
 }
+label.agenda-day:dir(rtl),
+.agenda-event:dir(rtl) {
+  margin-left: 0;
+  margin-right: 6px;
+}
 label.agenda-when {
   font-size: 0.9em;
   opacity: 0.75;

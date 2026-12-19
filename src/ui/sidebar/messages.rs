@@ -91,7 +91,7 @@ pub(crate) enum SidebarInput {
     OutboxRowSelected,
     /// The coming events, read from the calendars (`crate::calendar`).
     SetAgenda(Vec<crate::calendar::Occurrence>),
-    /// A minute on: an event may have started or ended.
+    /// Half a minute on: an event may have started or ended.
     AgendaTick,
     /// The Agenda heading or its chevron: show or hide the events.
     ToggleAgendaExpand,

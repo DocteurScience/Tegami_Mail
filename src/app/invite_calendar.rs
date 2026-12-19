@@ -27,13 +27,26 @@ pub(crate) enum CalendarWrite {
 }
 
 impl AppModel {
-    /// The calendars an invitation can go to, as just read. A change in
-    /// them may have moved or removed a meeting, so where each one is gets
-    /// looked up again as the banners ask.
+    /// The calendars an invitation can go to, as just read (at start, every
+    /// few minutes, each time the window comes back). The same list again
+    /// changes nothing. A new one may hold or have lost a meeting: every
+    /// invitation asked about is looked up again, the banners keeping what
+    /// they show until the answer. Clearing what was known instead left
+    /// each banner open offering "Add to calendar" for a meeting already
+    /// there, until the message was opened again.
     pub(super) fn set_calendars(&mut self, calendars: Vec<store::CalendarChoice>) {
+        if calendars == self.calendars {
+            return;
+        }
         self.calendars = calendars;
-        self.invite_places.clear();
-        self.invite_lookups.clear();
+        if self.calendars.is_empty() {
+            // Evolution Data Server gone: nothing is known to be anywhere.
+            self.invite_places.clear();
+        }
+        let asked: Vec<String> = self.invite_asked.iter().cloned().collect();
+        for uid in asked {
+            self.look_up_invite(&uid, true);
+        }
         self.send_invite_places();
     }
 
@@ -57,8 +70,13 @@ impl AppModel {
     /// until the answer): the banner then says so, and offers an update or
     /// a removal rather than a second copy.
     pub(super) fn look_up_invite(&mut self, uid: &str, again: bool) {
-        if uid.is_empty()
-            || self.calendars.is_empty()
+        if uid.is_empty() {
+            return;
+        }
+        // Remembered even before the calendars are read: they are looked
+        // in once they are (`set_calendars`).
+        self.invite_asked.insert(uid.to_string());
+        if self.calendars.is_empty()
             || (!again && self.invite_places.contains_key(uid))
             || !self.invite_lookups.insert(uid.to_string())
         {
