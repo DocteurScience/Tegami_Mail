@@ -198,6 +198,7 @@ Dernière mise à jour : 2026-11-02, après `40a6c7e`.
 | `ca2f64f` | AppImage nommée `Tegami-Mail-<version>-<arch>.AppImage`, comme le Flatpak et le snap : tous les paquets d’une version portent le même numéro (demande du propriétaire, 2026-12-16). |
 | `903f167` | Numéro passé à 0.1.7 dès maintenant : les paquets de test portent la version en préparation ; section « What’s new in 0.1.7 » ouverte (exigée par un test), règle notée dans CLAUDE.md. |
 | `12bf4d5` | Invitations écrites dans l’agenda (option 2) : Accepter/Peut-être écrivent la réunion via `ReceiveObjects` d’EDS avec la réponse (PARTSTAT), Refuser met à jour une copie existante ; recherche par UID dans tous les agendas (pas de doublon avec Google) ; bandeau « Dans votre agenda X », « Mettre à jour dans l’agenda », « Retirer de l’agenda » ; réglage Messages › Invitations (Automatique : agenda du compte, sinon Personnel). Testé en démo seulement : à essayer avec de vrais agendas. |
+| `6be71d3` | Agenda qui tressautait à chaque relecture : tri déterministe, comparaison sur le contenu affiché, nouvelles lignes ajoutées avant de retirer les anciennes, position de défilement rétablie, pas de redessin pendant qu’une bulle est ouverte. |
 
 ## Décisions prises
 
