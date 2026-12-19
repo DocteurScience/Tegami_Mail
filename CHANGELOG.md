@@ -4,7 +4,8 @@
 
 - **Agenda:** the section no longer jumps when the calendars are read
   again: it is redrawn only when an event changes, without losing the
-  sidebar's scroll position, and not while an event's details are open.
+  sidebar's scroll position, and not while an event's details are open. At
+  start it no longer slides open at each rebuild of the sidebar.
 - **Invitations:** Accept and Maybe write the meeting in your calendar
   (GNOME Calendar's calendars, through Evolution Data Server), with your
   answer; the banner says which calendar holds it, and offers to update it

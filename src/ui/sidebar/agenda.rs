@@ -129,12 +129,16 @@ impl Sidebar {
             has_events,
         });
         self.agenda_drawn = None;
-        self.fill_agenda();
+        self.fill_agenda(false);
     }
 
     /// Bring the list up to date with the events and the time: a day
     /// heading for each day, and each event under way marked as such.
-    pub(super) fn fill_agenda(&mut self) {
+    ///
+    /// Only the person's own fold `animate`s: the sidebar is rebuilt several
+    /// times as the accounts load, and the events arrive after it shows, so
+    /// a section that slid open each time made the sidebar jump at start.
+    pub(super) fn fill_agenda(&mut self, animate: bool) {
         let Some(w) = self.agenda_widgets.as_ref() else {
             return;
         };
@@ -150,7 +154,7 @@ impl Sidebar {
             .set_visible(any || companion_apps::found(Companion::Calendar));
         w.chevron.set_visible(any);
         w.chevron.set_icon_name(chevron_icon(self.agenda_expanded));
-        w.revealer.set_reveal_child(any && self.agenda_expanded);
+        set_revealed(&w.revealer, any && self.agenda_expanded, animate);
         if self.agenda_drawn.as_ref() == Some(&drawn) {
             return;
         }
@@ -190,21 +194,33 @@ impl Sidebar {
         // Whether anything visible changed is `fill_agenda`'s to decide:
         // calendars are read in no set order.
         self.agenda = events;
-        self.fill_agenda();
+        self.fill_agenda(false);
     }
 
     pub(super) fn on_toggle_agenda(&mut self, sender: &ComponentSender<Self>) {
         self.agenda_expanded = !self.agenda_expanded;
-        self.fill_agenda();
+        self.fill_agenda(true);
         let _ = sender.output(SidebarOutput::AgendaOpen(self.agenda_expanded));
     }
 
     pub(super) fn on_set_agenda_open(&mut self, open: bool) {
         if self.agenda_expanded != open {
             self.agenda_expanded = open;
-            self.fill_agenda();
+            self.fill_agenda(false);
         }
     }
+}
+
+/// Open or fold the list, sliding only when `animate`.
+fn set_revealed(revealer: &gtk::Revealer, reveal: bool, animate: bool) {
+    if revealer.reveals_child() == reveal {
+        return;
+    }
+    if !animate {
+        revealer.set_transition_type(gtk::RevealerTransitionType::None);
+    }
+    revealer.set_reveal_child(reveal);
+    revealer.set_transition_type(gtk::RevealerTransitionType::SlideDown);
 }
 
 /// Whether one of the list's events has its details open.

@@ -333,7 +333,7 @@ impl Sidebar {
             SidebarInput::OutboxRowSelected => self.on_outbox_row_selected(sender),
             SidebarInput::SetOutboxCount(count) => self.on_set_outbox_count(count, widgets, sender),
             SidebarInput::SetAgenda(events) => self.on_set_agenda(events),
-            SidebarInput::AgendaTick => self.fill_agenda(),
+            SidebarInput::AgendaTick => self.fill_agenda(false),
             SidebarInput::ToggleAgendaExpand => self.on_toggle_agenda(&sender),
             SidebarInput::SetAgendaOpen(open) => self.on_set_agenda_open(open),
             SidebarInput::TagRowSelected { slot, index } => {

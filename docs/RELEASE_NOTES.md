@@ -13,7 +13,7 @@ In preparation.
 
 ### Fixed:
 
-- The sidebar's Agenda no longer jumps when the calendars are read again: the list is redrawn only when an event changes, and the sidebar keeps its scroll position
+- The sidebar's Agenda no longer jumps when the calendars are read again: the list is redrawn only when an event changes, and the sidebar keeps its scroll position; at start it no longer slides open each time the sidebar is rebuilt
 
 ### Changed:
 
