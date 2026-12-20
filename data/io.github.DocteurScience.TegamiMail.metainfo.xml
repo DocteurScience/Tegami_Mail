@@ -83,6 +83,17 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="0.1.7" date="2026-12-20" type="development">
+      <description>
+        <p>Invitations in your calendar.</p>
+        <ul>
+          <li>Accepting an invitation writes the meeting in your calendar, with your answer</li>
+          <li>The invitation shows which calendar holds it, and offers to update it or remove it when the organizer changes or cancels it</li>
+          <li>Settings › Messages › Invitations chooses the calendar; by default, the receiving account's</li>
+          <li>The sidebar and its Agenda no longer jump at start or when the calendars are read again</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.6" date="2026-12-15" type="development">
       <description>
         <p>Your coming events in the sidebar.</p>

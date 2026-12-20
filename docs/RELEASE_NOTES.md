@@ -4,7 +4,7 @@ Tegami Mail is an email client for GNOME, written in Rust with GTK 4 and libadwa
 
 ## What's new in 0.1.7
 
-In preparation.
+Invitations in your calendar.
 
 ### New:
 
@@ -14,11 +14,16 @@ In preparation.
 ### Fixed:
 
 - The sidebar's Agenda no longer jumps when the calendars are read again: the list is redrawn only when an event changes, and the sidebar keeps its scroll position; at start it no longer slides open each time the sidebar is rebuilt
+- The sidebar's rows no longer flicker a few seconds after start, when the accounts connect: the same folders sent again only update their counts
+- An open invitation no longer offers "Add to calendar" again for a meeting already in your calendar after you come back to the window
+- "Write to attendees" keeps a name with a comma ("Doe, Jane") as one recipient
+- Opening Calendar or Contacts no longer freezes the window while the application starts
 
 ### Changed:
 
 - The snap asks for access to the calendars (`calendar-service`), so its Agenda can show your events once you allow it in Settings › Apps or with `sudo snap connect tegami-mail:calendar-service`
 - The AppImage is named after its version, like the Flatpak and the snap: `Tegami-Mail-0.1.7-x86_64.AppImage`
+- The calendars are read again at most every 30 seconds when you come back to the window
 
 ## What's new in 0.1.6
 

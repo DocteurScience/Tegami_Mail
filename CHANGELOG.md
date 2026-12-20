@@ -1,11 +1,23 @@
 # Changelog
 
-## Unreleased
+## 0.1.7 — 2026-12-20
 
 - **Agenda:** the section no longer jumps when the calendars are read
   again: it is redrawn only when an event changes, without losing the
   sidebar's scroll position, and not while an event's details are open. At
-  start it no longer slides open at each rebuild of the sidebar.
+  start it no longer slides open at each rebuild of the sidebar. Coming
+  back to the window reads the calendars at most every 30 seconds; the
+  fold button tells screen readers whether the list is open; "Tomorrow" is
+  the next calendar day on the days the clocks change.
+- **Sidebar:** the rows no longer flicker a few seconds after start: the
+  same contents sent again (accounts connecting, folders listed anew) only
+  update the counts instead of rebuilding every row.
+- **Invitations (fixes):** each read of the calendars made an open banner
+  forget where its meeting was and offer "Add to calendar" again; the
+  banner now keeps it, and shows no calendar button while it is looked up.
+  "Write to attendees" quotes a name with a comma.
+- **Calendar and Contacts:** opening them no longer freezes the window
+  while the application starts.
 - **Invitations:** Accept and Maybe write the meeting in your calendar
   (GNOME Calendar's calendars, through Evolution Data Server), with your
   answer; the banner says which calendar holds it, and offers to update it
