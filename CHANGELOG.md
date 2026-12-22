@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.8 — 2026-12-22
 
 - **Outbox:** each account has its own Outbox row, under its main
   folders, shown only while a message waits there (sending failed, no

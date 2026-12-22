@@ -4,7 +4,7 @@ Tegami Mail is an email client for GNOME, written in Rust with GTK 4 and libadwa
 
 ## What's new in 0.1.8
 
-In preparation.
+A quieter Outbox.
 
 ### Changed:
 
