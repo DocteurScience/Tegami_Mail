@@ -2,6 +2,10 @@
 
 Tegami Mail is an email client for GNOME, written in Rust with GTK 4 and libadwaita. It is a redesign of Hylki 1.46: the same engine, with a calmer, simpler interface. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 0.1.9
+
+In preparation.
+
 ## What's new in 0.1.8
 
 A quieter Outbox.
