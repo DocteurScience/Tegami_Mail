@@ -161,7 +161,8 @@ pub(crate) struct SidebarInit {
 #[derive(Clone, PartialEq, Debug)]
 pub(crate) enum Sel {
     None,
-    Outbox,
+    /// An account's Outbox: its messages waiting to be sent.
+    Outbox(u32),
     Folder(u32, String),
     /// The Favorites row: every favorite folder, merged.
     UnifiedFavorites,
@@ -180,7 +181,10 @@ impl Sel {
     /// The account the selection belongs to, if it belongs to one.
     pub(super) fn account(&self) -> Option<u32> {
         match self {
-            Sel::Folder(acc, _) | Sel::Tag(Some(acc), _) | Sel::Favorite(acc, _) => Some(*acc),
+            Sel::Folder(acc, _)
+            | Sel::Tag(Some(acc), _)
+            | Sel::Favorite(acc, _)
+            | Sel::Outbox(acc) => Some(*acc),
             _ => None,
         }
     }
@@ -191,6 +195,7 @@ impl Sel {
             Sel::Folder(_, p) => Sel::Folder(id, p),
             Sel::Tag(Some(_), k) => Sel::Tag(Some(id), k),
             Sel::Favorite(_, p) => Sel::Favorite(id, p),
+            Sel::Outbox(_) => Sel::Outbox(id),
             other => other,
         }
     }

@@ -51,7 +51,7 @@ impl AppModel {
             | AppMsg::WakeSnoozed
             | AppMsg::Unsnoozed { .. }
             | AppMsg::SnoozedCount { .. }) => self.on_snooze(msg, sender),
-            msg @ (AppMsg::ShowOutbox
+            msg @ (AppMsg::ShowOutbox(..)
             | AppMsg::OutboxItems { .. }
             | AppMsg::EditCurrentOutbox
             | AppMsg::SendCurrentOutbox

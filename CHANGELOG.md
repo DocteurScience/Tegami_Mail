@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Outbox:** each account has its own Outbox row, under its main
+  folders, shown only while a message waits there (sending failed, no
+  connection, or sent later); it lists that account's messages. A message
+  on its normal way out (Undo's delay, then the send) no longer makes a row
+  appear above the Tags and shift the whole sidebar. The rail's Outbox
+  icon carries its count, and its tooltip is translated.
+
 ## 0.1.7 — 2026-12-20
 
 - **Agenda:** the section no longer jumps when the calendars are read

@@ -5069,6 +5069,11 @@ msgstr "Adicionar a primeira conta"
 msgid "No accounts yet"
 msgstr "Ainda não existem contas"
 
+msgid "Outbox: {n} message waiting to be sent"
+msgid_plural "Outbox: {n} messages waiting to be sent"
+msgstr[0] "Caixa de saída: {n} mensagem a aguardar envio"
+msgstr[1] "Caixa de saída: {n} mensagens a aguardar envio"
+
 msgid "Smart folders"
 msgstr "Pastas de pesquisa"
 

@@ -5099,6 +5099,11 @@ msgstr "Ajouter un premier compte"
 msgid "No accounts yet"
 msgstr "Aucun compte pour le moment"
 
+msgid "Outbox: {n} message waiting to be sent"
+msgid_plural "Outbox: {n} messages waiting to be sent"
+msgstr[0] "Boîte d’envoi : {n} message en attente d’envoi"
+msgstr[1] "Boîte d’envoi : {n} messages en attente d’envoi"
+
 msgid "Smart folders"
 msgstr "Dossiers intelligents"
 

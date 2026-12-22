@@ -4,13 +4,13 @@
 use super::*;
 
 impl Sidebar {
-    pub(super) fn on_outbox_row_selected(&mut self, sender: ComponentSender<Self>) {
-        if self.selected == Sel::Outbox {
+    pub(super) fn on_outbox_row_selected(&mut self, id: u32, sender: ComponentSender<Self>) {
+        if self.selected == Sel::Outbox(id) {
             return;
         }
-        self.selected = Sel::Outbox;
-        self.clear_other_selections(Sel::Outbox);
-        let _ = sender.output(SidebarOutput::OutboxSelected);
+        self.selected = Sel::Outbox(id);
+        self.clear_other_selections(Sel::Outbox(id));
+        let _ = sender.output(SidebarOutput::OutboxSelected(id));
     }
 
     pub(super) fn on_tag_row_selected(

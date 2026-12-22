@@ -30,8 +30,9 @@ pub(crate) enum AppMsg {
     ComposeNow(Box<AppMsg>),
 
     // ---- on_outbox (outbox.rs) ----
-    /// Show the Outbox (queued, unsent messages).
-    ShowOutbox,
+    /// Show an account's Outbox (queued, unsent messages), or every
+    /// account's with `None`.
+    ShowOutbox(Option<u32>),
     /// A worker reported its queue: replaces that account's entries.
     OutboxItems {
         account_id: u32,

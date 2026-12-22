@@ -35,7 +35,6 @@ impl Sidebar {
         let sections = self.sections.clone();
         self.build_compose_bar(pinned, sender);
         self.build_smart_row(container, sender);
-        self.build_outbox_row(container, sender);
 
         // Favorites, Filters and Tags placed above the accounts,
         // drawn like the unified rows.
@@ -179,7 +178,7 @@ impl Sidebar {
         self.custom_folder_lists.clear();
         self.custom_revealers.clear();
         self.custom_chevrons.clear();
-        self.outbox_list = None;
+        self.outbox_lists.clear();
         self.agenda_widgets = None;
         self.folder_badges.clear();
         self.tree_chevrons.clear();
@@ -366,54 +365,60 @@ impl Sidebar {
         container.append(&list);
     }
 
-    fn build_outbox_row(&mut self, container: &gtk::Box, sender: &ComponentSender<Self>) {
-        // "Outbox" row — only while something is waiting to be sent. It sits
-        // directly above the accounts so a stuck message is impossible to miss.
-        if self.outbox_count > 0 {
-            let list = gtk::ListBox::new();
-            list.set_selection_mode(gtk::SelectionMode::Single);
-            list.add_css_class("navigation-sidebar");
+    /// Account `id`'s "Outbox" row, while messages wait in it (sending
+    /// failed, offline, or scheduled), under its main folders: the sending
+    /// account is where a stuck message is looked for. A message on its
+    /// normal way out (Undo's delay, then the send) is not counted, so a
+    /// plain send no longer makes a row appear and shift the sidebar.
+    pub(super) fn outbox_row(
+        &mut self,
+        id: u32,
+        sender: &ComponentSender<Self>,
+    ) -> Option<gtk::ListBox> {
+        let count = self.outbox_counts.get(&id).copied().filter(|n| *n > 0)?;
+        let list = gtk::ListBox::new();
+        list.set_selection_mode(gtk::SelectionMode::Single);
+        list.add_css_class("navigation-sidebar");
 
-            let row = gtk::ListBoxRow::new();
-            let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-            hbox.add_css_class("folder-row");
-            let img = gtk::Image::from_icon_name("mail-send-symbolic");
-            img.add_css_class("folder-icon");
-            pin_icon_size(&img);
-            let badge = gtk::Label::new(Some(&self.outbox_count.to_string()));
+        let row = gtk::ListBoxRow::new();
+        let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+        hbox.add_css_class("folder-row");
+        let img = gtk::Image::from_icon_name("mail-send-symbolic");
+        img.add_css_class("folder-icon");
+        pin_icon_size(&img);
+        let badge = if self.collapsed {
+            // In the rail the count rides the icon's corner, as a folder's.
+            hbox.set_halign(gtk::Align::Center);
+            let (overlay, badge) = super::widgets::with_unread_overlay(&img, count);
+            hbox.append(&overlay);
+            badge
+        } else {
+            hbox.append(&img);
+            let label = gtk::Label::new(Some(i18n("Outbox").as_str()));
+            label.set_hexpand(true);
+            label.set_halign(gtk::Align::Start);
+            hbox.append(&label);
+            let badge = gtk::Label::new(Some(&count.to_string()));
             style_badge(&badge, 5);
-            if self.collapsed {
-                hbox.set_halign(gtk::Align::Center);
-                row.set_tooltip_text(Some(&format!(
-                    "Outbox — {} waiting to be sent",
-                    self.outbox_count
-                )));
-                hbox.append(&img);
-            } else {
-                hbox.append(&img);
-                let label = gtk::Label::new(Some(i18n("Outbox").as_str()));
-                label.set_hexpand(true);
-                label.set_halign(gtk::Align::Start);
-                label.add_css_class("account-name");
-                hbox.append(&label);
-                hbox.append(&badge);
-            }
-            row.set_child(Some(&hbox));
-            list.append(&row);
+            hbox.append(&badge);
+            badge
+        };
+        row.set_child(Some(&hbox));
+        set_outbox_count(&row, &badge, count);
+        list.append(&row);
 
-            let s = sender.clone();
-            let quiet = self.quiet.clone();
-            list.connect_row_selected(move |_, row| {
-                if quiet.get() {
-                    return;
-                }
-                if row.is_some() {
-                    s.input(SidebarInput::OutboxRowSelected);
-                }
-            });
-            container.append(&list);
-            self.outbox_list = Some(list);
-        }
+        let s = sender.clone();
+        let quiet = self.quiet.clone();
+        list.connect_row_selected(move |_, row| {
+            if quiet.get() {
+                return;
+            }
+            if row.is_some() {
+                s.input(SidebarInput::OutboxRowSelected(id));
+            }
+        });
+        self.outbox_lists.insert(id, (list.clone(), row, badge));
+        Some(list)
     }
 
     fn load_account_css(&self, sections: &[SectionData]) {
@@ -500,4 +505,18 @@ fn pin_scroll(scroller: Option<gtk::ScrolledWindow>, saved_scroll: Option<f64>) 
             });
         }
     }
+}
+
+/// An Outbox row's count: its badge, and the tooltip and accessible name
+/// that say what it counts.
+pub(super) fn set_outbox_count(row: &gtk::ListBoxRow, badge: &gtk::Label, count: u32) {
+    badge.set_label(&count.to_string());
+    let tip = crate::i18n::ni18n_f(
+        "Outbox: {n} message waiting to be sent",
+        "Outbox: {n} messages waiting to be sent",
+        count,
+        &[("n", &count.to_string())],
+    );
+    row.set_tooltip_text(Some(&tip));
+    row.update_property(&[gtk::accessible::Property::Label(&tip)]);
 }

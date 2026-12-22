@@ -4729,6 +4729,11 @@ msgstr ""
 msgid "No accounts yet"
 msgstr ""
 
+msgid "Outbox: {n} message waiting to be sent"
+msgid_plural "Outbox: {n} messages waiting to be sent"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Smart folders"
 msgstr ""
 

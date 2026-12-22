@@ -5046,6 +5046,11 @@ msgstr "Afegeix el primer compte"
 msgid "No accounts yet"
 msgstr "Encara no hi ha comptes"
 
+msgid "Outbox: {n} message waiting to be sent"
+msgid_plural "Outbox: {n} messages waiting to be sent"
+msgstr[0] "Bústia de sortida: {n} missatge pendent d’enviar"
+msgstr[1] "Bústia de sortida: {n} missatges pendents d’enviar"
+
 msgid "Smart folders"
 msgstr "Carpetes intel·ligents"
 

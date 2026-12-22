@@ -95,35 +95,35 @@ impl Sidebar {
         }
     }
 
-    pub(super) fn on_set_outbox_count(
+    /// New Outbox counts. An account's row comes and goes with its count,
+    /// so the sidebar is rebuilt only when an account's count crosses zero;
+    /// otherwise the badges change in place.
+    pub(super) fn on_set_outbox_counts(
         &mut self,
-        count: u32,
+        counts: HashMap<u32, u32>,
         widgets: &SidebarWidgets,
         sender: ComponentSender<Self>,
     ) {
-        if self.outbox_count == count {
+        let counts: HashMap<u32, u32> = counts.into_iter().filter(|(_, n)| *n > 0).collect();
+        if self.outbox_counts == counts {
             return;
         }
-        let appearing = (self.outbox_count == 0) != (count == 0);
-        self.outbox_count = count;
-        // The row itself comes and goes with the count, so the sidebar
-        // only needs rebuilding when it crosses zero; otherwise just
-        // refresh the badge in place.
-        if appearing {
-            // Leaving the Outbox selected when its row disappears would
+        let rows_change = outbox_rows_change(&self.outbox_counts, &counts);
+        self.outbox_counts = counts;
+        if rows_change {
+            // Leaving an Outbox selected when its row disappears would
             // strand the view on an empty list.
-            if count == 0 && self.selected == Sel::Outbox {
-                self.selected = Sel::None;
-            }
-            self.rebuild(widgets, &sender);
-        } else if let Some(list) = &self.outbox_list {
-            if let Some(row) = list.row_at_index(0) {
-                if let Some(badge) = row.child().and_downcast::<gtk::Box>() {
-                    if let Some(label) = badge.last_child().and_downcast::<gtk::Label>() {
-                        label.set_label(&count.to_string());
-                    }
+            if let Sel::Outbox(id) = self.selected {
+                if !self.outbox_counts.contains_key(&id) {
+                    self.selected = Sel::None;
                 }
             }
+            self.rebuild(widgets, &sender);
+            return;
+        }
+        for (id, (_, row, badge)) in &self.outbox_lists {
+            let count = self.outbox_counts.get(id).copied().unwrap_or(0);
+            super::rebuild::set_outbox_count(row, badge, count);
         }
     }
 
@@ -331,5 +331,26 @@ mod key_tests {
             unread_of(&[section(9, "Inbox")], &[]).get(&(1, 1)),
             Some(&9)
         );
+    }
+}
+
+/// Whether going from `old` to `new` Outbox counts (accounts with none left
+/// out) adds or removes an account's Outbox row.
+fn outbox_rows_change(old: &HashMap<u32, u32>, new: &HashMap<u32, u32>) -> bool {
+    old.len() != new.len() || old.keys().any(|k| !new.contains_key(k))
+}
+
+#[cfg(test)]
+mod outbox_tests {
+    use super::outbox_rows_change;
+    use std::collections::HashMap;
+
+    #[test]
+    fn only_an_account_starting_or_emptying_its_outbox_rebuilds() {
+        let counts = |pairs: &[(u32, u32)]| pairs.iter().copied().collect::<HashMap<_, _>>();
+        assert!(!outbox_rows_change(&counts(&[(1, 1)]), &counts(&[(1, 3)])));
+        assert!(outbox_rows_change(&counts(&[]), &counts(&[(1, 1)])));
+        assert!(outbox_rows_change(&counts(&[(1, 1)]), &counts(&[])));
+        assert!(outbox_rows_change(&counts(&[(1, 1)]), &counts(&[(2, 1)])));
     }
 }

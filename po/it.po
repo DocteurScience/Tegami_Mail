@@ -5034,6 +5034,11 @@ msgstr "Aggiungi il primo account"
 msgid "No accounts yet"
 msgstr "Nessun account ancora"
 
+msgid "Outbox: {n} message waiting to be sent"
+msgid_plural "Outbox: {n} messages waiting to be sent"
+msgstr[0] "Posta in uscita: {n} messaggio in attesa di invio"
+msgstr[1] "Posta in uscita: {n} messaggi in attesa di invio"
+
 msgid "Smart folders"
 msgstr "Cartelle smart"
 

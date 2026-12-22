@@ -12,26 +12,38 @@ use super::msg::AppMsg;
 use super::prefill::{first_recipient, stage_attachments, unsent_prefill};
 
 impl AppModel {
-    /// Push the merged queue to the Outbox view and the sidebar's badge. Oldest
-    /// first, which is the order the workers send in.
+    /// Push the queue to the Outbox view and each account's count to the
+    /// sidebar. Oldest first, which is the order the workers send in.
     pub(super) fn push_outbox(&self) {
-        let items = self.outbox_items();
-        self.sidebars_emit(SidebarInput::SetOutboxCount(items.len() as u32));
+        self.sidebars_emit(SidebarInput::SetOutboxCounts(outbox_counts(
+            &self.outbox_by_account,
+        )));
         if self.showing_outbox {
+            let items = self.outbox_items();
             self.message_list.emit(MessageListInput::SetMessages {
                 messages: items.iter().map(|i| i.as_message()).collect(),
             });
         }
     }
 
-    /// Every account's queue merged, oldest first — the order they will send in.
+    /// The Outbox shown: the chosen account's queue, or every account's
+    /// merged (`outbox_account` empty), with the messages on their way out,
+    /// oldest first — the order they will send in.
     fn outbox_items(&self) -> Vec<crate::models::OutboxItem> {
+        let shown = |account_id: u32| self.outbox_account.is_none_or(|a| a == account_id);
         let mut items: Vec<crate::models::OutboxItem> = self
             .outbox_by_account
-            .values()
-            .flatten()
+            .iter()
+            .filter(|(account_id, _)| shown(**account_id))
+            .flat_map(|(_, items)| items)
             .cloned()
-            .chain(self.outgoing.borrow().iter().map(|o| o.as_outbox_item()))
+            .chain(
+                self.outgoing
+                    .borrow()
+                    .iter()
+                    .filter(|o| shown(o.account_id))
+                    .map(|o| o.as_outbox_item()),
+            )
             .collect();
         items.sort_by_key(|i| (i.queued_at, i.id));
         items
@@ -210,9 +222,15 @@ impl AppModel {
     /// The messages the router sends here (see `AppModel::route`).
     pub(super) fn on_outbox(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
-            AppMsg::ShowOutbox => {
+            AppMsg::ShowOutbox(account) => {
                 self.close_sidebar_peek();
-                self.mirror_selection(crate::ui::sidebar::Sel::Outbox);
+                // An account's own Outbox row, or none for every account
+                // merged (the command palette).
+                self.mirror_selection(account.map_or(
+                    crate::ui::sidebar::Sel::None,
+                    crate::ui::sidebar::Sel::Outbox,
+                ));
+                self.outbox_account = account;
                 // Treated as a folder: same list, same reader, nothing swapped
                 // out from under the user. `selected` stays None so no sync or
                 // server request is ever aimed at it.
@@ -336,5 +354,55 @@ impl AppModel {
                 s.input(AppMsg::PrewarmSettings);
             });
         }
+    }
+}
+
+/// How many messages wait in each account's Outbox: the ones its worker
+/// keeps (sending failed, offline, scheduled). A message on its normal way
+/// out is not one: counting it made a row appear at every send.
+fn outbox_counts(
+    by_account: &std::collections::HashMap<u32, Vec<crate::models::OutboxItem>>,
+) -> std::collections::HashMap<u32, u32> {
+    by_account
+        .iter()
+        .filter(|(_, items)| !items.is_empty())
+        .map(|(id, items)| (*id, items.len() as u32))
+        .collect()
+}
+
+#[cfg(test)]
+mod count_tests {
+    use super::outbox_counts;
+
+    #[test]
+    fn each_account_counts_its_own_waiting_messages() {
+        let item = |account_id: u32, id: u32| crate::models::OutboxItem {
+            id,
+            account_id,
+            from_addr: String::new(),
+            rcpts: Vec::new(),
+            recipients: String::new(),
+            subject: String::new(),
+            preview: String::new(),
+            raw: Vec::new(),
+            sent_path: None,
+            queued_at: 0,
+            attempts: 0,
+            last_error: String::new(),
+            send_at: None,
+            forwards: String::new(),
+            status: String::new(),
+        };
+        let by_account = [
+            (1, vec![item(1, 1), item(1, 2)]),
+            (2, Vec::new()),
+            (3, vec![item(3, 7)]),
+        ]
+        .into_iter()
+        .collect();
+        let counts = outbox_counts(&by_account);
+        assert_eq!(counts.get(&1), Some(&2));
+        assert_eq!(counts.get(&2), None);
+        assert_eq!(counts.get(&3), Some(&1));
     }
 }

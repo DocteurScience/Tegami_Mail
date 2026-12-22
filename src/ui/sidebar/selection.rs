@@ -58,8 +58,8 @@ impl Sidebar {
                 w.list.unselect_all();
             }
         }
-        if keep != Sel::Outbox {
-            if let Some(l) = &self.outbox_list {
+        for (aid, (l, _, _)) in &self.outbox_lists {
+            if keep != Sel::Outbox(*aid) {
                 l.unselect_all();
             }
         }
@@ -85,8 +85,8 @@ impl Sidebar {
         }
     }
 
-    fn select_outbox(&self) {
-        if let Some(list) = &self.outbox_list {
+    fn select_outbox(&self, id: u32) {
+        if let Some((list, _, _)) = self.outbox_lists.get(&id) {
             if let Some(row) = list.row_at_index(0) {
                 list.select_row(Some(&row));
             }
@@ -164,7 +164,7 @@ impl Sidebar {
     /// row's own handler takes it up and tells the app.
     fn select_sel(&self, sel: Sel) {
         match sel {
-            Sel::Outbox => self.select_outbox(),
+            Sel::Outbox(id) => self.select_outbox(id),
             Sel::Folder(acc, path) => self.select_folder(acc, &path),
             Sel::Tag(acc, kw) => self.select_tag(acc, &kw),
             Sel::UnifiedFavorites => self.select_row_header(UnifiedRow::Favorites),

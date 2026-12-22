@@ -85,10 +85,11 @@ pub(crate) enum SidebarInput {
     SetBusy(bool),
     /// Whether the network is down: the refresh button turns orange (#442).
     SetOffline(bool),
-    /// How many messages are waiting to be sent; 0 hides the Outbox row.
-    SetOutboxCount(u32),
-    /// The "Outbox" row was chosen.
-    OutboxRowSelected,
+    /// How many messages are waiting to be sent, by account: an account
+    /// with none has no Outbox row.
+    SetOutboxCounts(HashMap<u32, u32>),
+    /// An account's "Outbox" row was chosen.
+    OutboxRowSelected(u32),
     /// The coming events, read from the calendars (`crate::calendar`).
     SetAgenda(Vec<crate::calendar::Occurrence>),
     /// Half a minute on: an event may have started or ended.
@@ -153,10 +154,7 @@ pub(crate) enum SidebarOutput {
     },
     /// The user rearranged a run of sibling folders: `paths` is the whole
     /// run in its new order, for persistence.
-    ReorderFolders {
-        account_id: u32,
-        paths: Vec<String>,
-    },
+    ReorderFolders { account_id: u32, paths: Vec<String> },
     /// A folder was dropped beside a folder at another level: move it to
     /// `dest` (that level's parent, "" for the top) on the server, then put
     /// it just before or after `target`.
@@ -179,7 +177,8 @@ pub(crate) enum SidebarOutput {
         keyword: String,
         account: Option<u32>,
     },
-    OutboxSelected,
+    /// An account's Outbox was chosen: its messages waiting to be sent.
+    OutboxSelected(u32),
     FolderSelected {
         account_id: u32,
         folder_id: u32,
@@ -190,10 +189,7 @@ pub(crate) enum SidebarOutput {
     /// folder picked inside it: the state it is now in, not a toggle, since
     /// both sidebars (the pane and the peek) report the same reveal and two
     /// toggles cancelled out (the account then folded at the next rebuild).
-    AccountFolded {
-        id: u32,
-        folded: bool,
-    },
+    AccountFolded { id: u32, folded: bool },
     /// The user toggled the collapsible custom-folders section for an account.
     ToggleCustomFolders(u32),
     /// The user toggled icon-only mode; `true` means collapsed.

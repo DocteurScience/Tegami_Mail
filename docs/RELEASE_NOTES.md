@@ -6,6 +6,10 @@ Tegami Mail is an email client for GNOME, written in Rust with GTK 4 and libadwa
 
 In preparation.
 
+### Changed:
+
+- The Outbox now sits in the account that sends, under its main folders, and shows only while a message waits there: a send that failed, one waiting for the connection, or one sent later. Sending a message no longer makes a row appear above the Tags and shift the sidebar
+
 ## What's new in 0.1.7
 
 Invitations in your calendar.

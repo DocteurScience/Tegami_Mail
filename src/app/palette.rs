@@ -362,7 +362,7 @@ impl AppModel {
         go(
             i18n("Outbox"),
             view.clone(),
-            Box::new(|| AppMsg::ShowOutbox),
+            Box::new(|| AppMsg::ShowOutbox(None)),
         );
         for email in self.ordered_emails() {
             let Some(account) = self.accounts.iter().find(|a| a.email == email) else {

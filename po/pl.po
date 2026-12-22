@@ -5076,6 +5076,12 @@ msgstr "Dodaj pierwsze konto"
 msgid "No accounts yet"
 msgstr "Brak kont"
 
+msgid "Outbox: {n} message waiting to be sent"
+msgid_plural "Outbox: {n} messages waiting to be sent"
+msgstr[0] "Skrzynka nadawcza: {n} wiadomość czeka na wysłanie"
+msgstr[1] "Skrzynka nadawcza: {n} wiadomości czekają na wysłanie"
+msgstr[2] "Skrzynka nadawcza: {n} wiadomości czeka na wysłanie"
+
 msgid "Smart folders"
 msgstr "Katalogi inteligentne"
 

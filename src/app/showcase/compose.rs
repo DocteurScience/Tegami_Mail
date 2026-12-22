@@ -10,14 +10,27 @@ use crate::ui::preferences::PrefOutput;
 
 use super::{input_after, showcase_at, showcase_log_focus};
 
-/// `TEGAMI_SHOWCASE_FOLDER=drafts|templates|sent|archive|junk|trash|outbox[@<s>]`
+/// `TEGAMI_SHOWCASE_FOLDER=drafts|templates|sent|archive|junk|trash|outbox|stuck[@<s>]`
 /// switches to that folder at 2 s, before the staging's 3 s
 /// selection moves onto its first row, or at the time given.
 pub(super) fn stage_folder(sender: &ComponentSender<AppModel>) {
     if let Ok(v) = std::env::var("TEGAMI_SHOWCASE_FOLDER") {
         let (kind, at) = showcase_at(&v, 2);
         if kind == "outbox" {
-            input_after(sender, at, AppMsg::ShowOutbox);
+            input_after(sender, at, AppMsg::ShowOutbox(None));
+        }
+        // `stuck`: a message the first account could not send, waiting in
+        // its Outbox, shown at `at` + 1 s.
+        if kind == "stuck" {
+            input_after(
+                sender,
+                at,
+                AppMsg::OutboxItems {
+                    account_id: 1,
+                    items: vec![stuck_item()],
+                },
+            );
+            input_after(sender, at + 1, AppMsg::ShowOutbox(Some(1)));
         }
         let kind = match kind {
             "drafts" => Some(FolderKind::Drafts),
@@ -233,5 +246,26 @@ pub(super) fn stage_flip(sender: &ComponentSender<AppModel>) {
                 config::AppTheme::Light
             })),
         );
+    }
+}
+
+/// A message the server refused, as the worker keeps it in the Outbox.
+fn stuck_item() -> crate::models::OutboxItem {
+    crate::models::OutboxItem {
+        id: 1,
+        account_id: 1,
+        from_addr: "ada@example.org".into(),
+        rcpts: vec!["camille@example.org".into()],
+        recipients: "Camille Moreau".into(),
+        subject: "Planning for Thursday".into(),
+        preview: "Here is the plan for Thursday's review.".into(),
+        raw: b"Subject: Planning for Thursday\r\n\r\nHere is the plan.\r\n".to_vec(),
+        sent_path: None,
+        queued_at: crate::datefmt::now() - 600,
+        attempts: 1,
+        last_error: "Connection refused".into(),
+        send_at: None,
+        forwards: String::new(),
+        status: String::new(),
     }
 }

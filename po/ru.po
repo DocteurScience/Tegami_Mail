@@ -5074,6 +5074,12 @@ msgstr "Добавить первую учётную запись"
 msgid "No accounts yet"
 msgstr "Учётные записи пока не добавлены"
 
+msgid "Outbox: {n} message waiting to be sent"
+msgid_plural "Outbox: {n} messages waiting to be sent"
+msgstr[0] "Исходящие: {n} сообщение ожидает отправки"
+msgstr[1] "Исходящие: {n} сообщения ожидают отправки"
+msgstr[2] "Исходящие: {n} сообщений ожидают отправки"
+
 msgid "Smart folders"
 msgstr "Умные папки"
 

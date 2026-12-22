@@ -5037,6 +5037,11 @@ msgstr "Első fiók hozzáadása"
 msgid "No accounts yet"
 msgstr "Még nincsenek fiókok"
 
+msgid "Outbox: {n} message waiting to be sent"
+msgid_plural "Outbox: {n} messages waiting to be sent"
+msgstr[0] "Kimenő: {n} üzenet vár küldésre"
+msgstr[1] "Kimenő: {n} üzenet vár küldésre"
+
 msgid "Smart folders"
 msgstr "Intelligens mappák"
 

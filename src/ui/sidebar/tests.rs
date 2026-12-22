@@ -499,7 +499,7 @@ fn a_selection_knows_its_account_and_moves_to_a_renumbered_one() {
         ),
         (Sel::Tag(None, "t".into()), None, Sel::Tag(None, "t".into())),
         (Sel::None, None, Sel::None),
-        (Sel::Outbox, None, Sel::Outbox),
+        (Sel::Outbox(3), Some(3), Sel::Outbox(9)),
         (Sel::Smart("s".into()), None, Sel::Smart("s".into())),
     ];
     for (sel, account, moved) in cases {

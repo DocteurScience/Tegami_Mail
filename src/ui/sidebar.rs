@@ -91,7 +91,9 @@ pub(crate) struct Sidebar {
     /// The rail's refresh button, for its offline face.
     sync_button: Option<gtk::Button>,
     /// The "Outbox" row list box (one row), while anything is queued.
-    outbox_list: Option<gtk::ListBox>,
+    /// Each account's Outbox row, while it has messages waiting.
+    /// (its list, its row, its count's badge).
+    outbox_lists: HashMap<u32, (gtk::ListBox, gtk::ListBoxRow, gtk::Label)>,
     /// Display-wide provider holding each account's avatar color rules.
     color_provider: crate::ui::DisplayCss,
     selected: Sel,
@@ -112,10 +114,11 @@ pub(crate) struct Sidebar {
     /// account is held by address: ids follow the account order, which a
     /// removal shifts.
     reannounce: Option<(Sel, Option<String>)>,
-    /// How many messages are waiting in the Outbox across all accounts. The row
-    /// only exists while this is non-zero — an empty Outbox is the normal state
-    /// and does not deserve permanent furniture.
-    outbox_count: u32,
+    /// How many messages wait in each account's Outbox: sending failed,
+    /// offline, or scheduled. An account's Outbox row exists only while its
+    /// count is non-zero — an empty Outbox is the normal state and does not
+    /// deserve permanent furniture.
+    outbox_counts: HashMap<u32, u32>,
     /// The coming events (`crate::calendar`), whether the Agenda section
     /// lists them, its widgets, and what its list last showed.
     agenda: Vec<crate::calendar::Occurrence>,
@@ -259,14 +262,14 @@ impl Component for Sidebar {
             busy: false,
             offline: !crate::desktop::power::online(),
             sync_button: None,
-            outbox_list: None,
+            outbox_lists: HashMap::new(),
             color_provider,
             selected: Sel::None,
             collapsed: init.collapsed,
             quiet: std::rc::Rc::new(std::cell::Cell::new(false)),
             mirror: init.mirror,
             reannounce: None,
-            outbox_count: 0,
+            outbox_counts: HashMap::new(),
             agenda: Vec::new(),
             agenda_expanded: init.agenda_expanded,
             agenda_widgets: None,
@@ -334,8 +337,10 @@ impl Sidebar {
             SidebarInput::Reannounce => self.on_reannounce(sender),
             SidebarInput::MirrorSelection(sel) => self.on_mirror_selection(sel),
             msg @ SidebarInput::SetContents { .. } => self.on_set_contents(msg, widgets, sender),
-            SidebarInput::OutboxRowSelected => self.on_outbox_row_selected(sender),
-            SidebarInput::SetOutboxCount(count) => self.on_set_outbox_count(count, widgets, sender),
+            SidebarInput::OutboxRowSelected(id) => self.on_outbox_row_selected(id, sender),
+            SidebarInput::SetOutboxCounts(counts) => {
+                self.on_set_outbox_counts(counts, widgets, sender)
+            }
             SidebarInput::SetAgenda(events) => self.on_set_agenda(events),
             SidebarInput::AgendaTick => self.fill_agenda(false),
             SidebarInput::ToggleAgendaExpand => self.on_toggle_agenda(&sender),

@@ -565,6 +565,8 @@ pub(crate) struct AppModel {
     pub(super) message_view: Controller<MessageView>,
     /// Whether the Outbox is showing instead of the mail panes.
     pub(super) showing_outbox: bool,
+    /// The account whose Outbox is shown; `None` for every account merged.
+    pub(super) outbox_account: Option<u32>,
     /// Messages waiting to be sent, per account, as last reported by its worker.
     pub(super) outbox_by_account: HashMap<u32, Vec<crate::models::OutboxItem>>,
     /// Snoozed mail (#527), as snoozed.toml keeps it.

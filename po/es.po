@@ -5070,6 +5070,11 @@ msgstr "Añadir primera cuenta"
 msgid "No accounts yet"
 msgstr "Todavía no hay cuentas"
 
+msgid "Outbox: {n} message waiting to be sent"
+msgid_plural "Outbox: {n} messages waiting to be sent"
+msgstr[0] "Bandeja de salida: {n} mensaje pendiente de envío"
+msgstr[1] "Bandeja de salida: {n} mensajes pendientes de envío"
+
 msgid "Smart folders"
 msgstr "Carpetas inteligentes"
 

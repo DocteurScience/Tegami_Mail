@@ -375,6 +375,7 @@ impl AppModel {
             message_list,
             message_view,
             showing_outbox: false,
+            outbox_account: None,
             outbox_by_account: HashMap::new(),
             snoozed: super::snooze::load_snoozed(),
             snoozed_held: HashMap::new(),

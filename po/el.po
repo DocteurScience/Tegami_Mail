@@ -5115,6 +5115,11 @@ msgstr "Προσθήκη πρώτου λογαριασμού"
 msgid "No accounts yet"
 msgstr "Δεν υπάρχουν ακόμη λογαριασμοί"
 
+msgid "Outbox: {n} message waiting to be sent"
+msgid_plural "Outbox: {n} messages waiting to be sent"
+msgstr[0] "Εξερχόμενα: {n} μήνυμα σε αναμονή αποστολής"
+msgstr[1] "Εξερχόμενα: {n} μηνύματα σε αναμονή αποστολής"
+
 msgid "Smart folders"
 msgstr "Έξυπνοι φάκελοι"
 

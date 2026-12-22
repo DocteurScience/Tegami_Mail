@@ -185,7 +185,7 @@ pub(super) fn sidebar_output_msg(out: SidebarOutput) -> AppMsg {
         SidebarOutput::RefreshRequested => AppMsg::Refresh,
         SidebarOutput::StatusBarRequested => AppMsg::ToggleNotifications,
         SidebarOutput::NewTagRequested => AppMsg::NewTagDialog { apply: false },
-        SidebarOutput::OutboxSelected => AppMsg::ShowOutbox,
+        SidebarOutput::OutboxSelected(id) => AppMsg::ShowOutbox(Some(id)),
         SidebarOutput::FolderSelected {
             account_id,
             folder_id,

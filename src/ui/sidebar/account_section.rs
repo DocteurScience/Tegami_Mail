@@ -78,6 +78,9 @@ impl Sidebar {
 
         let wrap = gtk::Box::new(gtk::Orientation::Vertical, 0);
         wrap.append(&list_box);
+        if let Some(outbox) = self.outbox_row(id, sender) {
+            wrap.append(&outbox);
+        }
         // The account's own Tags section, above its folder hierarchy:
         // every tag scoped to this account. Off for now (see
         // `ACCOUNT_TAG_SECTIONS`). (Its filtered folders are marked in place
